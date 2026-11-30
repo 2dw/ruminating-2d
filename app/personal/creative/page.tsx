@@ -104,7 +104,15 @@ function inferCategory(id: string): "art" | "builds" | "adventures" | "words" {
   if (lower.includes("dollar") || lower.includes("tweedy") || lower.includes("climb")) {
     return "adventures"
   }
-  if (lower.includes("edible") || lower.includes("cheese") || lower.includes("poetry")) {
+  if (
+    lower.includes("edible") ||
+    lower.includes("cheese") ||
+    lower.includes("poetry") ||
+    lower.includes("homestead") ||
+    lower.includes("scientist") ||
+    lower.includes("alchemy") ||
+    lower.includes("forage")
+  ) {
     return "words"
   }
   if (lower.includes("graphite") || lower.includes("art") || lower.includes("drawing") || lower.includes("tunneling")) {

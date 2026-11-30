@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo, useRef, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { motion } from "framer-motion"
 import { ArrowLeft, ArrowRight, FolderKanban, Sparkles, Target, Tags as TagsIcon, Star, MapPin, Building2, ChevronDown, ChevronRight } from "lucide-react"
 import { useParams, useRouter } from "next/navigation"
@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { LazyProjectConstellation } from "@/components/lazy-project-constellation"
 import { MissionTweedyPortal } from "@/components/mission-tweedy-portal"
 import { EarningADollarPortal } from "@/components/earning-a-dollar-portal"
+import { HomesteadKitchenPortal } from "@/components/homestead-kitchen-portal"
 import { LazyUnderConstruction } from "@/components/lazy-under-construction"
 import { getCreativeProjectConfig, type CreativeProjectConfig, type ProjectStarCluster } from "@/config/creative-projects"
 import { UNDER_CONSTRUCTION_PROJECTS } from "@/config/under-construction"
@@ -63,8 +64,16 @@ function UsFlagSvg() {
 export default function CreativeProjectPage() {
   const router = useRouter()
   const params = useParams()
-  const projectId = Array.isArray(params?.projectId) ? params.projectId[0] : params?.projectId
+  const rawProjectId = Array.isArray(params?.projectId) ? params.projectId[0] : params?.projectId
+  const isAlias = rawProjectId === "homestead" || rawProjectId === "edible-science-experiments"
+  const projectId = isAlias ? "mad-scientists-homesteading-endeavors" : rawProjectId
   const { projects, loading } = useProjects()
+
+  useEffect(() => {
+    if (isAlias) {
+      router.replace("/personal/creative/projects/mad-scientists-homesteading-endeavors")
+    }
+  }, [isAlias, router])
 
   const project = useMemo(
     () => (projectId ? projects.find((item) => item.id === projectId) : undefined),
@@ -92,6 +101,7 @@ export default function CreativeProjectPage() {
 
   // Resolve each star cluster against the project's own R2 prefix so the
   // parent path only ever lives in one place (the auto-discovered prefix).
+  // If a cluster specifies its own full prefix, use it directly.
   const resolvedClusters = useMemo(
     () =>
       project
@@ -101,7 +111,9 @@ export default function CreativeProjectPage() {
             date: cluster.date,
             detail: cluster.detail,
             mediaFilter: cluster.mediaFilter,
-            prefix: cluster.folder
+            prefix: cluster.prefix
+              ? cluster.prefix
+              : cluster.folder
               ? `${project.prefix}${cluster.folder}/`
               : project.prefix,
           }))
@@ -255,6 +267,19 @@ export default function CreativeProjectPage() {
               transition={{ duration: 0.6, delay: 0.25 }}
             >
               <EarningADollarPortal prefix={project.prefix} />
+            </motion.div>
+          )}
+
+          {projectId === "mad-scientists-homesteading-endeavors" && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.25 }}
+            >
+              <HomesteadKitchenPortal
+                onJumpToCluster={jumpToCluster}
+                focusedCluster={focusedCluster}
+              />
             </motion.div>
           )}
 

@@ -50,7 +50,19 @@ export async function GET() {
       continuationToken = response.IsTruncated ? response.NextContinuationToken : undefined
     } while (continuationToken)
 
-    const projects = Array.from(projectPaths)
+    // Earmark ignored paths that have been merged into combined umbrella projects
+    const IGNORED_AUTO_PROJECTS = new Set([
+      "homestead",
+      "edible-science-experiments",
+      "edible science experiments",
+    ])
+
+    const filteredProjectPaths = Array.from(projectPaths).filter((projectPath) => {
+      const id = toId(projectPath)
+      return !IGNORED_AUTO_PROJECTS.has(id) && !IGNORED_AUTO_PROJECTS.has(projectPath.toLowerCase())
+    })
+
+    const projects = filteredProjectPaths
       .sort()
       .map((projectPath) => {
         const id = toId(projectPath)
@@ -78,6 +90,31 @@ export async function GET() {
           previewFit: override?.previewFit ?? "cover",
         }
       })
+
+    // Inject combined umbrella project: Mad Scientist's Homesteading Endeavors
+    const umbrellaId = "mad-scientists-homesteading-endeavors"
+    const umbrellaOverride = creativeProjectOverrides[umbrellaId]
+    const umbrellaCover = umbrellaOverride?.cover?.startsWith("http")
+      ? umbrellaOverride.cover
+      : new URL(
+          encodeURI("projects/edible science experiments/DIY melty cheese infographic.png"),
+          ASSETS_BASE,
+        ).toString()
+
+    projects.push({
+      id: umbrellaId,
+      title: umbrellaOverride?.title ?? "Mad scientist's homesteading endeavors: kitchen alchemy, cultivation and forage",
+      subtitle: umbrellaOverride?.subtitle ?? "From casein molecular gastronomy to oyster flushes, Stanford brassicas & moringa",
+      description:
+        umbrellaOverride?.description ??
+        "Bridging food chemistry and regenerative botany: from sodium citrate casein cheese emulsification to California forest forays, fruiting oyster blocks, Stanford campus farm crucifers, and drought-resilient moringa.",
+      prefix: "projects/homestead/",
+      cover: umbrellaCover,
+      previewFit: umbrellaOverride?.previewFit ?? "contain",
+    })
+
+    // Sort alphabetically by title
+    projects.sort((a, b) => a.title.localeCompare(b.title))
 
     return Response.json(
       {

@@ -34,6 +34,8 @@ export interface ProjectStarCluster {
   date: string
   /** Short rooftop/setting note shown under the label, e.g. "Steep asphalt-shingle roof". */
   detail?: string
+  /** Full R2 prefix if pulling from outside the project's default prefix. */
+  prefix?: string
   /** Subfolder relative to the project's own R2 prefix. Omit when the cluster's photos live directly in the project root folder (use mediaFilter to pick them out of the shared folder). */
   folder?: string
   mediaFilter?: string[]
@@ -492,8 +494,203 @@ export const creativeProjectOverrides: Record<string, CreativeProjectConfig> = {
       "sign-perspective.gif": "Perspective tilt animation highlighting the metallic road sign.",
     },
   },
+  "mad-scientists-homesteading-endeavors": {
+    title: "Mad scientist's homesteading endeavors: kitchen alchemy, cultivation and forage",
+    subtitle: "From casein molecular gastronomy to oyster flushes, Stanford brassicas & moringa",
+    cover: "https://assets.trudie.dpdns.org/projects/edible%20science%20experiments/DIY%20melty%20cheese%20infographic.png",
+    previewFit: "contain",
+    clusterSectionTitle: "The Living Constellation: Plants, Fungi & Alchemy Across Time",
+    clusterSectionSubtitle:
+      "Every cluster marks an epoch in cultivation and culinary science, mapped by plant type, microclimate, and chronological trajectory.",
+    clusterEmptyMessage: "No artifacts loaded for this cluster",
+    tags: ["homestead", "food science", "mycelium", "cruciferous", "permaculture", "foraging", "gastronomy", "biochemistry"],
+    description:
+      "Bridging the laboratory bench and the soil: deconstructing cheese sauces with sodium citrate chelation, fruiting oyster mushroom mycelium on sawdust, tracking brassica ontogeny from Stanford Farm cotyledons to winter rosettes, and cultivating drought-resilient moringa and succulent purslane.",
+    inspiration: {
+      narrative:
+        "Homesteading and culinary experimentation are not escapes from engineering—they are systems thinking in its most intimate, tangible, and delicious medium. Whether observing the mathematical branching of brassica cotyledons at the Stanford farm, nurturing subterranean fungal networks, or balancing ionic calcium charges in a hot emulsion, working with living biology demands humility, precise observation, and constant curiosity.",
+    },
+    mission: {
+      narrative:
+        "To deconstruct the boundary between laboratory science, regenerative cultivation, and everyday food. By treating the garden as a distributed ecosystem and the kitchen as an open-source chemistry bench, we cultivate food sovereignty, celebrate nutrient density, and find wonder in the quiet intelligence of plants and fungi.",
+    },
+    milestones: [
+      {
+        date: "2012",
+        title: "Cotyledon to Canopy: Brassica Genesis",
+        description:
+          "Germinating broccoli seeds in greenhouse flat trays at the Stanford Campus Farm. Documenting embryonic cotyledon unfolding, first serrated true leaves, root plug development, and bed transplantation.",
+        location: "Stanford Campus Farm, Palo Alto, CA",
+        flag: "us",
+        clusterId: "cruciferous-guild",
+      },
+      {
+        date: "2016–2018",
+        title: "Forest Floor Forays & Spore Walks",
+        description:
+          "Wandering damp Northern California coastal conifer and oak understories with a macro lens, hunting wild polypores, turkey tails, and chanterelle mycelial ecologies.",
+        location: "Northern California Forests",
+        flag: "us",
+        clusterId: "funghi-daydreams",
+      },
+      {
+        date: "2018–2019",
+        title: "Indoor Mycelial Flushes & Pearl Oysters",
+        description:
+          "Cultivating fruiting pearl and king oyster mushroom blocks on hydrated sawdust and grain substrates, plus the memorable housewarming gift terrarium flush.",
+        location: "San Francisco Bay Area, CA",
+        flag: "us",
+        clusterId: "funghi-daydreams",
+      },
+      {
+        date: "2018–2024",
+        title: "The Cruciferous Architecture: Multi-Year Brassica Guild",
+        description:
+          "Scaling multi-year edible crop rotations: spiraling axillary buds of Brussels sprouts, crunchy Gai Lan, bulbous purple Kohlrabi, and winter-hardy broccoli rosettes.",
+        location: "California Garden Plots",
+        flag: "us",
+        clusterId: "cruciferous-guild",
+      },
+      {
+        date: "2020–2022",
+        title: "Moringa Oleifera: Miracle Drumstick Canopy",
+        description:
+          "Sprouting winged seeds of Moringa oleifera, nurturing delicate pinnate foliage, and harvesting nutrient-dense microgreens and leaves packed with vitamins and complete plant proteins.",
+        location: "Sunlit Microclimate, CA",
+        flag: "us",
+        clusterId: "moringa-canopy",
+      },
+      {
+        date: "2022–2024",
+        title: "Flavor Bombs, Purslane & Solitary Bees",
+        description:
+          "Cultivating wild succulent purslane for omega-3 fatty acids alongside tongue-tingling toothache plants (spilanthol), blistered Japanese Shishitos, alliums, and hosting solitary bees and hoverflies.",
+        location: "Companion Beds, CA",
+        flag: "us",
+        clusterId: "flavor-bombs",
+      },
+      {
+        date: "2024–2026",
+        title: "Casein Chelation & The Secret to Melty Cheese",
+        description:
+          "Deconstructing the biophysics of cheese sauces: replacing roux and heavy starches with sodium citrate to chelate calcium ions, creating perfectly smooth, high-protein emulsions that never split.",
+        location: "Home Food Science Lab",
+        flag: "us",
+        clusterId: "kitchen-alchemy",
+      },
+    ],
+    starClusters: [
+      {
+        id: "kitchen-alchemy",
+        label: "Kitchen Alchemy & Casein Emulsions",
+        date: "2024–2026",
+        detail: "Sodium citrate chelation, cheese sauce video & molecular gastronomy",
+        prefix: "projects/edible science experiments/",
+      },
+      {
+        id: "funghi-daydreams",
+        label: "Fungi Hallucinatory Daydreams, Pipedreams & Forays",
+        date: "2016–2019",
+        detail: "Northern wild forays, indoor fruiting oyster blocks & housewarming flush",
+        folder: "funghi",
+      },
+      {
+        id: "cruciferous-guild",
+        label: "The Cruciferous Guild (Brassica Botany)",
+        date: "2012–2024",
+        detail: "Stanford farm cotyledons, winter broccoli, gai lan, kohlrabi & brussels sprouts",
+        folder: "cruciferous",
+      },
+      {
+        id: "moringa-canopy",
+        label: "Moringa Oleifera (Miracle Tree Canopy)",
+        date: "2020–2022",
+        detail: "Germinating winged seeds, delicate pinnate leaves & microgreen harvests",
+        folder: "moringa",
+      },
+      {
+        id: "purslane-forage",
+        label: "Purslane & Succulent Forage",
+        date: "2022–2024",
+        detail: "Wild omega-3 fatty acids, succulent mucilage & drought-resilient cuttings",
+        folder: "purslane",
+      },
+      {
+        id: "flavor-bombs",
+        label: "Flavor Bombs, Shishitos & Pollinees",
+        date: "2020–2024",
+        detail: "Toothache tingling plant, sweet basil, alliums, blistered peppers & native pollinators",
+        folder: "flavor bombs",
+      },
+      {
+        id: "pollinees-mutualisms",
+        label: "Mutualist Pollinees & Companion Habitat",
+        date: "2021–2024",
+        detail: "Native hoverflies, solitary bees & micro-habitat flower visits",
+        folder: "pollinees",
+      },
+    ],
+    captions: {
+      "broccoli_2012_campus_farm_01_cotyledon.JPG": "Stanford Campus Farm, 2012: The initial unfolding of embryonic cotyledon leaves from potting mix.",
+      "broccoli_2012_campus_farm_04_early_true_leaf.JPG": "First true leaves expanding with distinctive brassica veining.",
+      "broccoli_2012_campus_farm_07_true_leaf.JPG": "Emergence of first serrated true leaves showing early brassica venation.",
+      "broccoli_2012_campus_farm_10_developing_tray.JPG": "Greenhouse flat tray of seedlings undergoing phototropic leaf alignment.",
+      "broccoli_2012_campus_farm_14_transplant_ready.JPG": "Vigorous root plugs hardened off in greenhouse flat trays, ready for open-field transplanting.",
+      "broccoli_2012_campus_farm_18_established_plot.JPG": "Field-transplanted brassicas rooted into the Stanford Campus Farm loam.",
+      "broccoli_2018_spring_01_seedling.JPG": "Spring 2018 container seedling beginning vigorous vegetative push.",
+      "broccoli_2018_spring_10_developing_rosette.JPG": "Spring 2018: A developing Romanesco / broccoli rosette, displaying Fibonacci spiral geometry.",
+      "broccoli_2018_spring_15_full_vegetative.JPG": "Full vegetative canopy intercepting sun and powering central stem development.",
+      "broccoli_2018_spring_20_mature_foliage.JPG": "Lush waxy glaucous foliage protecting the brassica against moisture loss.",
+      "broccoli_2018_2019_winter_05_spring_mature.JPG": "Overwintered broccoli heads concentrating natural sugars and glucosinolates following seasonal frosts.",
+      "broccoli_2019_fall_04_mature.JPG": "Autumn harvest: Compact, nutrient-dense broccoli florets ready for the kitchen.",
+      "IMG_8501.jpg": "Towering Brussels sprout stalk with tightly coiled axillary leaf buds along the main stem.",
+      "IMG_7963.webp": "Axillary Brussels sprout buds swelling at each leaf node.",
+      "IMG_7984.webp": "Microclimate frost hardening the sugars inside developing Brussels sprouts.",
+      "IMG_1394.JPG": "Gai Lan (Chinese broccoli) showing crisp tender flowering shoots before bolt.",
+      "IMG_5856.JPEG": "Vigorous Gai Lan stem harvested at peak tenderness for stir-fries.",
+      "IMG_1256.JPG": "Swollen bulbous stem of Kohlrabi rising gracefully above the soil line.",
+      "IMG_1832.JPG": "Crisp purple Kohlrabi globe sliced fresh for sweet, turnip-like crunch.",
+      "IMG_0927.JPG": "Peppery wild arugula rosettes showing characteristic lobed foliage.",
+      "housewarming_01.JPG": "San Francisco housewarming gift: A lush fruiting flush of fresh oyster mushrooms blooming inside the kitchen terrarium.",
+      "IMG_0065.JPG": "Pleurotus ostreatus fruiting block: Mycelium pinning through perforated moisture barriers.",
+      "IMG_0104.JPG": "Massive lateral cluster of pearl oyster caps exhibiting rapid primordia expansion.",
+      "IMG_0120.JPG": "Dense shelf formation of oyster caps capturing room humidity.",
+      "IMG_0159.JPG": "Mature Pleurotus gills dropping white spore prints overnight.",
+      "image.jpeg": "King Oyster (Pleurotus eryngii) pinning in culture with thick culinary stems.",
+      "image_25.jpeg": "Robust King Oyster fruiting body displaying firm meaty texture.",
+      "IMG_9763.jpg": "Northern California woods foray: Wild polypore bracket fungi decomposing fallen deadwood on the forest floor.",
+      "IMG_9841.jpg": "Forest floor mycorrhizal ecology: Exploring native fungal fruiting bodies in coastal redwoods.",
+      "IMG_E9752.jpg": "Wild forest fungi thriving in damp mossy conifer duff.",
+      "IMG_0961.webp": "Moringa oleifera: Germinating the three-winged seed into delicate early sprouts.",
+      "IMG_6013.jpg": "Moringa sapling stretching toward morning light on the sunny balcony.",
+      "IMG_6285.jpeg": "Sun-drenched Moringa canopy displaying fine feathery tripinnate foliage.",
+      "IMG_6951.webp": "Lush tropical green canopy of Moringa thriving through hot midsummer afternoons.",
+      "IMG_8440.webp": "Woody stem thickening as Moringa stores water in subterranean tuberous taproots.",
+      "IMG_8900.jpg": "Harvest day: Bountiful Moringa leaves packed with complete plant proteins and vitamins.",
+      "IMG_9397.webp": "Freshly stripped Moringa leaflets dried for nutrient-dense green powder.",
+      "IMG_1064.JPG": "Wild Purslane (Portulaca oleracea): Succulent reddish stems and fleshy leaves packed with alpha-linolenic omega-3s.",
+      "IMG_1124.JPG": "Purslane rooting readily from stem cuttings in sunny soil.",
+      "IMG_1723.JPG": "Dense mat of Purslane leaves harvested for crisp lemony salads.",
+      "toothache plant.JPG": "Toothache Plant (Acmella oleracea): Conical yellow-red flower heads rich in spilanthol, delivering an electric tingling sensation on the tongue.",
+      "IMG_7582.webp": "Pungent aromatics: Slender allium scapes and crisp celery leaves for deep culinary base broths.",
+      "IMG_6292.jpg": "Sweet Genovese basil flourishing under warm sun, rich in aromatic linalool and eugenol.",
+      "fenugreek.JPEG": "Fenugreek microgreens displaying round cotyledons and maple-like aroma.",
+      "rosemary, sage, and thyme.JPG": "Resilient Mediterranean perennial guild: Rosemary, Sage, and Thyme thriving on low water.",
+      "IMG_0596.JPG": "Japanese Shishito peppers maturing on the vine, ready for high-heat cast iron blistering.",
+      "IMG_0763.JPG": "Glossy green Shishito pods harvested for evening cooking.",
+      "IMG_0893.JPEG": "Solitary bee pollinating blossoms in the garden, fostering essential micro-ecosystem mutualisms.",
+      "IMG_0904.JPEG": "Hoverfly (Syrphidae) visiting composite flowers, serving as both pollinator and aphid predator.",
+      "IMG_3155.JPG": "Native pollinator resting on garden foliage between floral foraging runs.",
+      "DIY melty cheese infographic.png": "Laboratory Chelation Guide: How sodium citrate displaces calcium bridges in casein to create smooth, non-greasy cheese sauce emulsions.",
+      "Cheese_Sauce_Science.pdf": "The Science of Smooth Cheese Sauces: Complete biophysical breakdown of casein micelles, melting points, and emulsion stability.",
+      "Secret_to_Melty_Cheese.mp4": "Live Laboratory Demonstration: Transforming stubborn aged cheeses into silky, fluid cheese sauce using food chemistry.",
+    },
+  },
 }
 
 export function getCreativeProjectConfig(id: string): CreativeProjectConfig | undefined {
+  if (id === "homestead" || id === "edible-science-experiments") {
+    return creativeProjectOverrides["mad-scientists-homesteading-endeavors"]
+  }
   return creativeProjectOverrides[id]
 }
