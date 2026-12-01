@@ -23,6 +23,7 @@ import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { ASSETS_BASE } from "@/lib/assets"
 import { resizedImageUrl } from "@/lib/image-url"
+import { clusterIcon, clusterName, groupStyle } from "@/components/cluster-colors"
 
 interface HomesteadKitchenPortalProps {
   onJumpToCluster?: (clusterId: string) => void
@@ -75,17 +76,6 @@ const CLUSTER_DESCS: Record<string, string> = {
   "king-oyster": "Pleurotus eryngii flushes",
   "sf-magic-gift": "Wild giant run two miles home from the park",
   "kitchen-alchemy": "Sodium citrate & casein emulsions",
-}
-
-/** Leading emoji from a cluster label, falling back to a generic marker. */
-function clusterIcon(label: string) {
-  const match = label.match(/^(\p{Extended_Pictographic}[\uFE0F\u200D]*)\s*/u)
-  return match ? match[1] : "✦"
-}
-
-/** Cluster label with its leading emoji stripped. */
-function clusterName(label: string) {
-  return label.replace(/^\p{Extended_Pictographic}[\uFE0F\u200D]*\s*/u, "")
 }
 
 export function HomesteadKitchenPortal({
@@ -202,6 +192,7 @@ export function HomesteadKitchenPortal({
                 {groupClusters.map((cl) => {
                   const isSelected = focusedCluster === cl.id
                   const desc = CLUSTER_DESCS[cl.id]
+                  const tone = groupStyle(cl.group)
                   return (
                     <button
                       key={cl.id}
@@ -209,9 +200,7 @@ export function HomesteadKitchenPortal({
                       onClick={() => onJumpToCluster?.(cl.id)}
                       className={cn(
                         "flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs transition-all border",
-                        isSelected
-                          ? "border-emerald-400 bg-emerald-500/20 text-emerald-200 shadow-sm shadow-emerald-500/30"
-                          : "border-slate-800 bg-slate-900/60 text-slate-300 hover:border-slate-700 hover:bg-slate-800/80 hover:text-white",
+                        isSelected ? tone.pillActive : tone.pill,
                       )}
                       title={desc ? `${groupLabel} · ${desc}` : groupLabel}
                     >

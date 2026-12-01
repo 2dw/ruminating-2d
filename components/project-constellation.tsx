@@ -7,6 +7,7 @@ import { X, ChevronLeft, ChevronRight, RefreshCw, FileText, Film, Presentation, 
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { IMAGE_WIDTHS, fullImageUrl, thumbUrl } from "@/lib/image-url"
+import { groupStyle } from "@/components/cluster-colors"
 
 interface Photo {
   key: string
@@ -1050,7 +1051,7 @@ export function ProjectConstellation({
           return (
             <div
               tabIndex={0}
-              className="absolute bottom-2 left-2 right-2 z-30 max-h-44 overflow-y-auto rounded-2xl border border-blue-400/20 bg-slate-950/55 px-4 py-3 text-left opacity-70 shadow-[0_0_24px_rgba(2,6,23,0.5)] backdrop-blur-[3px] transition-all duration-300 hover:border-blue-400/45 hover:bg-slate-950/85 hover:opacity-100 hover:shadow-[0_0_28px_rgba(96,165,250,0.25)] focus:border-blue-400/45 focus:bg-slate-950/85 focus:opacity-100 focus:outline-none sm:bottom-3 sm:left-3 sm:right-auto sm:top-3 sm:max-h-none sm:w-64 lg:w-72"
+              className="absolute bottom-2 left-2 right-2 z-30 max-h-44 overflow-y-auto rounded-2xl border border-blue-400/20 bg-slate-950/55 px-4 py-3 text-left opacity-70 shadow-[0_0_24px_rgba(2,6,23,0.5)] backdrop-blur-[3px] transition-all duration-300 hover:border-blue-400/45 hover:bg-slate-950/85 hover:opacity-100 hover:shadow-[0_0_28px_rgba(96,165,250,0.25)] focus:border-blue-400/45 focus:bg-slate-950/85 focus:opacity-100 focus:outline-none sm:bottom-3 sm:left-3 sm:right-auto sm:top-3 sm:max-h-none sm:w-64 lg:w-72 [scrollbar-width:thin] [scrollbar-color:rgba(148,163,184,0.35)_transparent] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-button]:hidden [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-400/30 [&::-webkit-scrollbar-thumb:hover]:bg-slate-400/50"
             >
               <p className="mb-2 flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] text-blue-300/80">
                 <BookOpen className="h-3 w-3 shrink-0" />
@@ -1074,13 +1075,15 @@ export function ProjectConstellation({
             className="relative z-10 mx-auto px-4 pb-5"
             style={{ width: "100%", maxWidth: CLUSTER_FIELD_WIDTH }}
           >
-            {clusterGroups.map(([groupLabel, groupClusters]) => (
+            {clusterGroups.map(([groupLabel, groupClusters]) => {
+            const groupTone = groupStyle(groupLabel)
+            return (
             <div key={groupLabel || "ungrouped"} className="mb-3 last:mb-0">
               {groupLabel && (
-                <h3 className="mb-2 flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.18em] text-blue-300/70">
-                  <span className="h-px flex-1 bg-gradient-to-r from-blue-400/30 to-transparent" />
+                <h3 className={cn("mb-2 flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.18em]", groupTone.heading)}>
+                  <span className={cn("h-px flex-1 bg-gradient-to-r to-transparent", groupTone.rule)} />
                   {groupLabel}
-                  <span className="h-px flex-1 bg-gradient-to-l from-blue-400/30 to-transparent" />
+                  <span className={cn("h-px flex-1 bg-gradient-to-l to-transparent", groupTone.rule)} />
                 </h3>
               )}
               <div
@@ -1101,14 +1104,12 @@ export function ProjectConstellation({
                     aria-pressed={isActive}
                     className={cn(
                       "rounded-2xl border px-3 py-2.5 text-center transition-all duration-300",
-                      isActive
-                        ? "border-blue-400/60 bg-blue-500/15 shadow-[0_0_18px_rgba(96,165,250,0.25)]"
-                        : "border-blue-400/10 bg-white/[0.03] hover:border-blue-400/40 hover:bg-blue-500/10",
+                      isActive ? groupTone.cardActive : groupTone.card,
                       isDimmed && "opacity-40",
                     )}
                   >
                     <span className="flex items-center justify-center gap-1.5 text-sm font-medium text-white/90">
-                      <MapPin className="h-3.5 w-3.5 text-blue-300/70" />
+                      <MapPin className={cn("h-3.5 w-3.5", groupTone.icon)} />
                       {cluster.label}
                     </span>
                     <span className="mt-1 block text-xs text-blue-200/70">{cluster.date}</span>
@@ -1127,7 +1128,7 @@ export function ProjectConstellation({
               })}
               </div>
             </div>
-            ))}
+            )})}
             <p className="mt-3 text-center text-xs tracking-wide text-blue-300/40">
               {photos.length} stars &middot; {clusters.length} rooftops &middot; click a cluster to explore
             </p>

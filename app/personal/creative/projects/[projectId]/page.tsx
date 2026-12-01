@@ -10,6 +10,7 @@ import { LazyProjectConstellation } from "@/components/lazy-project-constellatio
 import { MissionTweedyPortal } from "@/components/mission-tweedy-portal"
 import { EarningADollarPortal } from "@/components/earning-a-dollar-portal"
 import { HomesteadKitchenPortal } from "@/components/homestead-kitchen-portal"
+import { clusterIcon, clusterName, groupStyle } from "@/components/cluster-colors"
 import { LazyUnderConstruction } from "@/components/lazy-under-construction"
 import { getCreativeProjectConfig, type CreativeProjectConfig, type ProjectStarCluster } from "@/config/creative-projects"
 import { UNDER_CONSTRUCTION_PROJECTS } from "@/config/under-construction"
@@ -97,6 +98,8 @@ export default function CreativeProjectPage() {
   // Which rooftop the sky is focused on. Driven by the cluster labels in the
   // sky and by the journey milestones above it.
   const [focusedCluster, setFocusedCluster] = useState<string | null>(null)
+  // Timeline milestone (index) whose section cluster list is expanded.
+  const [expandedMilestone, setExpandedMilestone] = useState<number | null>(null)
   const constellationRef = useRef<HTMLDivElement>(null)
 
   // Resolve each star cluster against the project's own R2 prefix so the
@@ -314,11 +317,23 @@ export default function CreativeProjectPage() {
                       ? milestone.clusterId
                       : null
                   const isFocused = jumpTarget !== null && focusedCluster === jumpTarget
+                  // The milestone's cluster names its section, which drives the
+                  // expandable cluster list and the shared section color.
+                  const sectionCluster = jumpTarget
+                    ? resolvedClusters.find((cluster) => cluster.id === jumpTarget)
+                    : undefined
+                  const sectionGroup = sectionCluster?.group
+                  const tone = groupStyle(sectionGroup)
+                  const sectionClusters = sectionGroup
+                    ? resolvedClusters.filter((cluster) => cluster.group === sectionGroup)
+                    : []
+                  const showClusterLinks = sectionClusters.length > 1
+                  const isExpanded = expandedMilestone === index
 
                   const milestoneBody = (
                     <>
                       {milestone.location ? (
-                        <span className="group/pin relative inline-flex items-center gap-1 text-xs font-medium tracking-wider text-blue-500">
+                        <span className={cn("group/pin relative inline-flex items-center gap-1 text-xs font-medium tracking-wider", tone.pin)}>
                           <Building2 className="h-3.5 w-3.5" />
                           {milestone.flag === "cn" && (
                             <svg className="h-3 w-4" viewBox="0 0 30 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -341,7 +356,7 @@ export default function CreativeProjectPage() {
                           </span>
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 text-xs font-medium tracking-wider text-blue-500">
+                        <span className={cn("inline-flex items-center gap-1 text-xs font-medium tracking-wider", tone.pin)}>
                           <MapPin className="h-3.5 w-3.5" />
                         </span>
                       )}
@@ -351,19 +366,6 @@ export default function CreativeProjectPage() {
                       <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                         {milestone.description}
                       </p>
-                      {jumpTarget && (
-                        <span
-                          className={cn(
-                            "mt-3 inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-medium tracking-wide transition-colors duration-200",
-                            isFocused
-                              ? "border-blue-400/60 bg-blue-500/20 text-blue-700 dark:text-blue-200"
-                              : "border-blue-400/20 bg-blue-500/10 text-blue-600 dark:text-blue-300",
-                          )}
-                        >
-                          View photos
-                          <ArrowRight className="h-3 w-3" />
-                        </span>
-                      )}
                     </>
                   )
 
@@ -376,11 +378,10 @@ export default function CreativeProjectPage() {
                               type="button"
                               onClick={() => jumpToCluster(jumpTarget)}
                               className={cn(
-                                "-mx-2 w-full cursor-pointer rounded-2xl px-2 py-2 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/60",
+                                "-mx-2 w-full cursor-pointer rounded-2xl px-2 py-2 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2",
+                                tone.ring,
                                 isLeft && "text-right",
-                                isFocused
-                                  ? "bg-blue-500/10 shadow-[0_0_0_1px_rgba(96,165,250,0.35)]"
-                                  : "hover:bg-blue-500/[0.06] focus-visible:bg-blue-500/[0.06]",
+                                isFocused ? tone.milestoneFocused : tone.milestone,
                               )}
                             >
                               {milestoneBody}
@@ -388,10 +389,60 @@ export default function CreativeProjectPage() {
                           ) : (
                             milestoneBody
                           )}
+                          {jumpTarget && (
+                            <div className={cn("mt-3 flex flex-wrap items-center gap-2", isLeft ? "justify-end" : "justify-start")}>
+                              <button
+                                type="button"
+                                onClick={() => jumpToCluster(jumpTarget)}
+                                className={cn(
+                                  "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-medium tracking-wide transition-colors duration-200",
+                                  isFocused ? tone.timelineActive : tone.timeline,
+                                )}
+                              >
+                                View photos
+                                <ArrowRight className="h-3 w-3" />
+                              </button>
+                              {showClusterLinks && (
+                                <button
+                                  type="button"
+                                  onClick={() => setExpandedMilestone(isExpanded ? null : index)}
+                                  aria-expanded={isExpanded}
+                                  className={cn(
+                                    "inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-medium tracking-wide transition-colors duration-200",
+                                    isExpanded ? tone.timelineActive : tone.timeline,
+                                  )}
+                                >
+                                  {sectionClusters.length} clusters
+                                  <ChevronDown className={cn("h-3 w-3 transition-transform duration-200", isExpanded && "rotate-180")} />
+                                </button>
+                              )}
+                            </div>
+                          )}
+                          {jumpTarget && isExpanded && (
+                            <div className={cn("mt-2 flex flex-wrap gap-1.5", isLeft ? "justify-end" : "justify-start")}>
+                              {sectionClusters.map((cluster) => (
+                                <button
+                                  key={cluster.id}
+                                  type="button"
+                                  onClick={() => {
+                                    jumpToCluster(cluster.id)
+                                    setExpandedMilestone(null)
+                                  }}
+                                  className={cn(
+                                    "inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-medium leading-tight transition-colors duration-200",
+                                    focusedCluster === cluster.id ? tone.timelineActive : tone.timeline,
+                                  )}
+                                >
+                                  <span aria-hidden="true">{clusterIcon(cluster.label)}</span>
+                                  {clusterName(cluster.label)}
+                                </button>
+                              ))}
+                            </div>
+                          )}
                         </div>
 
                         <div className="flex shrink-0 items-start justify-center" style={{ width: "32px" }}>
-                          <div className="relative z-10 mt-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.3)]">
+                          <div className={cn("relative z-10 mt-1.5 flex h-6 w-6 items-center justify-center rounded-full", tone.node)}>
                             <div className="h-2 w-2 rounded-full bg-white" />
                           </div>
                         </div>
