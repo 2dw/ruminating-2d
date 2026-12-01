@@ -110,6 +110,7 @@ export default function CreativeProjectPage() {
             label: cluster.label,
             date: cluster.date,
             detail: cluster.detail,
+            story: cluster.story,
             group: cluster.group,
             mediaFilter: cluster.mediaFilter,
             prefix: cluster.prefix

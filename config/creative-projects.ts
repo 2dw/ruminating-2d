@@ -36,6 +36,8 @@ export interface ProjectStarCluster {
   date: string
   /** Short rooftop/setting note shown under the label, e.g. "Steep asphalt-shingle roof". */
   detail?: string
+  /** Longer narrative shown as a field note when this cluster is selected in the sky. */
+  story?: string
   /** Full R2 prefix if pulling from outside the project's default prefix. */
   prefix?: string
   /** Subfolder relative to the project's own R2 prefix. Omit when the cluster's photos live directly in the project root folder (use mediaFilter to pick them out of the shared folder). */
@@ -527,7 +529,7 @@ export const creativeProjectOverrides: Record<string, CreativeProjectConfig> = {
           "Germinating broccoli seeds in greenhouse flat trays at the Stanford Campus Farm. Documenting embryonic cotyledon unfolding, first serrated true leaves, root plug development, and bed transplantation.",
         location: "Stanford Campus Farm, Palo Alto, CA",
         flag: "us",
-        clusterId: "broccoli",
+        clusterId: "broccoli-2012",
       },
       {
         date: "2016–2018",
@@ -542,7 +544,7 @@ export const creativeProjectOverrides: Record<string, CreativeProjectConfig> = {
         date: "2018–2019",
         title: "Indoor Mycelial Flushes & Pearl Oysters",
         description:
-          "Cultivating fruiting pearl and king oyster mushroom blocks on hydrated sawdust and grain substrates, plus the memorable housewarming gift terrarium flush.",
+          "Cultivating fruiting pearl and king oyster mushroom blocks on hydrated sawdust and grain substrates, plus the two-pound wild giant run home from Golden Gate Park.",
         location: "San Francisco Bay Area, CA",
         flag: "us",
         clusterId: "oyster-blocks",
@@ -554,7 +556,7 @@ export const creativeProjectOverrides: Record<string, CreativeProjectConfig> = {
           "Scaling multi-year edible crop rotations: spiraling axillary buds of Brussels sprouts, crunchy Gai Lan, bulbous purple Kohlrabi, and winter-hardy broccoli rosettes.",
         location: "California Garden Plots",
         flag: "us",
-        clusterId: "broccoli",
+        clusterId: "broccoli-2018-spring",
       },
       {
         date: "2020–2022",
@@ -572,7 +574,7 @@ export const creativeProjectOverrides: Record<string, CreativeProjectConfig> = {
           "Cultivating wild succulent purslane for omega-3 fatty acids alongside tongue-tingling toothache plants (spilanthol), blistered Japanese Shishitos, alliums, and hosting solitary bees and hoverflies.",
         location: "Companion Beds, CA",
         flag: "us",
-        clusterId: "flavor-bombs",
+        clusterId: "flavor-bombs-alliums",
       },
       {
         date: "2024–2026",
@@ -596,13 +598,54 @@ export const creativeProjectOverrides: Record<string, CreativeProjectConfig> = {
         mediaFilter: ["IMG_0007", "IMG_9450", "IMG_9451", "IMG_9452"],
       },
       // ---- CRUCIFEROUS ----
+      // Broccoli is one folder but five distinct campaigns; filename prefixes
+      // (broccoli_2012_campus_farm, broccoli_2018_spring, ...) split them
+      // without touching R2. Photos inside each run are ordered by the
+      // growth-stage sequence number in the filename.
       {
-        id: "broccoli",
-        label: "🥦 Broccoli (2012–2024)",
-        date: "2012–2024",
-        detail: "Stanford cotyledons to winter rosettes across 12 years",
+        id: "broccoli-2012",
+        label: "🥦 Broccoli: Stanford Campus Farm",
+        date: "2012",
+        detail: "19 frames, cotyledon to established plot",
         group: "The Cruciferous Guild",
         folder: "cruciferous/broccoli",
+        mediaFilter: ["broccoli_2012"],
+      },
+      {
+        id: "broccoli-2018-spring",
+        label: "🥦 Broccoli: Spring 2018",
+        date: "2018",
+        detail: "20 frames, seedling to mature foliage",
+        group: "The Cruciferous Guild",
+        folder: "cruciferous/broccoli",
+        mediaFilter: ["broccoli_2018_spring"],
+      },
+      {
+        id: "broccoli-winter-2018-2019",
+        label: "🥦 Broccoli: Overwinter 2018–2019",
+        date: "2018–2019",
+        detail: "5 frames, early growth to frost-sweetened heads",
+        group: "The Cruciferous Guild",
+        folder: "cruciferous/broccoli",
+        mediaFilter: ["broccoli_2018_2019"],
+      },
+      {
+        id: "broccoli-2019-fall",
+        label: "🥦 Broccoli: Fall 2019",
+        date: "2019",
+        detail: "4 frames, vegetative to autumn harvest",
+        group: "The Cruciferous Guild",
+        folder: "cruciferous/broccoli",
+        mediaFilter: ["broccoli_2019_fall"],
+      },
+      {
+        id: "broccoli-2024-spring",
+        label: "🥦 Broccoli: Spring 2024",
+        date: "2024",
+        detail: "4 frames, first sprouts to bolting stem",
+        group: "The Cruciferous Guild",
+        folder: "cruciferous/broccoli",
+        mediaFilter: ["broccoli_2024_spring"],
       },
       {
         id: "brussel-sprouts",
@@ -654,12 +697,37 @@ export const creativeProjectOverrides: Record<string, CreativeProjectConfig> = {
         folder: "purslane",
       },
       {
-        id: "flavor-bombs",
-        label: "🌶️ Flavor Bombs",
+        id: "flavor-bombs-basil",
+        label: "🌿 Basil",
         date: "2020–2024",
-        detail: "Toothache plant, basil, alliums & shishito peppers",
+        detail: "Sweet Genovese foliage in full sun",
+        group: "Flavor Bombs & Pollinators",
+        folder: "flavor bombs/basil",
+      },
+      {
+        id: "flavor-bombs-alliums",
+        label: "🧅 Alliums & Celery",
+        date: "2020–2024",
+        detail: "Slender scapes, bulbs & crisp celery leaves",
+        group: "Flavor Bombs & Pollinators",
+        folder: "flavor bombs/alliums and celery",
+      },
+      {
+        id: "flavor-bombs-herbs",
+        label: "🌱 Fenugreek, Toothache & Herbs",
+        date: "2020–2024",
+        detail: "Maple-aromatic fenugreek, spilanthol zing & Mediterranean perennials",
         group: "Flavor Bombs & Pollinators",
         folder: "flavor bombs",
+        mediaFilter: ["fenugreek", "toothache", "rosemary"],
+      },
+      {
+        id: "shishito",
+        label: "🌶️ Shishito Peppers",
+        date: "2020–2024",
+        detail: "Glossy pods ready for high-heat blistering",
+        group: "Flavor Bombs & Pollinators",
+        folder: "shishito",
       },
       {
         id: "pollinees-mutualisms",
@@ -698,7 +766,9 @@ export const creativeProjectOverrides: Record<string, CreativeProjectConfig> = {
         id: "sf-magic-gift",
         label: "🎁 SF Housewarming Gift",
         date: "2019",
-        detail: "Live oyster mushroom terrarium gifted at housewarming",
+        detail: "A two-pound wild giant carried two miles to the party",
+        story:
+          "Mid-run through Golden Gate Park I stumbled on a farmers' market exhibition where a foraging community was about to carry a mushroom over two pounds, too old to eat, into the woods and let it spore out. An older gentleman begged to buy it and was turned away. Then they sized me up: a young face that had them guessing half my age, even when I was already a grad student, so I played it up and paired it with bottomless curiosity about their foraging trade. Eventually they handed it over as a gift on one promise: do not eat it. I nibbled anyway. They had assured me it was non-toxic, only possibly hard to digest at that age. I ran the remaining two miles of path back to my temporary San Francisco abode cradling this two-pound specimen in both arms, straight into a housewarming party, where my friends howled that I was accepting gigantic mushrooms from random strangers. Hence the label. Afterwards I pulled a spore print that dried into the face of a reggae musician: music is my religion in every sense of the phrase.",
         group: "Fungi: Daydreams, Pipedreams & Forays",
         folder: "funghi/sf_magic_gift",
       },
@@ -739,7 +809,10 @@ export const creativeProjectOverrides: Record<string, CreativeProjectConfig> = {
       "IMG_1256.JPG": "Swollen bulbous stem of Kohlrabi rising gracefully above the soil line.",
       "IMG_1832.JPG": "Crisp purple Kohlrabi globe sliced fresh for sweet, turnip-like crunch.",
       "IMG_0927.JPG": "Peppery wild arugula rosettes showing characteristic lobed foliage.",
-      "housewarming_01.JPG": "San Francisco housewarming gift: A lush fruiting flush of fresh oyster mushrooms blooming inside the kitchen terrarium.",
+      "housewarming_01.JPG": "The gift itself: a wild giant over two pounds propped gills-up in the host's bowl, forest soil still clinging to the base of the stem.",
+      "housewarming_04.JPG": "Underside portrait: cream-white lamellae rippling out from the thick central stem, past prime and proud of it.",
+      "housewarming_06.JPG": "Cap side up: a cracked white pileus mottled with the soil it was pulled from, photographed at the party it crashed.",
+      "housewarming_08.JPG": "Macro on the hymenium: crowded, wavy lamellae where the spore print would come from.",
       "IMG_0065.JPG": "Pleurotus ostreatus fruiting block: Mycelium pinning through perforated moisture barriers.",
       "IMG_0104.JPG": "Massive lateral cluster of pearl oyster caps exhibiting rapid primordia expansion.",
       "IMG_0120.JPG": "Dense shelf formation of oyster caps capturing room humidity.",

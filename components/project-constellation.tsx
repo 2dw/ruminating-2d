@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import Image from "next/image"
 import { motion, AnimatePresence } from "framer-motion"
-import { X, ChevronLeft, ChevronRight, RefreshCw, FileText, Film, Presentation, File, MapPin } from "lucide-react"
+import { X, ChevronLeft, ChevronRight, RefreshCw, FileText, Film, Presentation, File, MapPin, BookOpen } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { IMAGE_WIDTHS, fullImageUrl, thumbUrl } from "@/lib/image-url"
@@ -27,6 +27,8 @@ export interface ConstellationCluster {
   date: string
   /** Short setting note, e.g. "Flat tar-and-gravel roof". */
   detail?: string
+  /** Longer narrative shown as a field note when this cluster is selected. */
+  story?: string
   /** Full R2 prefix for this cluster's folder. */
   prefix: string
   mediaFilter?: string[]
@@ -102,11 +104,20 @@ function getMediaIcon(mediaType?: string) {
   }
 }
 
+// Growth-stage sequence for a filename. Campaign names like
+// "broccoli_2018_spring_10_developing_rosette.JPG" lead with a year, so year
+// tokens (19xx/20xx) are skipped and the stage number drives the order.
+function sequenceNumber(name: string): number {
+  const nums = name.match(/\d+/g) || []
+  const stage = nums.find((n) => !/^(19|20)\d{2}$/.test(n))
+  return parseInt(stage ?? nums[0] ?? "0", 10)
+}
+
 function orderByFilename(photos: Photo[]): Photo[] {
   return [...photos].sort((a, b) => {
-    const numA = parseInt(a.name.match(/\d+/)?.[0] || "0", 10)
-    const numB = parseInt(b.name.match(/\d+/)?.[0] || "0", 10)
-    return numA - numB
+    const numA = sequenceNumber(a.name)
+    const numB = sequenceNumber(b.name)
+    return numA - numB || a.name.localeCompare(b.name)
   })
 }
 
@@ -1093,6 +1104,19 @@ export function ProjectConstellation({
               </div>
             </div>
             ))}
+            {(() => {
+              const active = clusters?.find((c) => c.id === activeCluster)
+              if (!active?.story) return null
+              return (
+                <div className="mt-3 rounded-2xl border border-blue-400/25 bg-blue-500/[0.07] px-4 py-3.5 text-left shadow-[0_0_18px_rgba(96,165,250,0.08)]">
+                  <p className="mb-2 flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.18em] text-blue-300/70">
+                    <BookOpen className="h-3.5 w-3.5" />
+                    Field Note &middot; {active.label}
+                  </p>
+                  <p className="text-sm leading-relaxed text-blue-100/85">{active.story}</p>
+                </div>
+              )
+            })()}
             <p className="mt-3 text-center text-xs tracking-wide text-blue-300/40">
               {photos.length} stars &middot; {clusters.length} rooftops &middot; click a cluster to explore
             </p>
