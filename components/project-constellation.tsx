@@ -689,16 +689,10 @@ export function ProjectConstellation({
     )
   }
 
-  // For clustered mode: show a prompt to select a cluster when nothing is active yet
-  if (isClustered && !activeCluster) {
-    return (
-      <div className={cn("flex min-h-[16rem] flex-col items-center justify-center gap-3 rounded-3xl border border-dashed border-slate-700 bg-slate-900/30 p-8 text-center", className)}>
-        <p className="text-sm text-slate-400">Select a cluster below to explore its photos</p>
-      </div>
-    )
-  }
-
-  if (photos.length === 0 && !isEffectivelyLoading) {
+  // Clustered mode must never bail out before the cluster tab bar: that bar is
+  // how the user picks a cluster. Empty states render as an overlay inside the
+  // sky instead (see below) so the picker always stays reachable.
+  if (photos.length === 0 && !isEffectivelyLoading && !isClustered) {
     return (
       <div className={cn("flex min-h-[16rem] flex-col items-center justify-center gap-3 rounded-3xl border border-dashed border-slate-200 bg-slate-50/40 p-8 text-center dark:border-slate-700 dark:bg-slate-900/30", className)}>
         <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800">
@@ -716,6 +710,18 @@ export function ProjectConstellation({
     <>
       <div ref={containerRef} className={cn("relative overflow-hidden rounded-3xl", className)}>
         <div className="absolute inset-0 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 dark:from-black dark:via-slate-950 dark:to-black" />
+
+        {/* Clustered empty state: keep the tab bar below visible and clickable,
+            so this only fills the sky itself with a prompt. */}
+        {isClustered && (!activeCluster || photos.length === 0) && !isEffectivelyLoading && (
+          <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 p-8 text-center">
+            <p className="text-sm text-slate-400">
+              {activeCluster
+                ? "No media in this cluster yet"
+                : "Select a cluster below to explore its photos"}
+            </p>
+          </div>
+        )}
 
         {stars.map((star) => (
           <motion.div
