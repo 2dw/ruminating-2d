@@ -95,7 +95,7 @@ export function EvolutionArcMatrix() {
             </span>
           </div>
           <h3 className="text-xl sm:text-2xl font-serif font-bold text-slate-900 dark:text-white mt-1">
-            The Philosophy Never Changed — The Career Became the Proof of Concept
+            The Philosophy Never Changed: The Career Became the Proof of Concept
           </h3>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-2xl">
             Tracing how initial philosophical inquiries into human responsibility and systems fragility matured into Stanford research, venture startups, and distributed grid engineering.

@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion"
 import { X, ChevronLeft, ChevronRight, RefreshCw, FileText, Film, Presentation, File, MapPin } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { IMAGE_WIDTHS, fullImageUrl, thumbUrl } from "@/lib/image-url"
 
 interface Photo {
   key: string
@@ -29,6 +30,8 @@ export interface ConstellationCluster {
   /** Full R2 prefix for this cluster's folder. */
   prefix: string
   mediaFilter?: string[]
+  /** Optional heading that clusters are rendered under in the tab bar. */
+  group?: string
 }
 
 interface ProjectConstellationProps {
@@ -353,7 +356,6 @@ export function ProjectConstellation({
   focusedCluster,
   onFocusedClusterChange,
 }: ProjectConstellationProps) {
-  const [photos, setPhotos] = useState<Photo[]>([])
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -383,7 +385,8 @@ export function ProjectConstellation({
   const loadFromPrefix = useCallback(
     async (requestPrefix: string, filters?: string[]): Promise<Photo[]> => {
       const response = await fetch(`/api/photos?prefix=${encodeURIComponent(requestPrefix)}`, {
-        cache: "no-store",
+        // Use browser cache — the API now sets s-maxage=300
+        cache: "default",
       })
       if (!response.ok) throw new Error(`Failed to load (${response.status})`)
       const data = await response.json()
@@ -411,38 +414,112 @@ export function ProjectConstellation({
     [],
   )
 
-  const loadPhotos = useCallback(async () => {
+  // --- Lazy cluster loading -------------------------------------------------
+  // For clustered mode: only load a cluster's photos when it first becomes
+  // the active cluster, then cache the result. This avoids firing N parallel
+  // R2 ListObjects calls on initial page load.
+  const clusterCacheRef = useRef<Map<string, Photo[]>>(new Map())
+  const [clusterPhotos, setClusterPhotos] = useState<Photo[]>([])
+  const [clusterLoading, setClusterLoading] = useState(false)
+
+  // Non-clustered photo state (unchanged behaviour)
+  const [soloPhotos, setSoloPhotos] = useState<Photo[]>([])
+
+  // Derive the unified photos array consumed by the rest of the component
+  const photos = isClustered ? clusterPhotos : soloPhotos
+
+  // Derive per-cluster counts for the tab bar without loading all photos
+  // We only know counts for clusters we've already loaded.
+  const [loadedClusters, setLoadedClusters] = useState<Set<string>>(new Set())
+
+  // Clusters bucketed by their optional group heading, preserving declaration
+  // order so sections like "Cruciferous Guild" render as one labelled block.
+  const clusterGroups = useMemo(() => {
+    if (!clusters || clusters.length === 0) return [] as [string, ConstellationCluster[]][]
+    const groups = new Map<string, ConstellationCluster[]>()
+    for (const cluster of clusters) {
+      const key = cluster.group ?? ""
+      const bucket = groups.get(key)
+      if (bucket) bucket.push(cluster)
+      else groups.set(key, [cluster])
+    }
+    return Array.from(groups.entries())
+  }, [clusters])
+
+  // Load NON-clustered photos on mount (unchanged path)
+  const loadSoloPhotos = useCallback(async () => {
+    if (isClustered) return
     setIsLoading(true)
     setError(null)
-
     try {
-      const clusterList = clusters && clusters.length > 0 ? clusters : null
-
-      if (clusterList) {
-        const results = await Promise.all(
-          clusterList.map(async (cluster) => ({
-            cluster,
-            photos: await loadFromPrefix(cluster.prefix, cluster.mediaFilter),
-          })),
-        )
-        const grouped: Photo[] = []
-        for (const { cluster, photos: clusterPhotos } of results) {
-          for (const photo of clusterPhotos) grouped.push({ ...photo, clusterId: cluster.id })
-        }
-        setPhotos(grouped)
-      } else {
-        setPhotos(await loadFromPrefix(mediaPrefix || prefix, mediaFilter))
-      }
+      setSoloPhotos(await loadFromPrefix(mediaPrefix || prefix, mediaFilter))
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not load project media")
     } finally {
       setIsLoading(false)
     }
-  }, [prefix, mediaPrefix, mediaFilter, clusters, loadFromPrefix])
+  }, [isClustered, prefix, mediaPrefix, mediaFilter, loadFromPrefix])
 
   useEffect(() => {
-    loadPhotos()
-  }, [loadPhotos])
+    if (!isClustered) loadSoloPhotos()
+    else setIsLoading(false) // No initial load for clustered mode
+  }, [isClustered, loadSoloPhotos])
+
+  // Load a single cluster's photos on demand (lazy)
+  const loadCluster = useCallback(
+    async (clusterId: string | null) => {
+      if (!clusterId || !clusters) return
+      // Already cached — just rebuild the display array
+      if (clusterCacheRef.current.has(clusterId)) {
+        const all: Photo[] = []
+        for (const cluster of clusters) {
+          const cached = clusterCacheRef.current.get(cluster.id) ?? []
+          for (const p of cached) all.push({ ...p, clusterId: cluster.id })
+        }
+        setClusterPhotos(all)
+        return
+      }
+      // Fetch only this cluster
+      const cluster = clusters.find((c) => c.id === clusterId)
+      if (!cluster) return
+      setClusterLoading(true)
+      try {
+        const fetched = await loadFromPrefix(cluster.prefix, cluster.mediaFilter)
+        clusterCacheRef.current.set(clusterId, fetched)
+        setLoadedClusters((prev) => new Set([...prev, clusterId]))
+        // Rebuild flat array from all cached clusters
+        const all: Photo[] = []
+        for (const c of clusters) {
+          const cached = clusterCacheRef.current.get(c.id) ?? []
+          for (const p of cached) all.push({ ...p, clusterId: c.id })
+        }
+        setClusterPhotos(all)
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Could not load cluster media")
+      } finally {
+        setClusterLoading(false)
+      }
+    },
+    [clusters, loadFromPrefix],
+  )
+
+  // Whenever active cluster changes, lazily load it if not cached
+  const prevActive = useRef<string | null>(null)
+  useEffect(() => {
+    if (!isClustered) return
+    if (activeCluster && activeCluster !== prevActive.current) {
+      prevActive.current = activeCluster
+      loadCluster(activeCluster)
+    }
+  }, [isClustered, activeCluster, loadCluster])
+
+  // Combined loading flag
+  const isEffectivelyLoading = isLoading || clusterLoading
+
+  // Legacy alias for the old loadPhotos reference (keeps cluster button retry working)
+  const loadPhotos = isClustered
+    ? () => activeCluster && loadCluster(activeCluster)
+    : loadSoloPhotos
 
   const layout = useMemo(() => {
     if (clusters && clusters.length > 0 && photos.length > 0) {
@@ -593,7 +670,7 @@ export function ProjectConstellation({
     return () => window.removeEventListener("keydown", handleKey)
   }, [activeIndex, goNext, goPrev])
 
-  if (isLoading) {
+  if (isEffectivelyLoading && (!isClustered || photos.length === 0)) {
     return (
       <div className={cn("flex min-h-[24rem] items-center justify-center rounded-3xl", className)}>
         <div className="h-10 w-10 animate-spin rounded-full border-2 border-blue-200 border-t-blue-700 dark:border-blue-900 dark:border-t-blue-300" />
@@ -605,14 +682,23 @@ export function ProjectConstellation({
     return (
       <div className={cn("flex min-h-[18rem] flex-col items-center justify-center gap-4 rounded-3xl border border-red-200 bg-red-50/60 p-8 text-center dark:border-red-900 dark:bg-red-950/30", className)}>
         <p className="text-sm text-red-600 dark:text-red-300">{error}</p>
-        <Button variant="outline" size="sm" onClick={loadPhotos}>
+        <Button variant="outline" size="sm" onClick={() => loadPhotos()}>
           <RefreshCw className="mr-2 h-3 w-3" /> Retry
         </Button>
       </div>
     )
   }
 
-  if (photos.length === 0) {
+  // For clustered mode: show a prompt to select a cluster when nothing is active yet
+  if (isClustered && !activeCluster) {
+    return (
+      <div className={cn("flex min-h-[16rem] flex-col items-center justify-center gap-3 rounded-3xl border border-dashed border-slate-700 bg-slate-900/30 p-8 text-center", className)}>
+        <p className="text-sm text-slate-400">Select a cluster below to explore its photos</p>
+      </div>
+    )
+  }
+
+  if (photos.length === 0 && !isEffectivelyLoading) {
     return (
       <div className={cn("flex min-h-[16rem] flex-col items-center justify-center gap-3 rounded-3xl border border-dashed border-slate-200 bg-slate-50/40 p-8 text-center dark:border-slate-700 dark:bg-slate-900/30", className)}>
         <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800">
@@ -903,7 +989,11 @@ export function ProjectConstellation({
                   >
                     {photo.mediaType === "image" || photo.mediaType === "animation" || !photo.mediaType ? (
                       <Image
-                        src={getVersionedUrl(photo)}
+                        src={
+                          photo.mediaType === "animation"
+                            ? getVersionedUrl(photo)
+                            : thumbUrl(getVersionedUrl(photo), IMAGE_WIDTHS.star)
+                        }
                         alt={getPhotoTitle(photo.name)}
                         fill
                         draggable={false}
@@ -943,14 +1033,24 @@ export function ProjectConstellation({
             className="relative z-10 mx-auto px-4 pb-5"
             style={{ width: "100%", maxWidth: CLUSTER_FIELD_WIDTH }}
           >
-            <div
-              className="grid gap-2 sm:gap-3"
-              style={{ gridTemplateColumns: `repeat(${clusters.length}, minmax(0, 1fr))` }}
-            >
-              {clusters.map((cluster) => {
+            {clusterGroups.map(([groupLabel, groupClusters]) => (
+            <div key={groupLabel || "ungrouped"} className="mb-3 last:mb-0">
+              {groupLabel && (
+                <h3 className="mb-2 flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.18em] text-blue-300/70">
+                  <span className="h-px flex-1 bg-gradient-to-r from-blue-400/30 to-transparent" />
+                  {groupLabel}
+                  <span className="h-px flex-1 bg-gradient-to-l from-blue-400/30 to-transparent" />
+                </h3>
+              )}
+              <div
+                className="grid gap-2 sm:gap-3"
+                style={{ gridTemplateColumns: `repeat(${Math.min(groupClusters.length, 4)}, minmax(0, 1fr))` }}
+              >
+              {groupClusters.map((cluster) => {
                 const count = photos.filter((photo) => photo.clusterId === cluster.id).length
                 const isActive = activeCluster === cluster.id
                 const isDimmed = activeCluster !== null && !isActive
+                const isLoaded = loadedClusters.has(cluster.id)
 
                 return (
                   <button
@@ -975,15 +1075,20 @@ export function ProjectConstellation({
                       <span className="mt-0.5 block text-[11px] text-slate-400">{cluster.detail}</span>
                     )}
                     <span className="mt-1 block text-[11px] tracking-wide text-blue-300/50">
-                      {count} {count === 1 ? "photo" : "photos"}
+                      {isActive && clusterLoading
+                        ? "Loading…"
+                        : isLoaded
+                        ? `${count} ${count === 1 ? "photo" : "photos"}`
+                        : "Click to load"}
                     </span>
                   </button>
                 )
               })}
+              </div>
             </div>
+            ))}
             <p className="mt-3 text-center text-xs tracking-wide text-blue-300/40">
-              {photos.length} stars &middot; {clusters.length} rooftops &middot; ordered by date &middot;
-              click any star to explore
+              {photos.length} stars &middot; {clusters.length} rooftops &middot; click a cluster to explore
             </p>
           </div>
         )}
@@ -1127,7 +1232,7 @@ export function ProjectConstellation({
                   </div>
                 ) : (
                   <Image
-                    src={getVersionedUrl(activePhoto)}
+                    src={fullImageUrl(getVersionedUrl(activePhoto))}
                     alt={getPhotoTitle(activePhoto.name)}
                     width={1200}
                     height={900}

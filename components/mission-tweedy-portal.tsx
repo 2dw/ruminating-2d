@@ -17,6 +17,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { ASSETS_BASE } from "@/lib/assets"
+import { resizedImageUrl } from "@/lib/image-url"
 
 interface MissionTweedyPortalProps {
   prefix?: string
@@ -90,8 +91,9 @@ export function MissionTweedyPortal({ prefix = "projects/mission: Tweedy/" }: Mi
   const [selectedMacro, setSelectedMacro] = useState<string>("s3")
   const [activeSnippet, setActiveSnippet] = useState<number | null>(0)
 
-  const frontUrl = `${ASSETS_BASE}/${encodeURI(prefix)}sign%2011_mod.jpg`
-  const backUrl = `${ASSETS_BASE}/${encodeURI(prefix)}sign%2009_mod.jpg`
+  const frontUrl = resizedImageUrl(`${ASSETS_BASE}/${encodeURI(prefix)}sign%2011_mod.jpg`, { width: 1600 })
+  const backUrl = resizedImageUrl(`${ASSETS_BASE}/${encodeURI(prefix)}sign%2009_mod.jpg`, { width: 1600 })
+  // Animated GIFs stay untouched: resizing them risks dropping frames.
   const animGifUrl = `${ASSETS_BASE}/${encodeURI(prefix)}sign.gif`
   const animPerspectiveUrl = `${ASSETS_BASE}/${encodeURI(prefix)}sign-perspective.gif`
 
@@ -279,7 +281,7 @@ export function MissionTweedyPortal({ prefix = "projects/mission: Tweedy/" }: Mi
                       </p>
                       <div className="mt-3 flex items-center gap-1.5 text-[11px] font-medium text-slate-500 dark:text-slate-400">
                         <Heart className="h-3 w-3 text-rose-500" />
-                        <span>— {snippet.author}</span>
+                        <span>· {snippet.author}</span>
                       </div>
                     </div>
                   )
@@ -309,7 +311,7 @@ export function MissionTweedyPortal({ prefix = "projects/mission: Tweedy/" }: Mi
               {/* Active Macro Display */}
               {(() => {
                 const active = MACRO_TILES.find((m) => m.id === selectedMacro) || MACRO_TILES[2]
-                const macroUrl = `${ASSETS_BASE}/${encodeURI(prefix)}${active.name}`
+                const macroUrl = resizedImageUrl(`${ASSETS_BASE}/${encodeURI(prefix)}${active.name}`, { width: 1600 })
                 return (
                   <div className="rounded-3xl border border-slate-200 bg-slate-950 p-4 dark:border-slate-800">
                     <div className="relative mx-auto h-[320px] w-full sm:h-[400px]">
@@ -340,7 +342,7 @@ export function MissionTweedyPortal({ prefix = "projects/mission: Tweedy/" }: Mi
               {/* Segment Selector Thumbnails */}
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
                 {MACRO_TILES.map((tile) => {
-                  const tileUrl = `${ASSETS_BASE}/${encodeURI(prefix)}${tile.name}`
+                  const tileUrl = resizedImageUrl(`${ASSETS_BASE}/${encodeURI(prefix)}${tile.name}`, { width: 480, quality: 75 })
                   const isSelected = selectedMacro === tile.id
                   return (
                     <button

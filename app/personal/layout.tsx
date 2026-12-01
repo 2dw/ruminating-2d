@@ -9,6 +9,7 @@ import { Camera, Home, Palette, PenTool, Sun, Moon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { AlbumsProvider } from "@/contexts/albums-context"
 import { ProjectsProvider } from "@/contexts/projects-context"
+import { WorldSwitcher } from "@/components/world-switcher"
 
 const tabs = [
   { title: "Creative Endeavors", href: "/personal/creative", icon: <Palette className="h-4 w-4" /> },
@@ -95,6 +96,7 @@ export default function PersonalLayout({ children }: { children: ReactNode }) {
               >
                 Mind Wanderings
               </motion.h1>
+              <WorldSwitcher accent="sky" />
             </div>
 
             <div className="relative hidden md:block">

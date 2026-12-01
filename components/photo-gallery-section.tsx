@@ -4,6 +4,7 @@ import { memo, useState, useEffect } from "react"
 import Image from "next/image"
 import { motion } from "framer-motion"
 import { DynamicFrame } from "@/components/dynamic-frame"
+import { IMAGE_WIDTHS, thumbUrl } from "@/lib/image-url"
 
 interface Photo {
   key: string
@@ -140,7 +141,7 @@ export const PhotoGallerySection = memo(function PhotoGallerySection({
               onContextMenu={(event) => event.preventDefault()}
             >
               <Image
-                src={photo.url}
+                src={thumbUrl(photo.url, IMAGE_WIDTHS.thumb)}
                 alt={photo.name}
                 fill
                 draggable={false}

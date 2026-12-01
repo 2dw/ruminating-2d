@@ -542,7 +542,7 @@ export function ProfessionalRoadmapPillars() {
       tags: ["Adaptability", "Resiliency", "Scalability", "Hardware Agnosticism"],
       essay: [
         "The legacy grid relies on centralized dispatch, creating single points of failure where a severed transmission line or failing substation can plunge entire regions into darkness. In an era of intense climate volatility and millions of distributed energy resources (DERs), centralized AC optimal power flow models cannot scale.",
-        "We push intelligence directly to the edge. By deploying modular, hardware-agnostic controllers running distributed consensus algorithms, disparate assets—rooftop PV, behind-the-meter storage, and bidirectional EVs—transform into autonomous transacting building blocks that balance local voltage, isolate faults, and self-heal within cycles.",
+        "We push intelligence directly to the edge. By deploying modular, hardware-agnostic controllers running distributed consensus algorithms, disparate assets (rooftop PV, behind-the-meter storage, and bidirectional EVs) transform into autonomous transacting building blocks that balance local voltage, isolate faults, and self-heal within cycles.",
       ],
       component: <SelfHealingEdgeSimulator />,
     },
@@ -554,7 +554,7 @@ export function ProfessionalRoadmapPillars() {
       tags: ["Economics", "Reliability", "Scalability", "Dynamic Demand Response"],
       essay: [
         "Mastering complex, legacy behind-the-meter (BTM) demand tariffs is the Trojan horse required to construct tomorrow's fully democratized energy market. Customers urgently need forecasting and battery degradation optimization today to manage exorbitant utility bills.",
-        "By deploying distributed intelligence platforms to solve immediate tariff friction, we quietly embed the operating system required for tomorrow's transactive Virtual Power Plants (VPPs)—allowing facilities to stack multiple value streams simultaneously: decarbonization, peak demand charge management, wholesale grid services, and community resilience.",
+        "By deploying distributed intelligence platforms to solve immediate tariff friction, we quietly embed the operating system required for tomorrow's transactive Virtual Power Plants (VPPs), allowing facilities to stack multiple value streams simultaneously: decarbonization, peak demand charge management, wholesale grid services, and community resilience.",
       ],
       component: <ValueStackingSimulator />,
     },
@@ -565,7 +565,7 @@ export function ProfessionalRoadmapPillars() {
       axiom: "Prescient Optimal > Reactive Response",
       tags: ["Resiliency", "Reliability", "Sustainability", "Zero-Downtime"],
       essay: [
-        "Resilience cannot be an afterthought retrofitted onto aging infrastructure. Success is measured by how closely our control algorithms match the theoretical maximum efficiency of a system if it possessed perfect future knowledge—the Prescient Optimal.",
+        "Resilience cannot be an afterthought retrofitted onto aging infrastructure. Success is measured by how closely our control algorithms match the theoretical maximum efficiency of a system if it possessed perfect future knowledge, the Prescient Optimal.",
         "Before steel touches soil or inverters are commissioned, our agent-based digital twins subject microgrid architectures to millions of stochastic weather scenarios, climate disasters, and severe duck-curve volatility. When an acute grid outage strikes, automatic transfer switches and fast-inverter dispatch trigger seamless islanding, sustaining critical municipal loads indefinitely.",
       ],
       component: <PowerFlowIslandingSimulator />,
@@ -578,7 +578,7 @@ export function ProfessionalRoadmapPillars() {
       tags: ["Sustainability", "Enablement", "Scalability", "Circular Economy"],
       essay: [
         "To prove global circularity and zero-externalized environmental costs, transactive networks must be deployed across the most demanding microcosms of human civilization: global ports with massive cold-ironing shore power spikes, municipal wastewater treatment plants balancing energy and water flow, and industrial campuses.",
-        "Inspired by nature's decentralized mycelium networks, this approach treats infrastructure not as isolated silos, but as an interdependent nexus of energy, water, waste, and community agency—transforming energy consumers into active stewards of local abundance.",
+        "Inspired by nature's decentralized mycelium networks, this approach treats infrastructure not as isolated silos, but as an interdependent nexus of energy, water, waste, and community agency, transforming energy consumers into active stewards of local abundance.",
       ],
       component: <InfrastructureNexusSandbox />,
     },
@@ -590,7 +590,7 @@ export function ProfessionalRoadmapPillars() {
       tags: ["Empowerment", "Enablement", "Economics", "Energy Equity"],
       essay: [
         "Access to clean, reliable energy is a fundamental matter of equity. Renewable generation must never discriminate based on class or geography. Yet municipal authorities and communities face strictly constrained capital budgets.",
-        "Through Energy-as-a-Service (EaaS) performance contracting, financing and operational risks are absorbed, funding deployments purely through verified operational savings. By exporting this validated infrastructure playbook internationally, developing nations can bypass fragile, centralized hub-and-spoke grids entirely—leapfrogging directly to resilient, democratized microgrid networks.",
+        "Through Energy-as-a-Service (EaaS) performance contracting, financing and operational risks are absorbed, funding deployments purely through verified operational savings. By exporting this validated infrastructure playbook internationally, developing nations can bypass fragile, centralized hub-and-spoke grids entirely, leapfrogging directly to resilient, democratized microgrid networks.",
       ],
       component: <ParetoOptimalExplorer />,
     },
@@ -608,7 +608,7 @@ export function ProfessionalRoadmapPillars() {
           The Transactive Energy Roadmap
         </h2>
         <p className="mt-2 max-w-3xl text-sm sm:text-base text-slate-600 dark:text-slate-300 font-serif leading-relaxed">
-          Strategic and tactical implementation pillars for a sustainable, equitable future—re-architecting centralized grid monopolies into intelligent, decentralized networks of edge agency.
+          Strategic and tactical implementation pillars for a sustainable, equitable future, re-architecting centralized grid monopolies into intelligent, decentralized networks of edge agency.
         </p>
       </div>
 

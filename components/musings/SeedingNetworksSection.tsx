@@ -29,7 +29,7 @@ const DOCUMENTS: Document[] = [
     title: "The Intelligent Living Network",
     subtitle: "A Framework for Distributed Intelligence in Community-Scale Energy Systems",
     description:
-      "A systems architecture framework for transitioning centralized utility infrastructure toward distributed, community-owned energy networks—detailing control hierarchies, transactive dispatch logic, and resilience proofs.",
+      "A systems architecture framework for transitioning centralized utility infrastructure toward distributed, community-owned energy networks: control hierarchies, transactive dispatch logic, and resilience proofs.",
     tags: ["Grid Architecture", "DERMS", "Transactive Control", "Resilience"],
     pages: "7.73 MB",
     pdfUrl: assetUrl("thought pieces/The_Intelligent_Living_Network.pdf"),
@@ -300,7 +300,7 @@ export function SeedingNetworksSection() {
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-2xl leading-relaxed">
                 Systems philosophy translated into executable architecture. These roadmaps and whitepapers
-                seed distributed, community-scale infrastructure—the applied proof of concept for every
+                seed distributed, community-scale infrastructure: the applied proof of concept for every
                 philosophical conviction expressed in the essay above.
               </p>
             </div>

@@ -1,3 +1,5 @@
+import { assetUrl } from "@/lib/assets"
+
 export interface ProjectMilestone {
   date: string
   title: string
@@ -39,6 +41,8 @@ export interface ProjectStarCluster {
   /** Subfolder relative to the project's own R2 prefix. Omit when the cluster's photos live directly in the project root folder (use mediaFilter to pick them out of the shared folder). */
   folder?: string
   mediaFilter?: string[]
+  /** Section heading the cluster is filed under in the constellation tab bar, e.g. "Cruciferous Guild". */
+  group?: string
 }
 
 export interface CreativeProjectConfig {
@@ -156,7 +160,7 @@ export const creativeProjectOverrides: Record<string, CreativeProjectConfig> = {
         date: "2023",
         title: "Women and Watts",
         description:
-          "Inspired by Barefoot Grandmothers — women empowering communities with renewable energy. Graphite on paper, signed 2023.",
+          "Inspired by Barefoot Grandmothers, women empowering communities with renewable energy. Graphite on paper, signed 2023.",
         clusterId: "women-and-watts",
       },
       {
@@ -406,14 +410,14 @@ export const creativeProjectOverrides: Record<string, CreativeProjectConfig> = {
     clusterEmptyMessage: "No sign photos loaded",
     tags: ["keepsake", "street art", "Hong Kong", "high school", "nostalgia", "interactive sign"],
     description:
-      "The legendary tale of the Tweed Road (陶域道) street sign in Hong Kong. After friends sneakily added a 'y' to christen it 'Tweedy Road'—only for the city to replace it—a clandestine farewell operation liberated the sign, transforming it into a cherished double-sided memory board signed by lifelong friends.",
+      "The legendary tale of the Tweed Road (陶域道) street sign in Hong Kong. After friends sneakily added a 'y' to christen it 'Tweedy Road' and the city replaced it, a clandestine farewell operation liberated the sign, transforming it into a cherished double-sided memory board signed by lifelong friends.",
     inspiration: {
       narrative:
-        "In high school, friendship is lived in the small rebellions, inside jokes, and shared spaces that become sacred. Tweedy Road was our tribute to 2D—a little stroke of ink on a city street that turned the ordinary landscape into a personal landmark.",
+        "In high school, friendship is lived in the small rebellions, inside jokes, and shared spaces that become sacred. Tweedy Road was our tribute to 2D, a little stroke of ink on a city street that turned the ordinary landscape into a personal landmark.",
     },
     mission: {
       narrative:
-        "When the city replaced the altered sign, our friends took matters into their own hands: 'illegal actions have been taken just for you :)'. The liberated sign became a traveling canvas—front side bearing the bold 'Tweedy Road / 陶域道', reverse side covered in handwritten letters, photos, signatures, and reminders that 'dinosaurs crush turtles!'",
+        "When the city replaced the altered sign, our friends took matters into their own hands: 'illegal actions have been taken just for you :)'. The liberated sign became a traveling canvas: front side bearing the bold 'Tweedy Road / 陶域道', reverse side covered in handwritten letters, photos, signatures, and reminders that 'dinosaurs crush turtles!'",
     },
     milestones: [
       {
@@ -497,18 +501,19 @@ export const creativeProjectOverrides: Record<string, CreativeProjectConfig> = {
   "mad-scientists-homesteading-endeavors": {
     title: "Mad scientist's homesteading endeavors: kitchen alchemy, cultivation and forage",
     subtitle: "From casein molecular gastronomy to oyster flushes, Stanford brassicas & moringa",
-    cover: "https://assets.trudie.dpdns.org/projects/edible%20science%20experiments/DIY%20melty%20cheese%20infographic.png",
-    previewFit: "contain",
+    // Cover from the mushroom section, the most representative of Trudie's work
+    cover: assetUrl("projects/homestead/funghi/sf_magic_gift/housewarming_01.JPG"),
+    previewFit: "cover",
     clusterSectionTitle: "The Living Constellation: Plants, Fungi & Alchemy Across Time",
     clusterSectionSubtitle:
-      "Every cluster marks an epoch in cultivation and culinary science, mapped by plant type, microclimate, and chronological trajectory.",
+      "Every cluster marks an epoch in cultivation and culinary science, mapped by plant type, microclimate, and chronological trajectory. Click any cluster tab to lazily load its galaxy of images.",
     clusterEmptyMessage: "No artifacts loaded for this cluster",
     tags: ["homestead", "food science", "mycelium", "cruciferous", "permaculture", "foraging", "gastronomy", "biochemistry"],
     description:
       "Bridging the laboratory bench and the soil: deconstructing cheese sauces with sodium citrate chelation, fruiting oyster mushroom mycelium on sawdust, tracking brassica ontogeny from Stanford Farm cotyledons to winter rosettes, and cultivating drought-resilient moringa and succulent purslane.",
     inspiration: {
       narrative:
-        "Homesteading and culinary experimentation are not escapes from engineering—they are systems thinking in its most intimate, tangible, and delicious medium. Whether observing the mathematical branching of brassica cotyledons at the Stanford farm, nurturing subterranean fungal networks, or balancing ionic calcium charges in a hot emulsion, working with living biology demands humility, precise observation, and constant curiosity.",
+        "Homesteading and culinary experimentation are not escapes from engineering: they are systems thinking in its most intimate, tangible, and delicious medium. Whether observing the mathematical branching of brassica cotyledons at the Stanford farm, nurturing subterranean fungal networks, or balancing ionic calcium charges in a hot emulsion, working with living biology demands humility, precise observation, and constant curiosity.",
     },
     mission: {
       narrative:
@@ -522,7 +527,7 @@ export const creativeProjectOverrides: Record<string, CreativeProjectConfig> = {
           "Germinating broccoli seeds in greenhouse flat trays at the Stanford Campus Farm. Documenting embryonic cotyledon unfolding, first serrated true leaves, root plug development, and bed transplantation.",
         location: "Stanford Campus Farm, Palo Alto, CA",
         flag: "us",
-        clusterId: "cruciferous-guild",
+        clusterId: "broccoli",
       },
       {
         date: "2016–2018",
@@ -531,7 +536,7 @@ export const creativeProjectOverrides: Record<string, CreativeProjectConfig> = {
           "Wandering damp Northern California coastal conifer and oak understories with a macro lens, hunting wild polypores, turkey tails, and chanterelle mycelial ecologies.",
         location: "Northern California Forests",
         flag: "us",
-        clusterId: "funghi-daydreams",
+        clusterId: "northern-forays",
       },
       {
         date: "2018–2019",
@@ -540,7 +545,7 @@ export const creativeProjectOverrides: Record<string, CreativeProjectConfig> = {
           "Cultivating fruiting pearl and king oyster mushroom blocks on hydrated sawdust and grain substrates, plus the memorable housewarming gift terrarium flush.",
         location: "San Francisco Bay Area, CA",
         flag: "us",
-        clusterId: "funghi-daydreams",
+        clusterId: "oyster-blocks",
       },
       {
         date: "2018–2024",
@@ -549,7 +554,7 @@ export const creativeProjectOverrides: Record<string, CreativeProjectConfig> = {
           "Scaling multi-year edible crop rotations: spiraling axillary buds of Brussels sprouts, crunchy Gai Lan, bulbous purple Kohlrabi, and winter-hardy broccoli rosettes.",
         location: "California Garden Plots",
         flag: "us",
-        clusterId: "cruciferous-guild",
+        clusterId: "broccoli",
       },
       {
         date: "2020–2022",
@@ -580,57 +585,138 @@ export const creativeProjectOverrides: Record<string, CreativeProjectConfig> = {
       },
     ],
     starClusters: [
+      // ---- HEADLINE HIGHLIGHTS ----
       {
-        id: "kitchen-alchemy",
-        label: "Kitchen Alchemy & Casein Emulsions",
-        date: "2024–2026",
-        detail: "Sodium citrate chelation, cheese sauce video & molecular gastronomy",
-        prefix: "projects/edible science experiments/",
+        id: "homestead-highlights",
+        label: "🌿 Homestead Highlights",
+        date: "2018–2024",
+        detail: "Four headline images from the homestead root",
+        group: "Homestead Highlights",
+        prefix: "projects/homestead/",
+        mediaFilter: ["IMG_0007", "IMG_9450", "IMG_9451", "IMG_9452"],
       },
+      // ---- CRUCIFEROUS ----
       {
-        id: "funghi-daydreams",
-        label: "Fungi Hallucinatory Daydreams, Pipedreams & Forays",
-        date: "2016–2019",
-        detail: "Northern wild forays, indoor fruiting oyster blocks & housewarming flush",
-        folder: "funghi",
-      },
-      {
-        id: "cruciferous-guild",
-        label: "The Cruciferous Guild (Brassica Botany)",
+        id: "broccoli",
+        label: "🥦 Broccoli (2012–2024)",
         date: "2012–2024",
-        detail: "Stanford farm cotyledons, winter broccoli, gai lan, kohlrabi & brussels sprouts",
-        folder: "cruciferous",
+        detail: "Stanford cotyledons to winter rosettes across 12 years",
+        group: "The Cruciferous Guild",
+        folder: "cruciferous/broccoli",
       },
+      {
+        id: "brussel-sprouts",
+        label: "🌿 Brussels Sprouts",
+        date: "2018–2022",
+        detail: "Spiraling axillary buds & frost-sweetened heads",
+        group: "The Cruciferous Guild",
+        folder: "cruciferous/brussel sprouts",
+      },
+      {
+        id: "gai-lan",
+        label: "🌱 Gai Lan",
+        date: "2019–2022",
+        detail: "Chinese broccoli flowering shoots before bolt",
+        group: "The Cruciferous Guild",
+        folder: "cruciferous/gai lan",
+      },
+      {
+        id: "kohlrabi",
+        label: "💜 Kohlrabi",
+        date: "2020–2022",
+        detail: "Swollen bulbous stems, alien geometry in the garden",
+        group: "The Cruciferous Guild",
+        folder: "cruciferous/kohlrabi",
+      },
+      {
+        id: "arugula",
+        label: "🌿 Arugula",
+        date: "2019–2022",
+        detail: "Peppery wild-type rosettes & lobed foliage",
+        group: "The Cruciferous Guild",
+        folder: "cruciferous/arugula",
+      },
+      // ---- COMPANION PLANTS ----
       {
         id: "moringa-canopy",
-        label: "Moringa Oleifera (Miracle Tree Canopy)",
+        label: "🌳 Moringa Miracle Tree",
         date: "2020–2022",
-        detail: "Germinating winged seeds, delicate pinnate leaves & microgreen harvests",
+        detail: "Winged seeds, pinnate foliage & microgreen harvests",
+        group: "Companion Plants & Forage",
         folder: "moringa",
       },
       {
         id: "purslane-forage",
-        label: "Purslane & Succulent Forage",
+        label: "🥗 Purslane & Succulent Forage",
         date: "2022–2024",
-        detail: "Wild omega-3 fatty acids, succulent mucilage & drought-resilient cuttings",
+        detail: "Omega-3 succulent, wild and cultivated patches",
+        group: "Companion Plants & Forage",
         folder: "purslane",
       },
       {
         id: "flavor-bombs",
-        label: "Flavor Bombs, Shishitos & Pollinees",
+        label: "🌶️ Flavor Bombs",
         date: "2020–2024",
-        detail: "Toothache tingling plant, sweet basil, alliums, blistered peppers & native pollinators",
+        detail: "Toothache plant, basil, alliums & shishito peppers",
+        group: "Flavor Bombs & Pollinators",
         folder: "flavor bombs",
       },
       {
         id: "pollinees-mutualisms",
-        label: "Mutualist Pollinees & Companion Habitat",
+        label: "🐝 Mutualist Pollinees",
         date: "2021–2024",
-        detail: "Native hoverflies, solitary bees & micro-habitat flower visits",
+        detail: "Native hoverflies, solitary bees & floral visitors",
+        group: "Flavor Bombs & Pollinators",
         folder: "pollinees",
+      },
+      // ---- FUNGI ----
+      {
+        id: "northern-forays",
+        label: "🍄 Northern Wild Forays",
+        date: "2016–2018",
+        detail: "Wild polypores & chanterelles in coastal conifer forest",
+        group: "Fungi: Daydreams, Pipedreams & Forays",
+        folder: "funghi/northern_forays",
+      },
+      {
+        id: "oyster-blocks",
+        label: "🧫 Pearl Oyster Blocks",
+        date: "2018–2019",
+        detail: "Fruiting Pleurotus ostreatus on sawdust substrates",
+        group: "Fungi: Daydreams, Pipedreams & Forays",
+        folder: "funghi/oyster_blocks",
+      },
+      {
+        id: "king-oyster",
+        label: "👑 King Oyster Flushes",
+        date: "2018–2019",
+        detail: "Pleurotus eryngii, firm meaty stems & silky caps",
+        group: "Fungi: Daydreams, Pipedreams & Forays",
+        folder: "funghi/king_oyster",
+      },
+      {
+        id: "sf-magic-gift",
+        label: "🎁 SF Housewarming Gift",
+        date: "2019",
+        detail: "Live oyster mushroom terrarium gifted at housewarming",
+        group: "Fungi: Daydreams, Pipedreams & Forays",
+        folder: "funghi/sf_magic_gift",
+      },
+      // ---- KITCHEN ALCHEMY ----
+      {
+        id: "kitchen-alchemy",
+        label: "🧪 Kitchen Alchemy",
+        date: "2024–2026",
+        detail: "Sodium citrate chelation, cheese video & food chemistry",
+        group: "Kitchen Alchemy",
+        prefix: "projects/edible science experiments/",
       },
     ],
     captions: {
+      "IMG_0007.JPG": "Homestead snapshot: a moment from the garden's quiet life.",
+      "IMG_9450.webp": "Garden life at the homestead, caught in late afternoon light.",
+      "IMG_9451.webp": "The homestead at rest: cultivated beds and wild edges.",
+      "IMG_9452.webp": "Looking out over the homestead through seasons of growth.",
       "broccoli_2012_campus_farm_01_cotyledon.JPG": "Stanford Campus Farm, 2012: The initial unfolding of embryonic cotyledon leaves from potting mix.",
       "broccoli_2012_campus_farm_04_early_true_leaf.JPG": "First true leaves expanding with distinctive brassica veining.",
       "broccoli_2012_campus_farm_07_true_leaf.JPG": "Emergence of first serrated true leaves showing early brassica venation.",
@@ -643,6 +729,8 @@ export const creativeProjectOverrides: Record<string, CreativeProjectConfig> = {
       "broccoli_2018_spring_20_mature_foliage.JPG": "Lush waxy glaucous foliage protecting the brassica against moisture loss.",
       "broccoli_2018_2019_winter_05_spring_mature.JPG": "Overwintered broccoli heads concentrating natural sugars and glucosinolates following seasonal frosts.",
       "broccoli_2019_fall_04_mature.JPG": "Autumn harvest: Compact, nutrient-dense broccoli florets ready for the kitchen.",
+      "broccoli_2024_spring_01_young_sprouts.JPEG": "2024 Spring broccoli: tender first sprouts emerging in containers.",
+      "broccoli_2024_spring_03_bolting_stem.webp": "Late spring bolting stem with glucosinolate-rich secondary florets.",
       "IMG_8501.jpg": "Towering Brussels sprout stalk with tightly coiled axillary leaf buds along the main stem.",
       "IMG_7963.webp": "Axillary Brussels sprout buds swelling at each leaf node.",
       "IMG_7984.webp": "Microclimate frost hardening the sugars inside developing Brussels sprouts.",

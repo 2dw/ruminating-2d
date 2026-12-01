@@ -97,7 +97,7 @@ export async function GET() {
     const umbrellaCover = umbrellaOverride?.cover?.startsWith("http")
       ? umbrellaOverride.cover
       : new URL(
-          encodeURI("projects/edible science experiments/DIY melty cheese infographic.png"),
+          encodeURI("projects/homestead/funghi/sf_magic_gift/housewarming_01.JPG"),
           ASSETS_BASE,
         ).toString()
 

@@ -14,7 +14,7 @@ const s3Client = new S3Client({
 
 function getMediaType(filename: string): string {
   const ext = filename.split(".").pop()?.toLowerCase() || ""
-  if (["jpg", "jpeg", "png", "webp", "avif"].includes(ext)) return "image"
+  if (["jpg", "jpeg", "png", "webp", "avif", "heic"].includes(ext)) return "image"
   if (ext === "gif") return "animation"
   if (["mp4", "webm", "mov"].includes(ext)) return "video"
   if (["pdf"].includes(ext)) return "document"
@@ -57,18 +57,21 @@ export async function GET(request: Request) {
           key.endsWith(".jpeg") ||
           key.endsWith(".png") ||
           key.endsWith(".avif") ||
+          key.endsWith(".heic") ||
           key.endsWith(".gif") ||
           key.endsWith(".mp4") ||
           key.endsWith(".webm") ||
           key.endsWith(".mov") ||
           key.endsWith(".pdf") ||
-          key.endsWith(".docx") ||
-          key.endsWith(".doc") ||
-          key.endsWith(".txt") ||
-          key.endsWith(".md") ||
-          key.endsWith(".rtf") ||
-          key.endsWith(".pptx") ||
-          key.endsWith(".ppt") ||
+          (includeText && (
+            key.endsWith(".docx") ||
+            key.endsWith(".doc") ||
+            key.endsWith(".txt") ||
+            key.endsWith(".md") ||
+            key.endsWith(".rtf") ||
+            key.endsWith(".pptx") ||
+            key.endsWith(".ppt")
+          )) ||
           key.endsWith(".svg")
         )
       })
@@ -107,7 +110,9 @@ export async function GET(request: Request) {
       },
       {
         headers: {
-          "Cache-Control": "no-store, max-age=0",
+          // Cache for 5 minutes in CDN/browser, serve stale for 60s while revalidating.
+          // R2 listings rarely change between sessions; this removes the biggest latency spike.
+          "Cache-Control": "public, s-maxage=300, stale-while-revalidate=60",
         },
       },
     )

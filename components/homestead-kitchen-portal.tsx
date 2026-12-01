@@ -1,14 +1,12 @@
 "use client"
 
-import { useState } from "react"
+import { Fragment, useMemo, useState } from "react"
 import Image from "next/image"
 import { motion, AnimatePresence } from "framer-motion"
 import {
-  FlaskConical,
   Sparkles,
   Layers,
   Play,
-  Pause,
   Download,
   FileText,
   Calculator,
@@ -24,10 +22,13 @@ import {
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { ASSETS_BASE } from "@/lib/assets"
+import { resizedImageUrl } from "@/lib/image-url"
 
 interface HomesteadKitchenPortalProps {
   onJumpToCluster?: (clusterId: string) => void
   focusedCluster?: string | null
+  /** Star clusters from the project config, used to build the quick-jump pills. */
+  clusters?: { id: string; label: string; group?: string }[]
 }
 
 const CHEESE_VIDEO_URL = new URL(
@@ -40,29 +41,70 @@ const CHEESE_INFOGRAPHIC_URL = new URL(
   ASSETS_BASE,
 ).toString()
 
+// The raw infographic PNG weighs several megabytes, so every on-page use goes
+// through Cloudflare's on-the-fly resizer instead.
+const CHEESE_INFOGRAPHIC_PREVIEW = resizedImageUrl(CHEESE_INFOGRAPHIC_URL, { width: 1400, quality: 85 })
+const CHEESE_INFOGRAPHIC_FULL = resizedImageUrl(CHEESE_INFOGRAPHIC_URL, { width: 2400, quality: 90 })
+
 const CHEESE_PDF_URL = new URL(
   encodeURI("projects/edible science experiments/Cheese_Sauce_Science.pdf"),
   ASSETS_BASE,
 ).toString()
 
-const CLUSTERS = [
-  { id: "kitchen-alchemy", label: "Kitchen Alchemy", icon: "🧪", desc: "Sodium citrate & casein emulsions" },
-  { id: "funghi-daydreams", label: "Fungi Daydreams", icon: "🍄", desc: "Northern forays & fruiting oysters" },
-  { id: "cruciferous-guild", label: "Cruciferous Guild", icon: "🥦", desc: "Stanford cotyledons & brassica ontogeny" },
-  { id: "moringa-canopy", label: "Moringa Miracle", icon: "🌿", desc: "Winged seeds & drumstick tree canopy" },
-  { id: "purslane-forage", label: "Purslane Forage", icon: "🥗", desc: "Succulent omega-3 & wild greens" },
-  { id: "flavor-bombs", label: "Flavor Bombs", icon: "🌶️", desc: "Toothache tingling, basil & alliums" },
-  { id: "pollinees-mutualisms", label: "Mutualist Pollinees", icon: "🐝", desc: "Solitary bees & hoverfly mutualisms" },
-]
+/** Tooltip notes keyed by cluster id for the quick-jump pills. */
+const CLUSTER_DESCS: Record<string, string> = {
+  "homestead-highlights": "Four headline homestead photographs",
+  "broccoli": "Stanford cotyledons & brassica ontogeny",
+  "brussel-sprouts": "Spiraling axillary buds & frost-sweetened heads",
+  "gai-lan": "Chinese broccoli flowering shoots",
+  "kohlrabi": "Swollen bulbous stems & alien geometry",
+  "arugula": "Peppery wild-type rosettes",
+  "moringa-canopy": "Winged seeds & drumstick tree canopy",
+  "purslane-forage": "Succulent omega-3 & wild greens",
+  "flavor-bombs": "Toothache tingling, basil & alliums",
+  "pollinees-mutualisms": "Solitary bees & hoverfly mutualisms",
+  "northern-forays": "Wild polypores & chanterelles",
+  "oyster-blocks": "Fruiting oyster blocks on sawdust",
+  "king-oyster": "Pleurotus eryngii flushes",
+  "sf-magic-gift": "Housewarming mushroom terrarium",
+  "kitchen-alchemy": "Sodium citrate & casein emulsions",
+}
+
+/** Leading emoji from a cluster label, falling back to a generic marker. */
+function clusterIcon(label: string) {
+  const match = label.match(/^(\p{Extended_Pictographic}[\uFE0F\u200D]*)\s*/u)
+  return match ? match[1] : "✦"
+}
+
+/** Cluster label with its leading emoji stripped. */
+function clusterName(label: string) {
+  return label.replace(/^\p{Extended_Pictographic}[\uFE0F\u200D]*\s*/u, "")
+}
 
 export function HomesteadKitchenPortal({
   onJumpToCluster,
   focusedCluster,
+  clusters = [],
 }: HomesteadKitchenPortalProps) {
-  const [activeTab, setActiveTab] = useState<"video" | "infographic" | "biology">("video")
+  // Living ecosystem notes lead: cultivation is the heart of this project and
+  // must never hide behind the kitchen experiments.
+  const [activeTab, setActiveTab] = useState<"video" | "infographic" | "biology">("biology")
   const [cheeseWeight, setCheeseWeight] = useState<number>(200)
   const [showLightbox, setShowLightbox] = useState(false)
   const [isPlaying, setIsPlaying] = useState(false)
+
+  // Cluster pills bucketed by group so each foray reads as its own labelled run.
+  const pillGroups = useMemo(() => {
+    if (clusters.length === 0) return [] as [string, typeof clusters][]
+    const groups = new Map<string, typeof clusters>()
+    for (const cl of clusters) {
+      const key = cl.group ?? ""
+      const bucket = groups.get(key)
+      if (bucket) bucket.push(cl)
+      else groups.set(key, [cl])
+    }
+    return Array.from(groups.entries())
+  }, [clusters])
 
   // Chelation ratio calculations (standard food science: ~93% liquid, ~3.0% sodium citrate)
   const liquidVolume = Math.round(cheeseWeight * 0.93)
@@ -80,22 +122,36 @@ export function HomesteadKitchenPortal({
             <div>
               <div className="flex items-center gap-2">
                 <span className="flex h-6 items-center rounded-full bg-emerald-500/10 px-2.5 text-[11px] font-semibold tracking-wider text-emerald-400 border border-emerald-500/20">
-                  <FlaskConical className="mr-1.5 h-3.5 w-3.5" />
-                  LABORATORY BENCH & LIVING GUILD
+                  <Sprout className="mr-1.5 h-3.5 w-3.5" />
+                  LIVING GUILD & LABORATORY BENCH
                 </span>
-                <span className="text-xs font-mono text-slate-400">BIOPHYSICS ↔ PERMACULTURE</span>
+                <span className="text-xs font-mono text-slate-400">PERMACULTURE ↔ BIOPHYSICS</span>
               </div>
               <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl font-serif">
                 Mad Scientist&apos;s Homesteading Lab
               </h2>
               <p className="mt-1 text-sm text-slate-300 max-w-2xl leading-relaxed">
-                Deconstructing food chemistry from the molecular scale to the living garden: sodium citrate calcium chelation,
-                fruiting indoor mycelial blocks, Stanford Farm cotyledon ontogeny, and drought-resilient superfoods.
+                Growing food as a systems practice: Stanford Farm brassica ontogeny, drought-resilient moringa and
+                succulent purslane, wild fungal forays and indoor fruiting blocks, then the kitchen bench where sodium
+                citrate chelation turns stubborn curds into silky emulsions.
               </p>
             </div>
 
-            {/* Stage Selector Tabs */}
-            <div className="flex items-center rounded-xl bg-slate-900/80 p-1 border border-slate-700/60 shadow-inner">
+            {/* Stage Selector Tabs: cultivation leads, kitchen follows */}
+            <div className="flex flex-wrap items-center rounded-xl bg-slate-900/80 p-1 border border-slate-700/60 shadow-inner">
+              <button
+                type="button"
+                onClick={() => setActiveTab("biology")}
+                className={cn(
+                  "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-all duration-200",
+                  activeTab === "biology"
+                    ? "bg-emerald-600 text-white shadow-md shadow-emerald-900/40"
+                    : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/60",
+                )}
+              >
+                <Sprout className="h-3 w-3" />
+                Garden Guild Notes
+              </button>
               <button
                 type="button"
                 onClick={() => setActiveTab("video")}
@@ -107,7 +163,7 @@ export function HomesteadKitchenPortal({
                 )}
               >
                 <Play className="h-3 w-3" />
-                Lab Video & Chelation
+                Lab Bench & Chelation
               </button>
               <button
                 type="button"
@@ -120,50 +176,45 @@ export function HomesteadKitchenPortal({
                 )}
               >
                 <Layers className="h-3 w-3" />
-                DIY Infographic & Ratio
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveTab("biology")}
-                className={cn(
-                  "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-all duration-200",
-                  activeTab === "biology"
-                    ? "bg-emerald-600 text-white shadow-md shadow-emerald-900/40"
-                    : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/60",
-                )}
-              >
-                <Sprout className="h-3 w-3" />
-                Living Ecosystem Notes
+                Infographic & Ratio Bench
               </button>
             </div>
           </div>
 
           {/* Quick-Jump Cluster Pills */}
-          <div className="mt-4 flex flex-wrap items-center gap-2 pt-1">
+          <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1.5 pt-1">
             <span className="text-[11px] font-mono text-slate-400 mr-1 flex items-center gap-1">
               <Compass className="h-3 w-3 text-emerald-400" />
               CONSTELLATION EPOCHS:
             </span>
-            {CLUSTERS.map((cl) => {
-              const isSelected = focusedCluster === cl.id
-              return (
-                <button
-                  key={cl.id}
-                  type="button"
-                  onClick={() => onJumpToCluster?.(cl.id)}
-                  className={cn(
-                    "flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs transition-all border",
-                    isSelected
-                      ? "border-emerald-400 bg-emerald-500/20 text-emerald-200 shadow-sm shadow-emerald-500/30"
-                      : "border-slate-800 bg-slate-900/60 text-slate-300 hover:border-slate-700 hover:bg-slate-800/80 hover:text-white",
-                  )}
-                  title={cl.desc}
-                >
-                  <span>{cl.icon}</span>
-                  <span className="font-medium">{cl.label}</span>
-                </button>
-              )
-            })}
+            {pillGroups.map(([groupLabel, groupClusters], groupIndex) => (
+              <Fragment key={groupLabel || "ungrouped"}>
+                {groupIndex > 0 && (
+                  <span className="h-4 w-px bg-slate-700/70" aria-hidden="true" />
+                )}
+                {groupClusters.map((cl) => {
+                  const isSelected = focusedCluster === cl.id
+                  const desc = CLUSTER_DESCS[cl.id]
+                  return (
+                    <button
+                      key={cl.id}
+                      type="button"
+                      onClick={() => onJumpToCluster?.(cl.id)}
+                      className={cn(
+                        "flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs transition-all border",
+                        isSelected
+                          ? "border-emerald-400 bg-emerald-500/20 text-emerald-200 shadow-sm shadow-emerald-500/30"
+                          : "border-slate-800 bg-slate-900/60 text-slate-300 hover:border-slate-700 hover:bg-slate-800/80 hover:text-white",
+                      )}
+                      title={desc ? `${groupLabel} · ${desc}` : groupLabel}
+                    >
+                      <span>{clusterIcon(cl.label)}</span>
+                      <span className="font-medium">{clusterName(cl.label)}</span>
+                    </button>
+                  )
+                })}
+              </Fragment>
+            ))}
           </div>
 
           {/* Tab Content Display */}
@@ -188,7 +239,7 @@ export function HomesteadKitchenPortal({
                         playsInline
                         preload="metadata"
                         className="h-full w-full object-cover"
-                        poster={CHEESE_INFOGRAPHIC_URL}
+                        poster={CHEESE_INFOGRAPHIC_PREVIEW}
                         onPlay={() => setIsPlaying(true)}
                         onPause={() => setIsPlaying(false)}
                       />
@@ -269,7 +320,7 @@ export function HomesteadKitchenPortal({
                       onClick={() => setShowLightbox(true)}
                     >
                       <Image
-                        src={CHEESE_INFOGRAPHIC_URL}
+                        src={CHEESE_INFOGRAPHIC_PREVIEW}
                         alt="DIY Melty Cheese Infographic"
                         fill
                         className="object-contain transition-transform duration-300 group-hover:scale-[1.02]"
@@ -456,7 +507,7 @@ export function HomesteadKitchenPortal({
               </button>
               <div className="relative h-[80vh] w-[85vw] max-w-4xl">
                 <Image
-                  src={CHEESE_INFOGRAPHIC_URL}
+                  src={CHEESE_INFOGRAPHIC_FULL}
                   alt="DIY Melty Cheese Infographic Lightbox"
                   fill
                   className="object-contain"

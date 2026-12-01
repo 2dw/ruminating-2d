@@ -71,7 +71,7 @@ export default function ProfessionalPage() {
             Professional Repertoire
           </h1>
           <p className="mx-auto max-w-3xl text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed font-serif">
-            Engineering and product leadership at the frontier of distributed energy—building platforms that prove intelligent systems and equitable access are not in conflict, but mutually reinforcing.
+            Engineering and product leadership at the frontier of distributed energy, building platforms that prove intelligent systems and equitable access are not in conflict, but mutually reinforcing.
           </p>
 
           {/* Core Metrics Ribbon */}

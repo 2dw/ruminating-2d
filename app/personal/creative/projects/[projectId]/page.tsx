@@ -110,6 +110,7 @@ export default function CreativeProjectPage() {
             label: cluster.label,
             date: cluster.date,
             detail: cluster.detail,
+            group: cluster.group,
             mediaFilter: cluster.mediaFilter,
             prefix: cluster.prefix
               ? cluster.prefix
@@ -279,6 +280,7 @@ export default function CreativeProjectPage() {
               <HomesteadKitchenPortal
                 onJumpToCluster={jumpToCluster}
                 focusedCluster={focusedCluster}
+                clusters={resolvedClusters}
               />
             </motion.div>
           )}

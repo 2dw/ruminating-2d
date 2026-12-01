@@ -8,6 +8,7 @@ import { motion } from "framer-motion"
 import { BookOpen, Home, Lightbulb, Moon, Sparkles, Sun } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import { WorldSwitcher } from "@/components/world-switcher"
 
 const tabs = [
   { title: "Me Until Now", href: "/professional/me", icon: <BookOpen className="h-4 w-4" /> },
@@ -85,6 +86,7 @@ export default function ProfessionalLayout({ children }: { children: ReactNode }
               >
                 Professional Repertoire
               </motion.h1>
+              <WorldSwitcher accent="green" />
             </div>
 
             <div className="relative hidden md:block">

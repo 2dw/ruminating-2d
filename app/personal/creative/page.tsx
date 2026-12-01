@@ -20,6 +20,7 @@ import {
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { useProjects } from "@/contexts/projects-context"
 import { creativeProjectOverrides } from "@/config/creative-projects"
+import { IMAGE_WIDTHS, thumbUrl } from "@/lib/image-url"
 
 interface CreativeProjectCard {
   id: string
@@ -344,7 +345,7 @@ export default function PersonalCreativePage() {
                             onContextMenu={(event) => event.preventDefault()}
                           >
                             <Image
-                              src={previewSrc}
+                              src={thumbUrl(previewSrc, IMAGE_WIDTHS.card, 80)}
                               alt=""
                               fill
                               draggable={false}

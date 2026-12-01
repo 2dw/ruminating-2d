@@ -8,6 +8,7 @@ import { Camera } from "lucide-react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { DynamicFrame } from "@/components/dynamic-frame"
 import { useAlbums } from "@/contexts/albums-context"
+import { IMAGE_WIDTHS, thumbUrl } from "@/lib/image-url"
 import AlbumNavigation from "@/components/album-navigation"
 
 export default function PersonalImageryPage() {
@@ -92,7 +93,7 @@ export default function PersonalImageryPage() {
                     onContextMenu={(event) => event.preventDefault()}
                   >
                     <Image
-                      src={albumPreviews[album.id] ?? album.cover ?? "/placeholder.jpg"}
+                      src={thumbUrl(albumPreviews[album.id] ?? album.cover, IMAGE_WIDTHS.card) ?? "/placeholder.jpg"}
                       alt={`${album.title} cover`}
                       fill
                       draggable={false}

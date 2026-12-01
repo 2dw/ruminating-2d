@@ -58,7 +58,7 @@ export function ArchiveDrawer() {
                   <span>Author&apos;s Archival Note: On Looking Back</span>
                 </div>
                 <p>
-                  Reading initial writings from the start of an intellectual journey is an exercise in vulnerability. The early arguments are impatient, occasionally intense, and filled with the fierce idealism of an aspiring engineer refusing to accept that human apathy is an immutable law. We preserve these essays here in full because they demonstrate a fundamental truth: <em>the core instinct never altered</em>. The initial call for grassroots responsibility against systemic inertia simply grew into the current and future engineering architectures—community microgrids, virtual power plants, and distributed energy networks—that make that agency real.
+                  Reading initial writings from the start of an intellectual journey is an exercise in vulnerability. The early arguments are impatient, occasionally intense, and filled with the fierce idealism of an aspiring engineer refusing to accept that human apathy is an immutable law. We preserve these essays here in full because they demonstrate a fundamental truth: <em>the core instinct never altered</em>. The initial call for grassroots responsibility against systemic inertia simply grew into the current and future engineering architectures (community microgrids, virtual power plants, and distributed energy networks) that make that agency real.
                 </p>
               </div>
 

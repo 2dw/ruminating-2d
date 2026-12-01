@@ -153,7 +153,7 @@ export const SomaticEntrainmentTuner: React.FC = () => {
       label: "System Telemetry Overview",
       detail:
         coherence > 75
-          ? "Phase-Locked Resonance (~0.1 Hz): Enteric slow waves, heart rate variability (HRV), and cortical rhythms align into a coherent carrier wave—optimizing somatic energy flow."
+          ? "Phase-Locked Resonance (~0.1 Hz): Enteric slow waves, heart rate variability (HRV), and cortical rhythms align into a coherent carrier wave, optimizing somatic energy flow."
           : "Asynchronous Load: Cognitive prefrontal override introduces high-frequency noise, dampening subtle autonomic and visceral telemetry.",
     },
     enteric: {
@@ -264,7 +264,7 @@ const SPECIMENS: Specimen[] = [
     locationNote: "Forest Floor & Subsurface Soil",
     naturalPrinciple: "Decentralized Nutrient Routing",
     ecologicalRule:
-      "Fungal threads redistribute carbon, phosphorus, and moisture across root networks without a central dispatcher—treating redundancy as vitality.",
+      "Fungal threads redistribute carbon, phosphorus, and moisture across root networks without a central dispatcher, treating redundancy as vitality.",
     architecturalMirror: "Peer-to-Peer Microgrids & VPPs",
     systemProof:
       "Distributed DER edge nodes share local PV surplus, islanding gracefully to protect community nodes when utility feeders sever.",
@@ -286,7 +286,7 @@ const SPECIMENS: Specimen[] = [
     locationNote: "Mountain Basins & River Tributaries",
     naturalPrinciple: "Scale-Invariant Flow Distribution",
     ecologicalRule:
-      "Branching channels equalize hydraulic pressure across scales—from capillary rills to wide river basins—using minimal path resistance.",
+      "Branching channels equalize hydraulic pressure across scales, from capillary rills to wide river basins, using minimal path resistance.",
     architecturalMirror: "Multi-Scale Resource Topology",
     systemProof:
       "Unifying localized home storage, commercial chillers, and sub-transmission interfaces into self-balancing hydraulic-like networks.",
@@ -650,8 +650,8 @@ export function PersonalPillarsSection() {
       subtitle: "The Inner Microgrid",
       axiom: "Sensing > Forcing",
       essay: [
-        "Long before I studied distributed optimization in power grids, my own nervous system was teaching me the danger of top-down control. Modern life trains us to run our bodies like centralized utilities—issuing executive commands from the prefrontal cortex and overriding fatigue, hunger, or tension until a breaker trips.",
-        "Real resilience works differently. Beneath conscious thought, the enteric nervous system operates like a localized microgrid in the gut, processing chemistry and rhythm without waiting for permission from the brain. Interoception is the telemetry layer—the quiet practice of reading those internal signals before they escalate into alarms. And entrainment is the synchronization protocol: using breath, movement, and circadian light to bring heart rate, gut motility, and neural oscillations into phase. Leading by example starts here—maintaining an internal grid that can island, regulate, and recover on its own.",
+        "Long before I studied distributed optimization in power grids, my own nervous system was teaching me the danger of top-down control. Modern life trains us to run our bodies like centralized utilities, issuing executive commands from the prefrontal cortex and overriding fatigue, hunger, or tension until a breaker trips.",
+        "Real resilience works differently. Beneath conscious thought, the enteric nervous system operates like a localized microgrid in the gut, processing chemistry and rhythm without waiting for permission from the brain. Interoception is the telemetry layer, the quiet practice of reading those internal signals before they escalate into alarms. And entrainment is the synchronization protocol: using breath, movement, and circadian light to bring heart rate, gut motility, and neural oscillations into phase. Leading by example starts here, maintaining an internal grid that can island, regulate, and recover on its own.",
       ],
       tags: ["Enteric Intelligence", "Interoception", "Biological Entrainment", "Sensing > Forcing"],
       component: <SomaticEntrainmentTuner />,
@@ -664,7 +664,7 @@ export function PersonalPillarsSection() {
       axiom: "Reciprocity > Extraction",
       essay: [
         "When I scramble up coastal sandstone or trace the geometry of wind-carved ridges through a camera lens, I am not looking for an escape from engineering. I am looking at the primary source code.",
-        "Nature does not separate aesthetics from structural integrity. A watershed allocates resources without a central dispatcher; a forest floor trades nutrients through fungal mycelium where redundancy is treated as strength rather than waste. Every rock face, tidal pool, and canopy is a lesson in how systems endure volatility by adapting to local terrain rather than fighting it. Paying close attention—through sketching with graphite, cultivating crucifers and fungi, or wandering across continents—keeps my sense of scale honest.",
+        "Nature does not separate aesthetics from structural integrity. A watershed allocates resources without a central dispatcher; a forest floor trades nutrients through fungal mycelium where redundancy is treated as strength rather than waste. Every rock face, tidal pool, and canopy is a lesson in how systems endure volatility by adapting to local terrain rather than fighting it. Paying close attention (through sketching with graphite, cultivating crucifers and fungi, or wandering across continents) keeps my sense of scale honest.",
       ],
       tags: ["Living Systems", "Natural Geometry", "Field Observations", "Reciprocity > Extraction"],
       component: <BiomimeticFieldNotes />,
@@ -676,8 +676,8 @@ export function PersonalPillarsSection() {
       subtitle: "The Liminal Medium & Escape Velocity",
       axiom: "Agency > Automation",
       essay: [
-        "Whether moving across a utility transformer or a glowing glass screen, electrons are the quiet currency that turns intent into action. Yet most digital interfaces treat human beings as passive endpoints—smoothing away friction until agency quietly disappears.",
-        "I treat the interface as a threshold worth testing. Transition is the crossing between physical sensation and digital state; translation is the craft of turning raw telemetry, code, or light into something a human nervous system can intuitively grasp; and transcendence is achieving escape velocity beyond artificial silos—refusing to choose between analytical rigor and poetic wonder, between building scalable infrastructure and cultivating the spirit. It is the leap where technology stops merely optimizing efficiency and begins elevating human agency, ecological reciprocity, and a better planet.",
+        "Whether moving across a utility transformer or a glowing glass screen, electrons are the quiet currency that turns intent into action. Yet most digital interfaces treat human beings as passive endpoints, smoothing away friction until agency quietly disappears.",
+        "I treat the interface as a threshold worth testing. Transition is the crossing between physical sensation and digital state; translation is the craft of turning raw telemetry, code, or light into something a human nervous system can intuitively grasp; and transcendence is achieving escape velocity beyond artificial silos, refusing to choose between analytical rigor and poetic wonder, between building scalable infrastructure and cultivating the spirit. It is the leap where technology stops merely optimizing efficiency and begins elevating human agency, ecological reciprocity, and a better planet.",
       ],
       tags: ["Digital Craft", "Human-Machine Threshold", "Electron Currency", "Escape Velocity", "Transcendence"],
       component: <ThresholdSandbox />,
@@ -696,7 +696,7 @@ export function PersonalPillarsSection() {
           Pillars of Practice
         </h2>
         <p className="mt-2 max-w-3xl text-sm sm:text-base text-slate-600 dark:text-slate-300 font-serif leading-relaxed">
-          How I move through the world, build with intention, and lead by example—anchored by the quiet dialogue between inner biology, ecological systems, and the digital medium.
+          How I move through the world, build with intention, and lead by example, anchored by the quiet dialogue between inner biology, ecological systems, and the digital medium.
         </p>
       </div>
 

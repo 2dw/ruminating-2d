@@ -18,6 +18,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { ASSETS_BASE } from "@/lib/assets"
+import { resizedImageUrl } from "@/lib/image-url"
 
 interface EarningADollarPortalProps {
   prefix?: string
@@ -142,11 +143,11 @@ export function EarningADollarPortal({ prefix = "projects/earning a dollar/" }: 
   const [activeTab, setActiveTab] = useState<"storyboard" | "dollar" | "filmstrip">("storyboard")
   const [currentStepIndex, setCurrentStepIndex] = useState(0)
 
-  const storyboardUrl = `${ASSETS_BASE}/${encodeURI(prefix)}dollarstoryline.JPG`
-  const dollarUrl = `${ASSETS_BASE}/${encodeURI(prefix)}dollar.jpg`
+  const storyboardUrl = resizedImageUrl(`${ASSETS_BASE}/${encodeURI(prefix)}dollarstoryline.JPG`, { width: 1600 })
+  const dollarUrl = resizedImageUrl(`${ASSETS_BASE}/${encodeURI(prefix)}dollar.jpg`, { width: 1200 })
 
   const activeStep = CHRONO_STEPS[currentStepIndex]
-  const currentStepImgUrl = `${ASSETS_BASE}/${encodeURI(prefix)}${activeStep.file}`
+  const currentStepImgUrl = resizedImageUrl(`${ASSETS_BASE}/${encodeURI(prefix)}${activeStep.file}`, { width: 1600 })
 
   return (
     <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white/95 p-6 shadow-sm backdrop-blur transition dark:border-slate-800 dark:bg-slate-950/80 sm:p-8">
@@ -413,7 +414,7 @@ export function EarningADollarPortal({ prefix = "projects/earning a dollar/" }: 
                 <div className="flex gap-2 overflow-x-auto pb-3 pt-1 scrollbar-thin">
                   {CHRONO_STEPS.map((s, idx) => {
                     const isSelected = idx === currentStepIndex
-                    const thumbUrl = `${ASSETS_BASE}/${encodeURI(prefix)}${s.file}`
+                    const thumbUrl = resizedImageUrl(`${ASSETS_BASE}/${encodeURI(prefix)}${s.file}`, { width: 480, quality: 75 })
                     return (
                       <button
                         key={s.step}

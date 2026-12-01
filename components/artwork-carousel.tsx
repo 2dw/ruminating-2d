@@ -9,6 +9,7 @@ import { AlertCircle, ChevronLeft, ChevronRight, RefreshCw } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { DynamicFrame } from "@/components/dynamic-frame"
 import { cn } from "@/lib/utils"
+import { IMAGE_WIDTHS, resizedImageUrl, thumbUrl } from "@/lib/image-url"
 
 interface Artwork {
   key: string
@@ -274,7 +275,7 @@ export function ArtworkCarousel({
                 >
                   <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-white shadow-sm dark:bg-slate-950">
                     <Image
-                      src={getVersionedUrl(piece)}
+                      src={resizedImageUrl(getVersionedUrl(piece), { width: 1400, quality: 86 })}
                       alt={getArtworkCaption(piece, captions, captionMode) || getArtworkTitle(piece.name) || "Artwork"}
                       fill
                       draggable={false}
@@ -348,7 +349,7 @@ export function ArtworkCarousel({
                   aria-current={selectedIndex === index}
                 >
                   <Image
-                    src={getVersionedUrl(piece)}
+                    src={thumbUrl(getVersionedUrl(piece), IMAGE_WIDTHS.thumb)}
                     alt={getArtworkCaption(piece, captions, captionMode) || ""}
                     fill
                     draggable={false}

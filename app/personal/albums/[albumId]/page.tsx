@@ -18,6 +18,7 @@ import {
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { IMAGE_WIDTHS, resizedImageUrl, thumbUrl } from "@/lib/image-url"
 
 import { useAlbums } from "@/contexts/albums-context"
 
@@ -258,7 +259,7 @@ export default function AlbumDetailPage() {
                   >
                     <div className="relative w-full" style={{ aspectRatio: "4/3" }}>
                       <Image
-                        src={selectedPhoto.url}
+                        src={resizedImageUrl(selectedPhoto.url, { width: 1400 })}
                         alt={getPhotoCaption(selectedPhoto, selectedIndex, album.title)}
                         fill
                         draggable={false}
@@ -296,7 +297,7 @@ export default function AlbumDetailPage() {
                       >
                         <div className="relative h-28 w-full">
                           <Image
-                            src={photo.url}
+                            src={thumbUrl(photo.url, 320)}
                             alt={getPhotoCaption(photo, index, album.title)}
                             fill
                             draggable={false}
@@ -450,7 +451,7 @@ export default function AlbumDetailPage() {
                   }}
                 >
                   <Image
-                    src={selectedPhoto.url}
+                    src={resizedImageUrl(selectedPhoto.url, { width: 2000, quality: 88 })}
                     alt={getPhotoCaption(selectedPhoto, selectedIndex, album.title)}
                     width={1200}
                     height={900}

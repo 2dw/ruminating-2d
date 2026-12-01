@@ -21,7 +21,7 @@ function MissionSummary() {
       </h2>
       <p className="mx-auto max-w-xl text-sm leading-relaxed text-slate-300">
         The evolution is not ideological. It is architectural. Like a mother tree nurturing the forest
-        floor through fungal networks, our mission is to transform passive consumers into active co-stewards—democratizing
+        floor through fungal networks, our mission is to transform passive consumers into active co-stewards, democratizing
         agency through distributed energy, community resilience, and living systems design.
       </p>
     </div>
@@ -75,7 +75,7 @@ export default function ProfessionalMusingsPage() {
               className="mx-auto max-w-3xl space-y-4 text-center"
             >
               <p className="text-base sm:text-lg font-serif italic text-slate-700 dark:text-slate-200">
-                The evolution is not ideological. It is architectural. The most compelling story is not that the philosophy changed, but that the philosophy never changed—and an entire career became the proof of concept.
+                The evolution is not ideological. It is architectural. The most compelling story is not that the philosophy changed, but that the philosophy never changed, and an entire career became the proof of concept.
               </p>
             </motion.div>
 
@@ -122,7 +122,7 @@ export default function ProfessionalMusingsPage() {
                     Why do human societies so often produce outcomes that are inconsistent with their own aspirations? We possess extraordinary capacities for innovation, cooperation, empathy, and adaptation. We repeatedly demonstrate an ability to solve problems that previous generations would have considered insurmountable. Yet we also seem remarkably adept at constructing systems that reward short-term behavior while undermining long-term well-being, concentrating benefits while distributing costs, and generating forms of fragility that become visible only after they have become deeply embedded. The contradiction has fascinated me for as long as I can remember, and the more I studied it the less convinced I became that any single discipline possessed an adequate explanation.
                   </p>
                   <p>
-                    The question lingered for twenty years because it was never really a question about one technology or one sector. It kept surfacing wherever a technically capable system failed to serve human or ecological well-being. Each discipline offered part of an explanation, but the same contradiction remained: capable ideas could still produce extractive, fragmented, or fragile outcomes when relationships were left outside the design. Wrestling with that gap gradually turned the question from an academic concern into a practical one—how should we build systems that align human aspiration with lasting prosperity?
+                    The question lingered for twenty years because it was never really a question about one technology or one sector. It kept surfacing wherever a technically capable system failed to serve human or ecological well-being. Each discipline offered part of an explanation, but the same contradiction remained: capable ideas could still produce extractive, fragmented, or fragile outcomes when relationships were left outside the design. Wrestling with that gap gradually turned the question from an academic concern into a practical one: how should we build systems that align human aspiration with lasting prosperity?
                   </p>
                   <p>
                     Engineering could describe technical constraints but not always human behavior. Economics could describe incentives but often struggled to account for values that resist quantification. Ecology provided profound insight into interconnected systems yet could not fully explain the institutions human beings create. Politics, policy, and governance offered partial explanations while frequently overlooking deeper cultural assumptions. The challenge seemed to exist somewhere in the spaces between these disciplines. Increasingly, it appeared that many of the defining problems of our time were not failures of individual systems, but failures to understand the relationships between them.
@@ -356,7 +356,7 @@ export default function ProfessionalMusingsPage() {
                       </div>
                     </div>
                     <p className="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                      Early climate efforts focused predominantly on decarbonization. Today, volatility is already locked into the biosphere. Resilient infrastructure must simultaneously mitigate future emissions and adapt to present hazards—islanding microgrids, cooling heat domes, and safeguarding public health.
+                      Early climate efforts focused predominantly on decarbonization. Today, volatility is already locked into the biosphere. Resilient infrastructure must simultaneously mitigate future emissions and adapt to present hazards: islanding microgrids, cooling heat domes, and safeguarding public health.
                     </p>
                   </div>
 

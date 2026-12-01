@@ -52,7 +52,7 @@ export function ArchitectureComparisonVisualizer() {
       },
       distributed: {
         headline: "Inseparable Equity & Value Democratization",
-        description: "Decentralized energy builds community wealth. Clean power and resilience are deployed directly where people live—from Oakland EcoBlock to Red Cross resilience hubs—ensuring no neighborhood is left behind.",
+        description: "Decentralized energy builds community wealth. Clean power and resilience are deployed directly where people live, from Oakland EcoBlock to Red Cross resilience hubs, ensuring no neighborhood is left behind.",
         status: "Equity as a Structural Requirement",
         statusColor: "text-emerald-500",
       },

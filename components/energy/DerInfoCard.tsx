@@ -7,6 +7,7 @@ import {
   MICROGRID_DERS,
   type MicrogridDerId,
 } from "@/config/microgrid-ders"
+import { IMAGE_WIDTHS, thumbUrl } from "@/lib/image-url"
 
 interface DerInfoCardProps {
   derId: MicrogridDerId
@@ -159,7 +160,7 @@ export function DerInfoCard({
                   }}
                 >
                   <img
-                    src={photo.url}
+                    src={thumbUrl(photo.url, IMAGE_WIDTHS.star)}
                     alt={photo.caption}
                     loading="lazy"
                     decoding="async"

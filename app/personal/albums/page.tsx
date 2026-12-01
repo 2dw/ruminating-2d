@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { AccessibilityControls } from "@/components/accessibility-controls"
 import { useAccessibility } from "@/contexts/accessibility-context"
 import { useAlbums } from "@/contexts/albums-context"
+import { IMAGE_WIDTHS, thumbUrl } from "@/lib/image-url"
 
 export default function PhotoAlbumsPage() {
   const router = useRouter()
@@ -128,7 +129,7 @@ export default function PhotoAlbumsPage() {
                   onContextMenu={(event) => event.preventDefault()}
                 >
                   <Image
-                    src={previewSrc}
+                    src={thumbUrl(previewSrc, IMAGE_WIDTHS.card, 80)}
                     alt={`Preview for ${album.title}`}
                     fill
                     draggable={false}
