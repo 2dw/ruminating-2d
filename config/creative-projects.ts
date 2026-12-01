@@ -544,7 +544,7 @@ export const creativeProjectOverrides: Record<string, CreativeProjectConfig> = {
         date: "2018–2019",
         title: "Indoor Mycelial Flushes & Pearl Oysters",
         description:
-          "Cultivating fruiting pearl and king oyster mushroom blocks on hydrated sawdust and grain substrates, plus the two-pound wild giant run home from Golden Gate Park.",
+          "Cultivating fruiting pearl and king oyster mushroom blocks on hydrated sawdust and grain substrates, plus the oversized wild giant run home from Golden Gate Park.",
         location: "San Francisco Bay Area, CA",
         flag: "us",
         clusterId: "oyster-blocks",
@@ -764,12 +764,10 @@ export const creativeProjectOverrides: Record<string, CreativeProjectConfig> = {
       },
       {
         id: "sf-magic-gift",
-        label: "🎁 SF Housewarming Gift",
+        label: "🎁 An unconventional housewarming gift",
         date: "2019",
         detail: "A wild giant well over two pounds, carried two miles to the party",
-        story: `An unconventional housewarming gift:
-
-Midway through a run in Golden Gate Park, I came across a farmers' market where various trades, crafts, and community groups were exhibiting their work. As someone who has always had an unhealthy fascination with fungi, I naturally gravitated toward the foraging community's stall and began admiring their collection.
+        story: `Midway through a run in Golden Gate Park, I came across a farmers' market where various trades, crafts, and community groups were exhibiting their work. As someone who has always had an unhealthy fascination with fungi, I naturally gravitated toward the foraging community's stall and began admiring their collection.
 
 Among the assortment sat a gigantic mushroom weighing well over two pounds. It was enormous, slightly past its prime, and destined for retirement. The plan was to take it back into the woods and let it finish its life doing what fungi have done far longer than humans have existed: spreading spores and quietly contributing to the next generation.
 

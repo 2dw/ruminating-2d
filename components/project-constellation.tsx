@@ -1042,6 +1042,30 @@ export function ProjectConstellation({
             )
           })}
 
+        {/* Field note overlay: the cluster's story floats beside its stars,
+            ghosted at rest so readers know it exists, opaque on hover/focus. */}
+        {(() => {
+          const active = clusters?.find((c) => c.id === activeCluster)
+          if (!active?.story) return null
+          return (
+            <div
+              tabIndex={0}
+              className="absolute bottom-2 left-2 right-2 z-30 max-h-44 overflow-y-auto rounded-2xl border border-blue-400/20 bg-slate-950/55 px-4 py-3 text-left opacity-70 shadow-[0_0_24px_rgba(2,6,23,0.5)] backdrop-blur-[3px] transition-all duration-300 hover:border-blue-400/45 hover:bg-slate-950/85 hover:opacity-100 hover:shadow-[0_0_28px_rgba(96,165,250,0.25)] focus:border-blue-400/45 focus:bg-slate-950/85 focus:opacity-100 focus:outline-none sm:bottom-3 sm:left-3 sm:right-auto sm:top-3 sm:max-h-none sm:w-64 lg:w-72"
+            >
+              <p className="mb-2 flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] text-blue-300/80">
+                <BookOpen className="h-3 w-3 shrink-0" />
+                Field Note
+                <span className="ml-auto hidden normal-case tracking-normal text-blue-300/60 sm:inline">hover to read</span>
+                <span className="ml-auto text-[10px] normal-case tracking-normal text-blue-300/60 sm:hidden">tap to read</span>
+              </p>
+              <div className="space-y-3 text-[13px] leading-relaxed text-blue-100/90">
+                {active.story.split(/\n{2,}/).map((paragraph, i) => (
+                  <p key={i}>{paragraph}</p>
+                ))}
+              </div>
+            </div>
+          )
+        })()}
 
         </div>
 
@@ -1104,23 +1128,6 @@ export function ProjectConstellation({
               </div>
             </div>
             ))}
-            {(() => {
-              const active = clusters?.find((c) => c.id === activeCluster)
-              if (!active?.story) return null
-              return (
-                <div className="mt-3 rounded-2xl border border-blue-400/25 bg-blue-500/[0.07] px-4 py-3.5 text-left shadow-[0_0_18px_rgba(96,165,250,0.08)]">
-                  <p className="mb-2 flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.18em] text-blue-300/70">
-                    <BookOpen className="h-3.5 w-3.5" />
-                    Field Note &middot; {active.label}
-                  </p>
-                  <div className="space-y-3 text-sm leading-relaxed text-blue-100/85">
-                    {active.story.split(/\n{2,}/).map((paragraph, i) => (
-                      <p key={i}>{paragraph}</p>
-                    ))}
-                  </div>
-                </div>
-              )
-            })()}
             <p className="mt-3 text-center text-xs tracking-wide text-blue-300/40">
               {photos.length} stars &middot; {clusters.length} rooftops &middot; click a cluster to explore
             </p>
