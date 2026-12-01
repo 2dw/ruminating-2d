@@ -1113,7 +1113,11 @@ export function ProjectConstellation({
                     <BookOpen className="h-3.5 w-3.5" />
                     Field Note &middot; {active.label}
                   </p>
-                  <p className="text-sm leading-relaxed text-blue-100/85">{active.story}</p>
+                  <div className="space-y-3 text-sm leading-relaxed text-blue-100/85">
+                    {active.story.split(/\n{2,}/).map((paragraph, i) => (
+                      <p key={i}>{paragraph}</p>
+                    ))}
+                  </div>
                 </div>
               )
             })()}

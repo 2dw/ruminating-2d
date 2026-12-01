@@ -766,9 +766,44 @@ export const creativeProjectOverrides: Record<string, CreativeProjectConfig> = {
         id: "sf-magic-gift",
         label: "🎁 SF Housewarming Gift",
         date: "2019",
-        detail: "A two-pound wild giant carried two miles to the party",
-        story:
-          "Mid-run through Golden Gate Park I stumbled on a farmers' market exhibition where a foraging community was about to carry a mushroom over two pounds, too old to eat, into the woods and let it spore out. An older gentleman begged to buy it and was turned away. Then they sized me up: a young face that had them guessing half my age, even when I was already a grad student, so I played it up and paired it with bottomless curiosity about their foraging trade. Eventually they handed it over as a gift on one promise: do not eat it. I nibbled anyway. They had assured me it was non-toxic, only possibly hard to digest at that age. I ran the remaining two miles of path back to my temporary San Francisco abode cradling this two-pound specimen in both arms, straight into a housewarming party, where my friends howled that I was accepting gigantic mushrooms from random strangers. Hence the label. Afterwards I pulled a spore print that dried into the face of a reggae musician: music is my religion in every sense of the phrase.",
+        detail: "A wild giant well over two pounds, carried two miles to the party",
+        story: `An unconventional housewarming gift:
+
+Midway through a run in Golden Gate Park, I came across a farmers' market where various trades, crafts, and community groups were exhibiting their work. As someone who has always had an unhealthy fascination with fungi, I naturally gravitated toward the foraging community's stall and began admiring their collection.
+
+Among the assortment sat a gigantic mushroom weighing well over two pounds. It was enormous, slightly past its prime, and destined for retirement. The plan was to take it back into the woods and let it finish its life doing what fungi have done far longer than humans have existed: spreading spores and quietly contributing to the next generation.
+
+An older gentleman spotted it before I did and unsuccessfully attempted to buy one of the oversized specimens. The foragers politely declined. The mushrooms weren't for sale, and in any case were considered too old to be desirable eating.
+
+At this point, they turned their attention toward me.
+
+One of the recurring themes of my life has been that people frequently assume I am much younger than I am. At the time I was already a Ph.D. student, yet the foragers seemed convinced I was approximately half that age. Rather than correcting the misunderstanding, I may have shamelessly leaned into it. Combined with the fact that I was staring at the mushroom collection with the wide-eyed enthusiasm normally reserved for meeting celebrities, I apparently presented a convincing case.
+
+After an extended conversation about foraging, fungi, and the wonders of the fungal kingdom, they decided to gift me one of the giant mushrooms on two conditions. First, I was absolutely not to eat it. Second, they wanted to make sure whoever I lived with also understood I was absolutely not to eat it.
+
+Having secured my prize, I resumed my run.
+
+For the next two miles, I jogged through San Francisco cradling an enormous mushroom in my arms like a particularly delicate infant. This attracted exactly the amount of attention one might expect. Passing runners stared. Cyclists stared. Tourists stared. I imagine more than a few people wondered whether there was a mushroom-related emergency occurring somewhere nearby.
+
+Eventually I arrived at my temporary San Francisco residence, where friends were in the middle of preparing for a housewarming party. I knocked on the door.
+
+When it opened, I was standing there sweaty from a run and proudly presenting a mushroom the size of a small household pet.
+
+The reactions ranged from confusion to disbelief.
+
+Their collective conclusion was that I had somehow wandered into Golden Gate Park and accepted a gigantic mushroom from complete strangers. Which, to be fair, was an entirely accurate assessment of the situation.
+
+Hence the title.
+
+Despite my promises to the foragers, I did eventually nibble a tiny piece after being reassured that it was not poisonous, merely old enough that my digestive system might question my judgment.
+
+The mushroom's final contribution, however, was artistic rather than culinary. I created a giant spore print and left it to develop. When it finally emerged, the resulting pattern looked remarkably like Ben Harper.
+
+Most people get a religious figure in their toast.
+
+I got a reggae-folk musician in a mushroom spore print.
+
+For someone who has long maintained that music is my religion, it felt strangely appropriate.`,
         group: "Fungi: Daydreams, Pipedreams & Forays",
         folder: "funghi/sf_magic_gift",
       },

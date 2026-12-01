@@ -73,7 +73,7 @@ const CLUSTER_DESCS: Record<string, string> = {
   "northern-forays": "Wild polypores & chanterelles",
   "oyster-blocks": "Fruiting oyster blocks on sawdust",
   "king-oyster": "Pleurotus eryngii flushes",
-  "sf-magic-gift": "Two-pound wild giant run home from the park",
+  "sf-magic-gift": "Wild giant run two miles home from the park",
   "kitchen-alchemy": "Sodium citrate & casein emulsions",
 }
 
