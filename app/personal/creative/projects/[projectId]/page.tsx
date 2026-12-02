@@ -391,16 +391,17 @@ export default function CreativeProjectPage() {
                           )}
                           {jumpTarget && (
                             <div className={cn("mt-3 flex flex-wrap items-center gap-2", isLeft ? "justify-end" : "justify-start")}>
-                              {/* One control does both jobs: it jumps to the
-                                  section's photos and folds its cluster links
-                                  out underneath, so no separate cluster toggle
-                                  has to occupy the timeline. */}
+                              {/* One control folds the section's cluster links
+                                  out in place. It deliberately does not jump:
+                                  scrolling away would hide the links it just
+                                  revealed. Sections without a list still jump. */}
                               <button
                                 type="button"
                                 onClick={() => {
-                                  jumpToCluster(jumpTarget)
                                   if (showClusterLinks) {
                                     setExpandedMilestone(isExpanded ? null : index)
+                                  } else {
+                                    jumpToCluster(jumpTarget)
                                   }
                                 }}
                                 aria-expanded={showClusterLinks ? isExpanded : undefined}
@@ -418,12 +419,7 @@ export default function CreativeProjectPage() {
                                 )}
                               </button>
                               {showClusterLinks && (
-                                <span
-                                  className={cn(
-                                    "inline-flex items-center rounded-full border border-dashed px-2.5 py-1 text-[11px] font-medium tracking-wide",
-                                    tone.timeline,
-                                  )}
-                                >
+                                <span className="text-[11px] font-medium tracking-wide text-slate-500 dark:text-slate-400">
                                   {sectionClusters.length} clusters
                                 </span>
                               )}
