@@ -487,7 +487,11 @@ export function ProjectConstellation({
     setIsLoading(true)
     setError(null)
     try {
-      setOverviewPhotos(await loadFromPrefix(mediaPrefix || prefix, undefined, true))
+      const rootFiles = await loadFromPrefix(mediaPrefix || prefix, undefined, true)
+      // Some projects keep every photo inside a subfolder, leaving the parent
+      // folder itself empty. Fall back to the whole project so the sky still
+      // opens on a field of stars instead of a prompt.
+      setOverviewPhotos(rootFiles.length > 0 ? rootFiles : await loadFromPrefix(mediaPrefix || prefix))
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not load project media")
     } finally {
