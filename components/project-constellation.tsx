@@ -395,8 +395,9 @@ export function ProjectConstellation({
   const fieldWidth = isClustered ? CLUSTER_FIELD_WIDTH : SOLO_FIELD_WIDTH
 
   const loadFromPrefix = useCallback(
-    async (requestPrefix: string, filters?: string[]): Promise<Photo[]> => {
-      const response = await fetch(`/api/photos?prefix=${encodeURIComponent(requestPrefix)}`, {
+    async (requestPrefix: string, filters?: string[], rootOnly = false): Promise<Photo[]> => {
+      const url = `/api/photos?prefix=${encodeURIComponent(requestPrefix)}${rootOnly ? "&rootOnly=1" : ""}`
+      const response = await fetch(url, {
         // Use browser cache — the API now sets s-maxage=300
         cache: "default",
       })
@@ -437,8 +438,15 @@ export function ProjectConstellation({
   // Non-clustered photo state (unchanged behaviour)
   const [soloPhotos, setSoloPhotos] = useState<Photo[]>([])
 
-  // Derive the unified photos array consumed by the rest of the component
-  const photos = isClustered ? clusterPhotos : soloPhotos
+  // Clustered default: the parent folder's own files (the headline overview
+  // images) fill the sky until a cluster is picked. Without this the sky
+  // opened on an empty field, which is what a refresh or a tab restored from
+  // the back/forward cache kept showing.
+  const [overviewPhotos, setOverviewPhotos] = useState<Photo[]>([])
+
+  // Derive the unified photos array consumed by the rest of the component.
+  // Nothing selected → the overview field; a cluster selected → its photos.
+  const photos = isClustered ? (activeCluster ? clusterPhotos : overviewPhotos) : soloPhotos
 
   // Derive per-cluster counts for the tab bar without loading all photos
   // We only know counts for clusters we've already loaded.
@@ -472,10 +480,25 @@ export function ProjectConstellation({
     }
   }, [isClustered, prefix, mediaPrefix, mediaFilter, loadFromPrefix])
 
+  // Clustered projects open on the headline images sitting directly in the
+  // parent folder (rootOnly skips every subfolder), so there is always a
+  // field of stars behind the cluster picker.
+  const loadOverview = useCallback(async () => {
+    setIsLoading(true)
+    setError(null)
+    try {
+      setOverviewPhotos(await loadFromPrefix(mediaPrefix || prefix, undefined, true))
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not load project media")
+    } finally {
+      setIsLoading(false)
+    }
+  }, [prefix, mediaPrefix, loadFromPrefix])
+
   useEffect(() => {
     if (!isClustered) loadSoloPhotos()
-    else setIsLoading(false) // No initial load for clustered mode
-  }, [isClustered, loadSoloPhotos])
+    else loadOverview()
+  }, [isClustered, loadSoloPhotos, loadOverview])
 
   // Load a single cluster's photos on demand (lazy)
   const loadCluster = useCallback(
@@ -530,11 +553,15 @@ export function ProjectConstellation({
 
   // Legacy alias for the old loadPhotos reference (keeps cluster button retry working)
   const loadPhotos = isClustered
-    ? () => activeCluster && loadCluster(activeCluster)
+    ? () => (activeCluster ? loadCluster(activeCluster) : loadOverview())
     : loadSoloPhotos
 
   const layout = useMemo(() => {
-    if (clusters && clusters.length > 0 && photos.length > 0) {
+    // The bucketed layout needs photos tagged with their cluster. The overview
+    // field (nothing selected yet) carries no tags, so it spreads across the
+    // sky with the loose-field layout below instead.
+    const bucketed = photos.some((photo) => photo.clusterId !== undefined)
+    if (clusters && clusters.length > 0 && photos.length > 0 && bucketed) {
       const groupIndices = new Map<string, number[]>()
       photos.forEach((photo, index) => {
         const key = photo.clusterId ?? ""
@@ -619,9 +646,15 @@ export function ProjectConstellation({
     }
 
     const starSize = calculateStarSize(photos.length, SOLO_FIELD_WIDTH * FIELD_HEIGHT)
+    // The clustered sky is wider than the loose field, so the overview spread
+    // is centred instead of hugging the left edge.
+    const offsetX = clusters && clusters.length > 0 ? (fieldWidth - SOLO_LAYOUT_WIDTH) / 2 : 0
     const positions =
       photos.length > 0
-        ? distributePositions(photos.length, SOLO_LAYOUT_WIDTH, FIELD_HEIGHT, starSize / 2)
+        ? distributePositions(photos.length, SOLO_LAYOUT_WIDTH, FIELD_HEIGHT, starSize / 2).map((p) => ({
+            x: p.x + offsetX,
+            y: p.y,
+          }))
         : []
     const lines = buildConstellationLines(positions)
     const flowPaths = new Map<number, MeanderingPathResult>()
@@ -723,9 +756,10 @@ export function ProjectConstellation({
       <div ref={containerRef} className={cn("relative overflow-hidden rounded-3xl", className)}>
         <div className="absolute inset-0 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 dark:from-black dark:via-slate-950 dark:to-black" />
 
-        {/* Clustered empty state: keep the tab bar below visible and clickable,
-            so this only fills the sky itself with a prompt. */}
-        {isClustered && (!activeCluster || photos.length === 0) && !isEffectivelyLoading && (
+        {/* Clustered empty state: only when there is genuinely nothing in the
+            sky (empty overview folder, or a cluster with no media), so the tab
+            bar below stays visible and clickable. */}
+        {isClustered && photos.length === 0 && !isEffectivelyLoading && (
           <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 p-8 text-center">
             <p className="text-sm text-slate-400">
               {activeCluster
@@ -965,8 +999,10 @@ export function ProjectConstellation({
                 key={photo.key}
                 type="button"
                 onClick={() => {
-                  if (!isClustered || clusterActive) setActiveIndex(index)
-                  else setActive(photo.clusterId ?? null)
+                  // Overview stars carry no cluster tag and open straight
+                  // away; a star from another cluster switches focus first.
+                  if (!isClustered || clusterActive || !photo.clusterId) setActiveIndex(index)
+                  else setActive(photo.clusterId)
                 }}
                 onMouseEnter={() => setHoveredIndex(index)}
                 onMouseLeave={() => setHoveredIndex(null)}

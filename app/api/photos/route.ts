@@ -29,6 +29,10 @@ export async function GET(request: Request) {
     const { searchParams } = new URL(request.url)
     const prefix = searchParams.get("prefix") || "photography/"
     const includeText = searchParams.get("includeText") === "true"
+    // Root-only listings return just the files sitting directly in the folder,
+    // skipping every subfolder — used for the default "overview" sky of
+    // clustered projects (the headline images in the parent folder).
+    const rootOnly = searchParams.get("rootOnly") === "1"
 
     console.log(`[Photos API] Requested prefix: ${prefix}`)
 
@@ -40,6 +44,10 @@ export async function GET(request: Request) {
       const command = new ListObjectsV2Command({
         Bucket: process.env.R2_BUCKET_NAME,
         Prefix: prefix,
+        // Delimiter stops the listing at this folder's level: nested objects
+        // come back as CommonPrefixes instead of Contents, so only direct
+        // children are returned.
+        Delimiter: rootOnly ? "/" : undefined,
         ContinuationToken: continuationToken,
       })
 

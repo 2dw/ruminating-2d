@@ -391,35 +391,49 @@ export default function CreativeProjectPage() {
                           )}
                           {jumpTarget && (
                             <div className={cn("mt-3 flex flex-wrap items-center gap-2", isLeft ? "justify-end" : "justify-start")}>
+                              {/* One control does both jobs: it jumps to the
+                                  section's photos and folds its cluster links
+                                  out underneath, so no separate cluster toggle
+                                  has to occupy the timeline. */}
                               <button
                                 type="button"
-                                onClick={() => jumpToCluster(jumpTarget)}
+                                onClick={() => {
+                                  jumpToCluster(jumpTarget)
+                                  if (showClusterLinks) {
+                                    setExpandedMilestone(isExpanded ? null : index)
+                                  }
+                                }}
+                                aria-expanded={showClusterLinks ? isExpanded : undefined}
+                                aria-controls={showClusterLinks ? `milestone-links-${index}` : undefined}
                                 className={cn(
                                   "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-medium tracking-wide transition-colors duration-200",
                                   isFocused ? tone.timelineActive : tone.timeline,
                                 )}
                               >
                                 View photos
-                                <ArrowRight className="h-3 w-3" />
+                                {showClusterLinks ? (
+                                  <ChevronDown className={cn("h-3 w-3 transition-transform duration-200", isExpanded && "rotate-180")} />
+                                ) : (
+                                  <ArrowRight className="h-3 w-3" />
+                                )}
                               </button>
                               {showClusterLinks && (
-                                <button
-                                  type="button"
-                                  onClick={() => setExpandedMilestone(isExpanded ? null : index)}
-                                  aria-expanded={isExpanded}
+                                <span
                                   className={cn(
-                                    "inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-medium tracking-wide transition-colors duration-200",
-                                    isExpanded ? tone.timelineActive : tone.timeline,
+                                    "inline-flex items-center rounded-full border border-dashed px-2.5 py-1 text-[11px] font-medium tracking-wide",
+                                    tone.timeline,
                                   )}
                                 >
                                   {sectionClusters.length} clusters
-                                  <ChevronDown className={cn("h-3 w-3 transition-transform duration-200", isExpanded && "rotate-180")} />
-                                </button>
+                                </span>
                               )}
                             </div>
                           )}
                           {jumpTarget && isExpanded && (
-                            <div className={cn("mt-2 flex flex-wrap gap-1.5", isLeft ? "justify-end" : "justify-start")}>
+                            <div
+                              id={`milestone-links-${index}`}
+                              className={cn("mt-2 flex flex-wrap gap-1.5", isLeft ? "justify-end" : "justify-start")}
+                            >
                               {sectionClusters.map((cluster) => (
                                 <button
                                   key={cluster.id}
