@@ -1,11 +1,12 @@
 "use client"
 
 import { useState, useEffect, useCallback } from "react"
+import Link from "next/link"
 import { createPortal } from "react-dom"
 import { motion, AnimatePresence } from "framer-motion"
 import {
   Zap, FileText, X, ExternalLink, Download,
-  Network, Layers,
+  Network, Layers, Feather, Leaf, ArrowRight,
 } from "lucide-react"
 import { assetUrl } from "@/lib/assets"
 
@@ -266,6 +267,130 @@ function DocumentCard({ doc, index }: { doc: Document; index: number }) {
   )
 }
 
+// ── Field Note Cards (linked child essay pages) ──────────────────────────────
+
+interface FieldNote {
+  id: string
+  href: string
+  title: string
+  subtitle: string
+  description: string
+  tags: string[]
+  badge: string
+  icon: typeof Feather
+  accent: "emerald" | "cyan"
+}
+
+const FIELD_NOTES: FieldNote[] = [
+  {
+    id: "electrons-connecting-mental-models",
+    href: "/professional/musings/electrons-connecting-mental-models",
+    title: "Electrons Connecting Mental Models",
+    subtitle: "Field Notes I & II: nature already proved it, and we are all trading the same electrons",
+    description:
+      "Two long form essays on the claim underneath everything else: one distributed grammar runs on electrons across mycelium, grids, data networks and neurons, and the failure mode is always the same, costs externalized until the loop turns feedforward.",
+    tags: ["Thermodynamics", "Biology", "Markets", "2 Essays", "Interactive"],
+    badge: "Field Notes I & II",
+    icon: Feather,
+    accent: "cyan",
+  },
+  {
+    id: "terrestrial-nexuses",
+    href: "/professional/musings/terrestrial-nexuses",
+    title: "Terrestrial Nexuses",
+    subtitle: "Field Note III: half a species as untapped potential energy",
+    description:
+      "The input side of the machine: education and empowerment as the largest untapped energy source inside our planetary boundary, plus an interactive seed to sphere network that grows outward from a single idea to a closed global nexus.",
+    tags: ["Education", "Networks", "Nexus", "1 Essay", "Interactive"],
+    badge: "Field Note III",
+    icon: Leaf,
+    accent: "emerald",
+  },
+]
+
+function FieldNoteCard({ note, index }: { note: FieldNote; index: number }) {
+  const Icon = note.icon
+  const isCyan = note.accent === "cyan"
+
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.5, delay: index * 0.1 }}
+      className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-gradient-to-br from-cyan-50/50 to-white/80 p-6 shadow-md transition-all duration-300 hover:shadow-xl dark:border-slate-800/80 dark:from-slate-900/70 dark:to-slate-900/40 dark:shadow-slate-950/40"
+    >
+      <div
+        className={`absolute left-0 top-0 h-full w-1 rounded-l-2xl ${
+          isCyan ? "bg-cyan-500/50" : "bg-emerald-500/50"
+        }`}
+      />
+
+      <div className="pl-3">
+        <div className="mb-4 flex items-start gap-4">
+          <div
+            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border shadow-inner ${
+              isCyan
+                ? "border-cyan-300/60 bg-cyan-100 text-cyan-700 dark:border-cyan-700/60 dark:bg-cyan-950/80 dark:text-cyan-300"
+                : "border-emerald-300/60 bg-emerald-100 text-emerald-700 dark:border-emerald-700/60 dark:bg-emerald-950/80 dark:text-emerald-300"
+            }`}
+          >
+            <Icon className="h-5 w-5" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <span
+              className={`mb-1 inline-block rounded-full border px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider ${
+                isCyan
+                  ? "border-cyan-300 bg-cyan-100/80 text-cyan-700 dark:border-cyan-800 dark:bg-cyan-950/60 dark:text-cyan-300"
+                  : "border-emerald-300 bg-emerald-100/80 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300"
+              }`}
+            >
+              {note.badge}
+            </span>
+            <h4 className="font-serif text-base font-bold leading-snug text-slate-900 sm:text-lg dark:text-white">
+              {note.title}
+            </h4>
+            <p className="mt-0.5 font-serif text-xs italic text-slate-500 dark:text-slate-400">
+              {note.subtitle}
+            </p>
+          </div>
+        </div>
+
+        <p className="mb-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+          {note.description}
+        </p>
+
+        <div className="mb-5 flex flex-wrap gap-1.5">
+          {note.tags.map((tag) => (
+            <span
+              key={tag}
+              className={`rounded-md border px-2 py-0.5 font-mono text-[10px] ${
+                isCyan
+                  ? "border-cyan-200 bg-cyan-50 text-cyan-700 dark:border-cyan-800/60 dark:bg-cyan-950/40 dark:text-cyan-300"
+                  : "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300"
+              }`}
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+
+        <Link
+          href={note.href}
+          className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 font-mono text-xs font-semibold shadow-sm transition-all touch-manipulation min-h-[36px] ${
+            isCyan
+              ? "bg-cyan-600 text-white hover:bg-cyan-500 dark:bg-cyan-700 dark:hover:bg-cyan-600"
+              : "bg-emerald-600 text-white hover:bg-emerald-500 dark:bg-emerald-600 dark:hover:bg-emerald-500"
+          }`}
+        >
+          Read the essays
+          <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+        </Link>
+      </div>
+    </motion.article>
+  )
+}
+
 // ── Main Section ─────────────────────────────────────────────────────────────
 
 export function SeedingNetworksSection() {
@@ -342,6 +467,26 @@ export function SeedingNetworksSection() {
           {DOCUMENTS.map((doc, i) => (
             <DocumentCard key={doc.id} doc={doc} index={i} />
           ))}
+        </div>
+
+        {/* Field Notes: linked essay child pages */}
+        <div className="mt-8 border-t border-slate-200/70 pt-6 dark:border-slate-800/70">
+          <div className="mb-4 flex flex-wrap items-center gap-2">
+            <span className="text-[11px] font-mono font-semibold uppercase text-slate-400 mr-1 dark:text-slate-500">
+              Long Form:
+            </span>
+            <span className="rounded-full border border-cyan-300 bg-cyan-100 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-cyan-700 dark:border-cyan-800 dark:bg-cyan-950/60 dark:text-cyan-300">
+              Field Notes
+            </span>
+            <span className="rounded-full border border-slate-200 bg-white px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-400">
+              Essays + Interactive Visuals
+            </span>
+          </div>
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            {FIELD_NOTES.map((note, i) => (
+              <FieldNoteCard key={note.id} note={note} index={i} />
+            ))}
+          </div>
         </div>
 
         {/* Footer */}
