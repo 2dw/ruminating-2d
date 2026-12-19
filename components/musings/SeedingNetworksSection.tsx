@@ -6,7 +6,7 @@ import { createPortal } from "react-dom"
 import { motion, AnimatePresence } from "framer-motion"
 import {
   Zap, FileText, X, ExternalLink, Download,
-  Network, Layers, Feather, Leaf, ArrowRight,
+  Network, Layers, TreePine, ArrowRight,
 } from "lucide-react"
 import { assetUrl } from "@/lib/assets"
 
@@ -274,10 +274,11 @@ interface FieldNote {
   href: string
   title: string
   subtitle: string
+  meta: string
   description: string
   tags: string[]
   badge: string
-  icon: typeof Feather
+  icon: typeof Network
   accent: "emerald" | "cyan"
 }
 
@@ -286,24 +287,26 @@ const FIELD_NOTES: FieldNote[] = [
     id: "electrons-connecting-mental-models",
     href: "/professional/musings/electrons-connecting-mental-models",
     title: "Electrons Connecting Mental Models",
-    subtitle: "Field Notes I & II: nature already proved it, and we are all trading the same electrons",
+    subtitle: "The Unfinished Future and Building the Plane as It Flies",
+    meta: "2 essays · ~25 min",
     description:
-      "Two long form essays on the claim underneath everything else: one distributed grammar runs on electrons across mycelium, grids, data networks and neurons, and the failure mode is always the same, costs externalized until the loop turns feedforward.",
-    tags: ["Thermodynamics", "Biology", "Markets", "2 Essays", "Interactive"],
-    badge: "Field Notes I & II",
-    icon: Feather,
+      "Two essays on systems, hidden forces, and humility: why centralized architectures fail, how externalized costs turn feedback loops into tipping points, and how participation, transparency, and aligned incentives keep a system correcting itself.",
+    tags: ["Systems Thinking", "Feedback Loops", "Participation", "Humility by Design"],
+    badge: "Interactive essays",
+    icon: Network,
     accent: "cyan",
   },
   {
     id: "terrestrial-nexuses",
     href: "/professional/musings/terrestrial-nexuses",
     title: "Terrestrial Nexuses",
-    subtitle: "Field Note III: half a species as untapped potential energy",
+    subtitle: "What the forest knows about women, partnership, and the networks that hold living systems together",
+    meta: "~7 min",
     description:
-      "The input side of the machine: education and empowerment as the largest untapped energy source inside our planetary boundary, plus an interactive seed to sphere network that grows outward from a single idea to a closed global nexus.",
-    tags: ["Education", "Networks", "Nexus", "1 Essay", "Interactive"],
-    badge: "Field Note III",
-    icon: Leaf,
+      "A reflection on equity and leadership through the lens of forest ecology: what the science of fungal partnerships does and does not support, and how a network of exchange grows from single ideas into a global web.",
+    tags: ["Equity", "Mycorrhizal Partnership", "Resilience", "Circular Systems"],
+    badge: "Interactive essay",
+    icon: TreePine,
     accent: "emerald",
   },
 ]
@@ -347,6 +350,9 @@ function FieldNoteCard({ note, index }: { note: FieldNote; index: number }) {
             >
               {note.badge}
             </span>
+            <span className="ml-2 font-mono text-[11px] text-slate-400 dark:text-slate-500">
+              {note.meta}
+            </span>
             <h4 className="font-serif text-base font-bold leading-snug text-slate-900 sm:text-lg dark:text-white">
               {note.title}
             </h4>
@@ -375,17 +381,32 @@ function FieldNoteCard({ note, index }: { note: FieldNote; index: number }) {
           ))}
         </div>
 
-        <Link
-          href={note.href}
-          className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 font-mono text-xs font-semibold shadow-sm transition-all touch-manipulation min-h-[36px] ${
-            isCyan
-              ? "bg-cyan-600 text-white hover:bg-cyan-500 dark:bg-cyan-700 dark:hover:bg-cyan-600"
-              : "bg-emerald-600 text-white hover:bg-emerald-500 dark:bg-emerald-600 dark:hover:bg-emerald-500"
-          }`}
-        >
-          Read the essays
-          <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Link
+            href={note.href}
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 font-mono text-xs font-semibold shadow-sm transition-all touch-manipulation min-h-[36px] ${
+              isCyan
+                ? "bg-cyan-600 text-white hover:bg-cyan-500 dark:bg-cyan-700 dark:hover:bg-cyan-600"
+                : "bg-emerald-600 text-white hover:bg-emerald-500 dark:bg-emerald-600 dark:hover:bg-emerald-500"
+            }`}
+          >
+            Read the essays
+            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+          </Link>
+          <Link
+            href={note.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 font-mono text-xs font-semibold transition-all touch-manipulation min-h-[36px] ${
+              isCyan
+                ? "border-cyan-500/50 text-cyan-700 hover:bg-cyan-50 dark:text-cyan-300 dark:hover:bg-cyan-950/40"
+                : "border-emerald-500/50 text-emerald-700 hover:bg-emerald-50 dark:text-emerald-300 dark:hover:bg-emerald-950/40"
+            }`}
+          >
+            <ExternalLink className="h-3.5 w-3.5" />
+            Open in Tab
+          </Link>
+        </div>
       </div>
     </motion.article>
   )
