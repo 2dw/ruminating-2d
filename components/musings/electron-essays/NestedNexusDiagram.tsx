@@ -33,9 +33,9 @@ const SUBSTRATES: Substrate[] = [
     activeBg: "bg-emerald-50 dark:bg-emerald-950/60",
     activeBorder: "border-emerald-400 dark:border-emerald-600",
     activeText: "text-emerald-700 dark:text-emerald-300",
-    agents: "Hyphae, fungi, host trees, bacteria in the rhizosphere",
-    proxies: "Sugars, phosphorus, nitrogen, water, chemical warning signals",
-    settlement: "Nutrient transferred at the hyphal interface, debt settled in the bargain with the tree",
+    agents: "Fungal hyphae, host trees, soil bacteria",
+    proxies: "Carbon from the tree; phosphorus, nitrogen, and water from the fungus",
+    settlement: "Exchange at the root and fungus interface, a biological market metaphor that scientists continue to debate",
   },
   {
     id: "grid",
@@ -70,7 +70,7 @@ const SUBSTRATES: Substrate[] = [
     activeBorder: "border-violet-400 dark:border-violet-600",
     activeText: "text-violet-700 dark:text-violet-300",
     agents: "Somas, synapses, glia, microglia, neurochemical messengers",
-    proxies: "Action potentials, neurotransmitter gradients, hormonal broadcasts, photon coupling",
+    proxies: "Action potentials, neurotransmitter gradients, hormonal signals",
     settlement: "Firing threshold crossed or not, potentiated or pruned over time",
   },
 ]

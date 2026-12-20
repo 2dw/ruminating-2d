@@ -6,7 +6,7 @@ import { createPortal } from "react-dom"
 import { motion, AnimatePresence } from "framer-motion"
 import {
   Zap, FileText, X, ExternalLink, Download,
-  Network, Layers, TreePine, ArrowRight,
+  Network, Layers, Feather, Leaf, ArrowRight,
 } from "lucide-react"
 import { assetUrl } from "@/lib/assets"
 
@@ -88,7 +88,7 @@ function PdfViewer({ doc, onClose }: { doc: Document; onClose: () => void }) {
         {/* Toolbar */}
         <div className="flex shrink-0 items-center justify-between border-b border-slate-800 bg-slate-900 px-3 py-2.5 sm:px-6 sm:py-3">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            <div className={`flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg bg-${doc.accentColor}-900/60 text-${doc.accentColor}-300`}>
+            <div className={`flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg ${doc.accentColor === "cyan" ? "bg-cyan-900/60 text-cyan-300" : "bg-emerald-900/60 text-emerald-300"}`}>
               <FileText className="h-4 w-4" />
             </div>
             <div className="min-w-0">
@@ -278,7 +278,7 @@ interface FieldNote {
   description: string
   tags: string[]
   badge: string
-  icon: typeof Network
+  icon: typeof Feather
   accent: "emerald" | "cyan"
 }
 
@@ -287,26 +287,26 @@ const FIELD_NOTES: FieldNote[] = [
     id: "electrons-connecting-mental-models",
     href: "/professional/musings/electrons-connecting-mental-models",
     title: "Electrons Connecting Mental Models",
-    subtitle: "The Unfinished Future and Building the Plane as It Flies",
-    meta: "2 essays · ~25 min",
+    subtitle: "The Unfinished Future, plus Field Notes I & II: nature already proved it, and we are all trading the same electrons",
+    meta: "3 essays · ~35 min",
     description:
-      "Two essays on systems, hidden forces, and humility: why centralized architectures fail, how externalized costs turn feedback loops into tipping points, and how participation, transparency, and aligned incentives keep a system correcting itself.",
-    tags: ["Systems Thinking", "Feedback Loops", "Participation", "Humility by Design"],
-    badge: "Interactive essays",
-    icon: Network,
+      "A series intro and two long form essays on one pattern: mycelium, power grids, data networks and neurons solve the same routing problem on different substrates, and the failure mode is always the same, costs pushed outside the ledger until the feedback loop runs away.",
+    tags: ["Systems Thinking", "Thermodynamics", "Biology", "Markets", "Interactive"],
+    badge: "Field Notes I & II",
+    icon: Feather,
     accent: "cyan",
   },
   {
     id: "terrestrial-nexuses",
     href: "/professional/musings/terrestrial-nexuses",
     title: "Terrestrial Nexuses",
-    subtitle: "What the forest knows about women, partnership, and the networks that hold living systems together",
+    subtitle: "Field Note III: what the forest knows about women, partnership, and living networks",
     meta: "~7 min",
     description:
-      "A reflection on equity and leadership through the lens of forest ecology: what the science of fungal partnerships does and does not support, and how a network of exchange grows from single ideas into a global web.",
-    tags: ["Equity", "Mycorrhizal Partnership", "Resilience", "Circular Systems"],
-    badge: "Interactive essay",
-    icon: TreePine,
+      "A reflection on equity and leadership through forest ecology: what the science of fungal partnerships does and does not support, plus an interactive network that grows from a single idea into a closed global nexus.",
+    tags: ["Education", "Networks", "Nexus", "Interactive"],
+    badge: "Field Note III",
+    icon: Leaf,
     accent: "emerald",
   },
 ]
@@ -381,32 +381,17 @@ function FieldNoteCard({ note, index }: { note: FieldNote; index: number }) {
           ))}
         </div>
 
-        <div className="flex flex-wrap gap-2">
-          <Link
-            href={note.href}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 font-mono text-xs font-semibold shadow-sm transition-all touch-manipulation min-h-[36px] ${
-              isCyan
-                ? "bg-cyan-600 text-white hover:bg-cyan-500 dark:bg-cyan-700 dark:hover:bg-cyan-600"
-                : "bg-emerald-600 text-white hover:bg-emerald-500 dark:bg-emerald-600 dark:hover:bg-emerald-500"
-            }`}
-          >
-            Read the essays
-            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-          </Link>
-          <Link
-            href={note.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 font-mono text-xs font-semibold transition-all touch-manipulation min-h-[36px] ${
-              isCyan
-                ? "border-cyan-500/50 text-cyan-700 hover:bg-cyan-50 dark:text-cyan-300 dark:hover:bg-cyan-950/40"
-                : "border-emerald-500/50 text-emerald-700 hover:bg-emerald-50 dark:text-emerald-300 dark:hover:bg-emerald-950/40"
-            }`}
-          >
-            <ExternalLink className="h-3.5 w-3.5" />
-            Open in Tab
-          </Link>
-        </div>
+        <Link
+          href={note.href}
+          className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 font-mono text-xs font-semibold shadow-sm transition-all touch-manipulation min-h-[36px] ${
+            isCyan
+              ? "bg-cyan-600 text-white hover:bg-cyan-500 dark:bg-cyan-700 dark:hover:bg-cyan-600"
+              : "bg-emerald-600 text-white hover:bg-emerald-500 dark:bg-emerald-600 dark:hover:bg-emerald-500"
+          }`}
+        >
+          {note.id === "terrestrial-nexuses" ? "Read the essay" : "Read the essays"}
+          <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+        </Link>
       </div>
     </motion.article>
   )
