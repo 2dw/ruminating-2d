@@ -1,6 +1,7 @@
 "use client"
 
 import { useMemo, useState } from "react"
+import { AnimatePresence, motion } from "framer-motion"
 
 /**
  * Two small illustrations for the second field note. Both are labeled as
@@ -45,7 +46,10 @@ export function FeedbackDemo() {
           points={pts}
           fill="none"
           strokeWidth={3}
-          className={runaway ? "stroke-amber-500" : "stroke-emerald-600 dark:stroke-emerald-400"}
+          strokeLinejoin="round"
+          className={`transition-[stroke] duration-300 ${
+            runaway ? "stroke-amber-500" : "stroke-emerald-600 dark:stroke-emerald-400"
+          }`}
         />
         <text x={14} y={86} className="fill-slate-500 text-[9px] dark:fill-slate-400">
           starting error
@@ -101,17 +105,37 @@ export function ReplanDemo() {
           strokeWidth={2.5}
           className="stroke-emerald-600 dark:stroke-emerald-400"
         />
-        {!replan && (
-          <polyline
-            points={fixed.map((v, t) => `${X(t)},${Y(v)}`).join(" ")}
-            fill="none"
-            strokeWidth={2}
-            strokeDasharray="5 4"
-            className="stroke-amber-500"
-          />
-        )}
+        <AnimatePresence>
+          {!replan && (
+            <motion.polyline
+              key="forecast"
+              initial={{ opacity: 1 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              points={fixed.map((v, t) => `${X(t)},${Y(v)}`).join(" ")}
+              fill="none"
+              strokeWidth={2}
+              strokeDasharray="5 4"
+              className="stroke-amber-500"
+            />
+          )}
+        </AnimatePresence>
         {replan &&
-          step.map((v, t) => (t === 0 ? null : <circle key={t} cx={X(t)} cy={Y(v)} r={2.6} className="fill-amber-500" />))}
+          step.map((v, t) =>
+            t === 0 ? null : (
+              <motion.circle
+                key={t}
+                cx={X(t)}
+                cy={Y(v)}
+                r={2.6}
+                className="fill-amber-500"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.2, delay: t * 0.02 }}
+              />
+            )
+          )}
       </svg>
       <div className="mt-3 flex flex-wrap justify-center gap-3">
         <Pill active={!replan} onClick={() => setReplan(false)}>

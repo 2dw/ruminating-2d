@@ -172,3 +172,30 @@ textarea:focus-visible {
     transform: translate(-50%, -50%) scale(1.26);
   }
 }
+
+/* Essay figures: energy flowing along an edge */
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+/* Essay figures: the energy hub breathing at the center of the nexus */
+@keyframes nexus-pulse {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.15);
+  }
+}
+
+/* Essay figures: value circulating in a sharing economy */
+@keyframes share-circulate {
+  to {
+    transform: rotate(360deg);
+  }
+}

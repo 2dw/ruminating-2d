@@ -1,22 +1,29 @@
 "use client"
 
 import { useEffect, useMemo, useRef, useState } from "react"
-import { useInView, useReducedMotion } from "framer-motion"
+import { motion, useInView, useReducedMotion } from "framer-motion"
 
 /**
  * Interactive figures for the series intro (The Unfinished Future).
  * Each one is a small illustration of a claim made in the prose:
- * countup stats with sources, the chain of influence, centralized versus
- * distributed routing, consumer versus participant, and shared benefits.
+ * countup stats with sources, the chain of influence with energy at its
+ * center, centralized versus distributed routing, many heterogeneous
+ * proactive stakeholders, and a sharing economy in circulation.
  */
 
 type IntroFig = "stats" | "nexus" | "network" | "participant" | "equity"
 
 function Figure({ children }: { children: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border border-green-200 bg-white/80 p-5 dark:border-green-800/60 dark:bg-slate-950/60">
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.45, ease: "easeOut" }}
+      className="rounded-2xl border border-green-200 bg-white/80 p-5 dark:border-green-800/60 dark:bg-slate-950/60"
+    >
       {children}
-    </div>
+    </motion.div>
   )
 }
 
@@ -82,16 +89,20 @@ function StatsFigure() {
     <div className="space-y-2">
       <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">The world, twenty years on</p>
       <div className="grid gap-4 sm:grid-cols-3">
-        {STATS.map((s) => (
-          <div
+        {STATS.map((s, i) => (
+          <motion.div
             key={s.label}
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.4, delay: i * 0.1, ease: "easeOut" }}
             className="rounded-2xl border border-green-200 bg-white/80 p-4 dark:border-green-800/60 dark:bg-slate-950/60"
           >
             <p className="text-3xl font-bold text-green-700 dark:text-green-400">
               {s.n !== undefined ? <CountUp to={s.n} suffix={s.suffix} /> : s.display}
             </p>
             <p className="mt-1 text-xs leading-snug text-slate-500 dark:text-slate-400">{s.label}</p>
-          </div>
+          </motion.div>
         ))}
       </div>
       <p className="text-xs text-slate-400 dark:text-slate-500">
@@ -143,8 +154,10 @@ function NetworkFigure({ edges, knocked, label }: { edges: [number, number][]; k
               x2={x2}
               y2={y2}
               strokeWidth={1.6}
-              className="stroke-green-600 transition-opacity duration-500 dark:stroke-green-400"
-              opacity={on ? 0.55 : 0}
+              strokeDasharray="6 6"
+              className={`transition-opacity duration-500 stroke-green-600 dark:stroke-green-400 ${
+                on ? "animate-[flow-dash_1.6s_linear_infinite] opacity-[0.55]" : "opacity-0"
+              }`}
             />
           )
         })}
@@ -189,140 +202,407 @@ function NetworkDemo() {
   )
 }
 
-/* ---------- figure: consumer versus participant ---------- */
+/* ---------- figure: many heterogeneous proactive stakeholders ---------- */
+
+interface Stakeholder {
+  x: number
+  y: number
+  r: number
+  label: string
+  fill: string
+}
+
+const STAKEHOLDERS: Stakeholder[] = [
+  { x: 48, y: 36, r: 12, label: "Solar farm", fill: "#f59e0b" },
+  { x: 272, y: 36, r: 13, label: "Factory", fill: "#06b6d4" },
+  { x: 48, y: 128, r: 11, label: "EV fleet", fill: "#8b5cf6" },
+  { x: 272, y: 128, r: 12, label: "Water utility", fill: "#0ea5e9" },
+  { x: 160, y: 148, r: 12, label: "Community", fill: "#f43f5e" },
+]
+const GRID = { x: 160, y: 82, r: 20 }
+// peer to peer edges that only exist once every stakeholder is proactive
+const P2P: [number, number][] = [
+  [0, 1],
+  [2, 4],
+  [4, 3],
+]
 
 function ParticipantDemo() {
-  const [participant, setParticipant] = useState(false)
+  const [proactive, setProactive] = useState(false)
+  const reduce = useReducedMotion()
+  const hubEdge = (s: Stakeholder) => {
+    const dx = s.x - GRID.x
+    const dy = s.y - GRID.y
+    const len = Math.hypot(dx, dy)
+    return {
+      x1: GRID.x + (dx / len) * GRID.r,
+      y1: GRID.y + (dy / len) * GRID.r,
+      x2: s.x - (dx / len) * (s.r + 4),
+      y2: s.y - (dy / len) * (s.r + 4),
+    }
+  }
   return (
     <Figure>
-      <svg viewBox="0 0 300 130" className="h-auto w-full" role="img" aria-label="Consumer versus participant">
-        <rect x={20} y={45} width={60} height={50} rx={6} className="fill-green-600 dark:fill-green-400" />
-        <text x={50} y={115} textAnchor="middle" className="fill-slate-800 text-[12px] font-semibold dark:fill-slate-100">Grid</text>
-        <rect x={220} y={45} width={60} height={50} rx={6} className="fill-amber-500" />
-        <text x={250} y={115} textAnchor="middle" className="fill-slate-800 text-[12px] font-semibold dark:fill-slate-100">Home</text>
-        <line x1={85} y1={60} x2={215} y2={60} strokeWidth={3} className="stroke-green-600 dark:stroke-green-400" />
-        <text x={150} y={50} textAnchor="middle" className="fill-slate-800 text-[12px] font-semibold dark:fill-slate-100">power &rarr;</text>
-        {participant && (
-          <>
-            <line x1={215} y1={82} x2={85} y2={82} strokeWidth={3} className="stroke-green-600 dark:stroke-green-400" />
-            <text x={150} y={100} textAnchor="middle" className="fill-slate-800 text-[12px] font-semibold dark:fill-slate-100">&larr; power, flexibility, data</text>
-            <circle cx={250} cy={22} r={11} className="fill-amber-500" />
-          </>
-        )}
+      <svg viewBox="0 0 320 180" className="h-auto w-full" role="img" aria-label="Consumer versus many heterogeneous proactive stakeholders">
+        <defs>
+          <marker id="arrow-em" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 0 L8 4 L0 8 z" fill="#059669" />
+          </marker>
+          <marker id="arrow-am" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 0 L8 4 L0 8 z" fill="#d97706" />
+          </marker>
+        </defs>
+
+        {/* hub edges: one way from the grid, or flowing both ways */}
+        {STAKEHOLDERS.map((s, i) => {
+          const e = hubEdge(s)
+          return (
+            <line
+              key={`hub-${i}`}
+              x1={e.x1}
+              y1={e.y1}
+              x2={e.x2}
+              y2={e.y2}
+              strokeWidth={2.2}
+              strokeDasharray="7 6"
+              markerEnd="url(#arrow-em)"
+              markerStart={proactive ? "url(#arrow-em)" : undefined}
+              className={`stroke-emerald-600 transition-opacity duration-500 dark:stroke-emerald-400 ${
+                proactive ? "animate-[flow-dash_1.3s_linear_infinite] opacity-90" : "opacity-[0.55]"
+              }`}
+            />
+          )
+        })}
+
+        {/* peer to peer edges appear only in the proactive world */}
+        {P2P.map(([a, b], i) => {
+          const s1 = STAKEHOLDERS[a]
+          const s2 = STAKEHOLDERS[b]
+          return (
+            <motion.line
+              key={`p2p-${i}`}
+              x1={s1.x}
+              y1={s1.y}
+              x2={s2.x}
+              y2={s2.y}
+              strokeWidth={2}
+              strokeDasharray="4 5"
+              markerStart="url(#arrow-am)"
+              markerEnd="url(#arrow-am)"
+              initial={false}
+              animate={{ opacity: proactive ? 0.95 : 0 }}
+              transition={{ duration: reduce ? 0 : 0.4, delay: proactive && !reduce ? 0.15 : 0 }}
+              className="stroke-amber-600 dark:stroke-amber-400"
+            />
+          )
+        })}
+
+        {/* the grid */}
+        <circle cx={GRID.x} cy={GRID.y} r={GRID.r} className="fill-emerald-600 dark:fill-emerald-500" />
+        <text x={GRID.x} y={GRID.y + 3} textAnchor="middle" className="fill-white text-[9px] font-bold tracking-wide">
+          GRID
+        </text>
+
+        {/* heterogeneous stakeholders: each a different shape of actor */}
+        {STAKEHOLDERS.map((s, i) => (
+          <motion.g
+            key={s.label}
+            initial={false}
+            animate={{ opacity: proactive ? 1 : 0.45 }}
+            transition={{ duration: reduce ? 0 : 0.4, delay: proactive && !reduce ? i * 0.07 : 0 }}
+          >
+            <circle
+              cx={s.x}
+              cy={s.y}
+              r={s.r}
+              className="transition-all duration-500"
+              fill={proactive ? s.fill : "#94a3b8"}
+            />
+            <text
+              x={s.x}
+              y={s.y + s.r + 12}
+              textAnchor="middle"
+              className={`text-[9px] font-semibold transition-colors duration-500 ${
+                proactive ? "fill-slate-700 dark:fill-slate-200" : "fill-slate-400 dark:fill-slate-500"
+              }`}
+            >
+              {s.label}
+            </text>
+          </motion.g>
+        ))}
+
+        <text x={160} y={18} textAnchor="middle" className="fill-slate-500 text-[9px] dark:fill-slate-400">
+          {proactive ? "power · flexibility · data, in every direction" : "power flows one way"}
+        </text>
       </svg>
       <div className="mt-3 flex justify-center gap-3">
-        <Pill active={!participant} onClick={() => setParticipant(false)}>Consumer</Pill>
-        <Pill active={participant} onClick={() => setParticipant(true)}>Participant</Pill>
+        <Pill active={!proactive} onClick={() => setProactive(false)}>Consumer</Pill>
+        <Pill active={proactive} onClick={() => setProactive(true)}>Proactive stakeholders</Pill>
       </div>
       <p className="mt-3 text-center text-sm text-slate-500 dark:text-slate-400">
-        {participant
-          ? "Power, flexibility, and information flow both ways. The household helps run the system."
-          : "Power flows one way. The household can only pay the bill."}
+        {proactive
+          ? "Many heterogeneous proactive stakeholders trade power, flexibility, and data in every direction, peer to peer and with the grid. Each one helps run the system."
+          : "Power flows one way. The stakeholders receive it and pay the bill."}
       </p>
     </Figure>
   )
 }
 
-/* ---------- figure: the chain of influence ---------- */
+/* ---------- figure: energy, the primary connecting point ---------- */
 
-const CHAIN = ["Energy", "Water", "Food", "Land use", "Ecosystems", "Climate"]
-const CHAIN_TEXT: Record<string, string> = {
-  Energy: "Energy influences water.",
-  Water: "Water influences food.",
-  Food: "Food influences land use.",
-  "Land use": "Land use influences ecosystems.",
-  Ecosystems: "Ecosystems influence climate.",
-  Climate: "Climate, in turn, influences nearly everything else.",
+const NEXUSES: { name: string; label: string }[] = [
+  { name: "Water", label: "Water" },
+  { name: "Food", label: "Food" },
+  { name: "Land use", label: "Land use" },
+  { name: "Ecosystems", label: "Ecosystems" },
+  { name: "Climate", label: "Climate" },
+]
+const RIPPLE: Record<string, string> = {
+  Water: "Energy influences water.",
+  Food: "Water influences food.",
+  "Land use": "Food influences land use.",
+  Ecosystems: "Land use influences ecosystems.",
+  Climate: "Ecosystems influence climate, and climate influences nearly everything else.",
 }
-const ringPos = (i: number, r: number): [number, number] => {
-  const a = -Math.PI / 2 + (i * 2 * Math.PI) / CHAIN.length
-  return [150 + r * Math.cos(a), 110 + r * Math.sin(a)]
+const HUB = { x: 150, y: 115 }
+const outerPos = (i: number, r: number): [number, number] => {
+  const a = -Math.PI / 2 + (i * 2 * Math.PI) / NEXUSES.length
+  return [HUB.x + r * Math.cos(a), HUB.y + r * Math.sin(a)]
 }
 
 function NexusDemo() {
-  const [active, setActive] = useState(0)
+  const [active, setActive] = useState<number | null>(null)
+  const reduce = useReducedMotion()
   return (
     <Figure>
-      <svg viewBox="0 0 300 220" className="h-auto w-full" role="img" aria-label="A chain of influence from energy to climate">
-        {CHAIN.map((_, i) => {
-          const [x1, y1] = ringPos(i, 70)
-          const [x2, y2] = ringPos((i + 1) % CHAIN.length, 70)
-          const on = active === i
+      <svg viewBox="0 0 300 220" className="h-auto w-full" role="img" aria-label="Energy at the center of the water, food, land use, ecosystems and climate nexuses">
+        {/* ripple ring between the outer nexuses */}
+        {NEXUSES.map((_, i) => {
+          const [x1, y1] = outerPos(i, 78)
+          const [x2, y2] = outerPos((i + 1) % NEXUSES.length, 78)
+          const on = active !== null && active === i
           return (
             <line
-              key={i}
+              key={`ring-${i}`}
               x1={x1}
               y1={y1}
               x2={x2}
               y2={y2}
-              strokeWidth={on ? 4 : 1.6}
-              opacity={on ? 0.95 : 0.4}
-              className="stroke-green-600 transition-all duration-300 dark:stroke-green-400"
+              strokeWidth={on ? 3.5 : 1.2}
+              className={`transition-all duration-300 stroke-emerald-600 dark:stroke-emerald-400 ${
+                on ? "opacity-90" : "opacity-30"
+              }`}
             />
           )
         })}
-        {CHAIN.map((k, i) => {
-          const [x, y] = ringPos(i, 70)
-          const [lx, ly] = ringPos(i, 94)
-          const c = Math.cos(-Math.PI / 2 + (i * 2 * Math.PI) / CHAIN.length)
+
+        {/* spokes: every nexus settles in electrons */}
+        {NEXUSES.map((n, i) => {
+          const [x, y] = outerPos(i, 78)
+          const dx = x - HUB.x
+          const dy = y - HUB.y
+          const len = Math.hypot(dx, dy)
+          const on = active !== null && active === i
+          return (
+            <line
+              key={`spoke-${i}`}
+              x1={HUB.x + (dx / len) * 24}
+              y1={HUB.y + (dy / len) * 24}
+              x2={x - (dx / len) * 16}
+              y2={y - (dy / len) * 16}
+              strokeWidth={on ? 4 : 2.5}
+              strokeDasharray="7 6"
+              className={`transition-all duration-300 stroke-emerald-600 dark:stroke-emerald-400 ${
+                on ? "animate-[flow-dash_1s_linear_infinite] opacity-95" : "animate-[flow-dash_1.8s_linear_infinite] opacity-60"
+              }`}
+            />
+          )
+        })}
+
+        {/* the energy hub, breathing */}
+        <circle
+          cx={HUB.x}
+          cy={HUB.y}
+          r={31}
+          className="fill-emerald-500 animate-[nexus-pulse_2.6s_ease-in-out_infinite]"
+          style={{ transformOrigin: `${HUB.x}px ${HUB.y}px` }}
+        />
+        <circle cx={HUB.x} cy={HUB.y} r={22} className="fill-emerald-600 dark:fill-emerald-500" />
+        <text x={HUB.x} y={HUB.y + 3} textAnchor="middle" className="fill-white text-[9.5px] font-bold">
+          ENERGY
+        </text>
+
+        {/* outer nexuses, tappable */}
+        {NEXUSES.map((n, i) => {
+          const [x, y] = outerPos(i, 78)
+          const [lx, ly] = outerPos(i, 103)
+          const isActive = active === i
+          const anchor = lx > HUB.x + 12 ? "start" : lx < HUB.x - 12 ? "end" : "middle"
           return (
             <g
-              key={k}
+              key={n.name}
               role="button"
               tabIndex={0}
-              aria-label={k}
+              aria-label={n.name}
+              aria-pressed={isActive}
               className="cursor-pointer outline-none"
-              onClick={() => setActive(i)}
+              onClick={() => setActive(isActive ? null : i)}
               onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") setActive(i)
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault()
+                  setActive(isActive ? null : i)
+                }
               }}
             >
               <circle
                 cx={x}
                 cy={y}
-                r={16}
-                className={`transition-opacity duration-300 ${
-                  active === i ? "fill-green-600 dark:fill-green-400" : "fill-green-600/40 dark:fill-green-400/40"
+                r={isActive ? 16 : 13}
+                className={`transition-all duration-300 ${
+                  isActive
+                    ? "fill-emerald-600 dark:fill-emerald-400"
+                    : "fill-emerald-600/45 dark:fill-emerald-400/45"
                 }`}
               />
               <text
                 x={lx}
                 y={ly + 4}
-                textAnchor={c > 0.3 ? "start" : c < -0.3 ? "end" : "middle"}
-                className="fill-slate-800 text-[11px] font-semibold dark:fill-slate-100"
+                textAnchor={anchor}
+                className={`text-[11px] font-semibold transition-colors ${
+                  isActive ? "fill-emerald-700 dark:fill-emerald-300" : "fill-slate-700 dark:fill-slate-200"
+                }`}
               >
-                {k}
+                {n.label}
               </text>
             </g>
           )
         })}
       </svg>
       <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
-        <b className="text-green-700 dark:text-green-400">{CHAIN[active]}.</b> {CHAIN_TEXT[CHAIN[active]]} Tap any node to follow the chain.
+        {active === null ? (
+          <>
+            <b className="text-emerald-700 dark:text-emerald-400">Energy is the primary connecting point.</b> It
+            enables and drives every other nexus, so every link in this chain is finally settled in electrons. Tap any
+            node to follow the ripple.
+          </>
+        ) : (
+          <>
+            <b className="text-emerald-700 dark:text-emerald-400">{NEXUSES[active].label}.</b> {RIPPLE[NEXUSES[active].name]}{" "}
+            Every step runs on electrons. Tap another node to keep following the chain.
+          </>
+        )}
+      </p>
+      <p className="mt-1 text-xs text-slate-400 dark:text-slate-500">
+        Framing: World Economic Forum, energy nexus.
       </p>
     </Figure>
   )
 }
 
-/* ---------- figure: who shares in the benefits ---------- */
+/* ---------- figure: a sharing economy versus hoarding ---------- */
+
+const EQUITY_NODES = Array.from({ length: 8 }, (_, i) => {
+  const a = -Math.PI / 2 + (i * 2 * Math.PI) / 8
+  return { x: 150 + 44 * Math.cos(a), y: 62 + 44 * Math.sin(a) }
+})
 
 function EquityDemo() {
   const [shared, setShared] = useState(false)
+  const reduce = useReducedMotion()
+  const hoard = EQUITY_NODES[0]
   return (
     <Figure>
-      <svg viewBox="0 0 300 90" className="h-auto w-full" role="img" aria-label="Households that share in a system's benefits">
-        {Array.from({ length: 12 }, (_, i) => (
-          <circle
-            key={i}
-            cx={30 + (i % 6) * 48}
-            cy={25 + Math.floor(i / 6) * 40}
-            r={13}
-            className={`transition-all duration-500 ${
-              shared || i < 2 ? "fill-green-600 dark:fill-green-400" : "fill-slate-400 dark:fill-slate-600"
-            }`}
-            opacity={shared || i < 2 ? 1 : 0.25}
-          />
-        ))}
+      <svg viewBox="0 0 300 124" className="h-auto w-full" role="img" aria-label="Benefits concentrated in one place versus circulating through a sharing economy">
+        {!shared ? (
+          <>
+            {/* everything drains toward one node */}
+            {EQUITY_NODES.slice(1).map((n, i) => {
+              const dx = hoard.x - n.x
+              const dy = hoard.y - n.y
+              const len = Math.hypot(dx, dy)
+              return (
+                <line
+                  key={i}
+                  x1={n.x + (dx / len) * 9}
+                  y1={n.y + (dy / len) * 9}
+                  x2={hoard.x - (dx / len) * 17}
+                  y2={hoard.y - (dy / len) * 17}
+                  strokeWidth={1.8}
+                  strokeDasharray="5 5"
+                  className="animate-[flow-dash_1.4s_linear_infinite] stroke-slate-400 dark:stroke-slate-500"
+                />
+              )
+            })}
+            {EQUITY_NODES.map((n, i) => (
+              <circle
+                key={i}
+                cx={n.x}
+                cy={n.y}
+                r={i === 0 ? 15 : 7}
+                className={`transition-all duration-500 ${
+                  i === 0 ? "fill-amber-500" : "fill-slate-400 dark:fill-slate-600"
+                }`}
+                opacity={i === 0 ? 1 : 0.35}
+              />
+            ))}
+            {/* the pile, pulsing */}
+            {[
+              { dx: -6, dy: -3 },
+              { dx: 5, dy: -4 },
+              { dx: 0, dy: 5 },
+            ].map((t, i) => (
+              <circle
+                key={`pile-${i}`}
+                cx={hoard.x + t.dx}
+                cy={hoard.y + t.dy}
+                r={3.4}
+                className="fill-white animate-[nexus-pulse_2.2s_ease-in-out_infinite]"
+                style={{ transformOrigin: `${hoard.x + t.dx}px ${hoard.y + t.dy}px`, animationDelay: `${i * 0.4}s` }}
+              />
+            ))}
+          </>
+        ) : (
+          <>
+            {/* the ring of exchange */}
+            {EQUITY_NODES.map((n, i) => {
+              const next = EQUITY_NODES[(i + 1) % EQUITY_NODES.length]
+              return (
+                <line
+                  key={i}
+                  x1={n.x}
+                  y1={n.y}
+                  x2={next.x}
+                  y2={next.y}
+                  strokeWidth={2}
+                  className="stroke-emerald-600/60 dark:stroke-emerald-400/60"
+                />
+              )
+            })}
+            {/* everyone lit, equal */}
+            {EQUITY_NODES.map((n, i) => (
+              <circle key={i} cx={n.x} cy={n.y} r={9} className="fill-emerald-600 dark:fill-emerald-400" />
+            ))}
+            {/* value in circulation */}
+            <motion.g
+              animate={reduce ? undefined : { rotate: 360 }}
+              transition={{ duration: 9, repeat: Infinity, ease: "linear" }}
+              style={{ transformOrigin: "150px 62px" }}
+            >
+              {[0, 1, 2, 3].map((k) => {
+                const a = -Math.PI / 2 + (k * Math.PI) / 2
+                return (
+                  <circle
+                    key={k}
+                    cx={150 + 44 * Math.cos(a)}
+                    cy={62 + 44 * Math.sin(a)}
+                    r={4}
+                    className="fill-amber-500"
+                  />
+                )
+              })}
+            </motion.g>
+          </>
+        )}
       </svg>
       <div className="mt-3 flex justify-center gap-3">
         <Pill active={!shared} onClick={() => setShared(false)}>Benefits concentrated</Pill>
@@ -330,8 +610,8 @@ function EquityDemo() {
       </div>
       <p className="mt-3 text-center text-sm text-slate-500 dark:text-slate-400">
         {shared
-          ? "Shared benefit is what keeps a system standing. Equity is a systems requirement."
-          : "Systems that concentrate benefits while distributing risks rarely remain stable."}{" "}
+          ? "A sharing economy keeps value in circulation: everyone contributes, everyone draws, and nothing pools at the edge. Shared benefit is what keeps a system standing."
+          : "Benefits pool in one place while the risks stay shared. Systems that concentrate benefits while distributing risks rarely remain stable."}{" "}
         <span className="text-xs">(Illustration)</span>
       </p>
     </Figure>

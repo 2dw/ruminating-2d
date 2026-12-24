@@ -2,11 +2,13 @@
 
 import Link from "next/link"
 import { useEffect, useState } from "react"
+import { AnimatePresence, motion } from "framer-motion"
 import { ArrowRight, Feather } from "lucide-react"
 import { EssayArticle, type EssayCopy } from "./EssayArticle"
 import { IntroFigure } from "./IntroEssayVisuals"
 import { NestedNexusDiagram } from "./NestedNexusDiagram"
 import { FeedbackDemo, ReplanDemo } from "./PlaneEssayVisuals"
+import { PIECES, SeriesNav } from "../SeriesNav"
 
 /**
  * Child page content for /professional/musings/electrons-connecting-mental-models.
@@ -33,7 +35,7 @@ const ESSAY_INTRO: EssayCopy = {
     { kind: "p", text: "Engineering could describe technical constraints but not always human behavior. Economics could describe incentives but often struggled to account for values that resist quantification. Ecology provided profound insight into interconnected systems yet could not fully explain the institutions human beings create. Politics, policy, and governance offered partial explanations while frequently overlooking deeper cultural assumptions. The challenge seemed to exist somewhere in the spaces between these disciplines. Increasingly, it appeared that many of the defining problems of our time were not failures of individual systems, but failures to understand the relationships between them." },
     { kind: "quote", quote: "Why do human societies so often produce outcomes that are inconsistent with their own aspirations?", context: "One inquiry" },
     { kind: "h", text: "The world is uninterested in our categories", kicker: "Systems" },
-    { kind: "p", text: "One of the defining characteristics of modern civilization is its tendency to partition reality into discrete categories. Energy becomes separate from transportation. Transportation becomes separate from housing. Housing becomes separate from public health. Public health becomes separate from ecology. Such boundaries are useful for administration, research, and expertise, yet they often obscure a more important truth: the world itself remains uninterested in our categories. Energy influences water. Water influences food. Food influences land use. Land use influences ecosystems. Ecosystems influence climate. Climate, in turn, influences nearly everything else. When viewed from this perspective, many of the challenges that dominate contemporary discourse cease to appear as independent problems competing for attention. They reveal themselves instead as symptoms of a civilization still learning how to operate within increasingly interconnected systems." },
+    { kind: "p", text: "One of the defining characteristics of modern civilization is its tendency to partition reality into discrete categories. Energy becomes separate from transportation. Transportation becomes separate from housing. Housing becomes separate from public health. Public health becomes separate from ecology. Such boundaries are useful for administration, research, and expertise, yet they often obscure a more important truth: the world itself remains uninterested in our categories. Energy influences water. Water influences food. Food influences land use. Land use influences ecosystems. Ecosystems influence climate. Climate, in turn, influences nearly everything else. Energy runs through every one of those links. It is the primary connecting point in the nexus, the enabler and driver of water, food, land, and climate outcomes alike, which is why every trade in this chain is finally settled in electrons. Buckminster Fuller reached the same place from the other direction: energy is the common denominator of all design, and a truthful accounting would price the world in kilowatt hours. When viewed from this perspective, many of the challenges that dominate contemporary discourse cease to appear as independent problems competing for attention. They reveal themselves instead as symptoms of a civilization still learning how to operate within increasingly interconnected systems." },
     { kind: "visual", node: <IntroFigure fig="nexus" /> },
     { kind: "h", text: "Sustainability is a question of relationships", kicker: "Sustainability" },
     { kind: "p", text: "This realization has profoundly shaped the way I think about sustainability. Sustainability is often discussed as though it were an environmental objective, primarily concerned with emissions, efficiency, or resource consumption. While these concerns are unquestionably important, I have gradually come to view sustainability as something broader. At its core, sustainability is a question of relationships. It asks whether the systems upon which we depend can continue functioning without undermining the conditions necessary for their own existence. Viewed in this way, sustainability is no longer merely about energy, carbon, ecosystems, or technology. It becomes a question about whether human systems are capable of recognizing their dependence upon larger systems and behaving accordingly." },
@@ -53,10 +55,11 @@ const ESSAY_INTRO: EssayCopy = {
     { kind: "quote", quote: "Naivety assumes that problems will somehow resolve themselves. Idealism begins from the recognition that current conditions are insufficient and asks whether alternatives might be possible.", context: "Idealism is not naivety" },
     { kind: "h", text: "The alibi of human nature", kicker: "Human nature" },
     { kind: "p", text: "One argument I have never found persuasive is the tendency to invoke human nature as an explanation for human failure. The reasoning appears circular. If human beings are capable of imagining systems that are more just, resilient, compassionate, and sustainable than those presently in existence, then the capacity to imagine such possibilities must itself be part of human nature. We possess an unusual ability to evaluate ourselves against standards we have not yet achieved. We can imagine futures that differ from the present, recognize shortcomings in existing arrangements, and modify our behavior accordingly. This recursive capacity for self-assessment may be one of the defining characteristics of our species. It is also the foundation upon which every meaningful form of progress rests. Humanity's greatest achievements have rarely emerged from contentment with existing circumstances. They have emerged from dissatisfaction paired with imagination." },
-    { kind: "h", text: "The future remains unfinished", kicker: "North star" },
+    { kind: "h", text: "The future remains unfinished", kicker: "Two north stars" },
     { kind: "p", text: "For this reason, I remain optimistic despite many of the challenges confronting our world. Not optimistic in the sense that positive outcomes are inevitable. History offers little support for such complacency. Rather, optimistic because the future remains unfinished. The systems we inhabit today are not permanent features of reality. They are expressions of human choices, accumulated over time and embedded within institutions, technologies, infrastructures, and cultural norms. As products of human choice, they remain subject to revision. Whether they will be revised wisely remains uncertain. Yet the capacity exists." },
-    { kind: "p", text: "That possibility has always been my north star. The destination was never renewable energy itself. It was never any particular technology, institution, or policy framework. The destination has always been a civilization capable of stewarding its resources, technologies, ecosystems, and communities with sufficient wisdom to leave the world better than it was found. I continue to believe such a future is possible, not because progress is guaranteed, but because human beings retain the capacity to participate consciously in its creation. The question, as it has always been, is whether we choose to exercise that capacity." },
-    { kind: "quote", quote: "The destination has always been a civilization capable of stewarding its resources, technologies, ecosystems, and communities with sufficient wisdom to leave the world better than it was found.", context: "The north star" },
+    { kind: "p", text: "I can trace that capacity back to a fork in the road. I began on this planet a starry eyed, idealistic kid with an insatiable curiosity and a thirst for knowledge, and arrived at that fork as a cheeky Socratic upstart, always challenging the norms of what was acceptable. In my pre-adolescent years I started to learn about the horrific damage we were doing to the planet with our waste and pollution and the haphazard stripping of finite resources, while simultaneously finding myself exposed to resource inequity and global poverty: the irony of the resource curse. Worldwide, people were starving and did not have enough to live on, while we stripped the planet and wasted more than half of what we plundered. That realization, of what we were doing to the planet and simultaneously to our own species, set my course and my life's mission from that point inward: to address how humanity could exist sustainably and in harmony on the planet while equitably living on and distributing renewable resources. I pursued it doggedly through my entire academic career and professional career." },
+    { kind: "p", text: "Looking back, that mission resolves into two north stars. The first is a livable planet: a truly sustainable grid that integrates the nexus of water, waste, food, and energy into one circular ecosystem that benefits all humans equally, built by technology and algorithms that empower, coordinate, and orchestrate cooperative and distributed resources, batteries, solar panels, and controllable loads, into market based networks, so that more intermittent renewable electrons can integrate into the grid while the grid itself becomes more distributed and democratized. The second north star sits alongside it, never as an afterthought: empowering the disenfranchised and under resourced, the women and minorities where the imbalance is severe in so many parts of the world. Not feminism per se, but equality, and the recognition of diversity and empathy as a virtue." },
+    { kind: "quote", quote: "The whole purpose of renewables is not just sustainability but democratization of resources and social equality and equity.", context: "Two north stars" },
   ],
 }
 
@@ -130,11 +133,7 @@ const ESSAY_B: EssayCopy = {
   ],
 }
 
-const TABS: { label: string; short: string; essay: EssayCopy }[] = [
-  { label: "I · The Unfinished Future", short: "The Unfinished Future", essay: ESSAY_INTRO },
-  { label: "II · Nature Already Proved It", short: "Nature Already Proved It", essay: ESSAY_A },
-  { label: "III · We Are All Trading the Same Electrons", short: "We Are All Trading the Same Electrons", essay: ESSAY_B },
-]
+const ESSAYS: EssayCopy[] = [ESSAY_INTRO, ESSAY_A, ESSAY_B]
 
 function KeepReading({ tab, onPick }: { tab: number; onPick: (i: number) => void }) {
   return (
@@ -146,16 +145,16 @@ function KeepReading({ tab, onPick }: { tab: number; onPick: (i: number) => void
             onClick={() => onPick(tab - 1)}
             className="text-emerald-700 hover:underline dark:text-emerald-400"
           >
-            &larr; {TABS[tab - 1].short}
+            &larr; {PIECES[tab - 1].label}
           </button>
         )}
-        {tab < TABS.length - 1 && (
+        {tab < ESSAYS.length - 1 && (
           <button
             type="button"
             onClick={() => onPick(tab + 1)}
             className="text-emerald-700 hover:underline dark:text-emerald-400"
           >
-            {TABS[tab + 1].short} &rarr;
+            {PIECES[tab + 1].label} &rarr;
           </button>
         )}
       </div>
@@ -180,16 +179,27 @@ function KeepReading({ tab, onPick }: { tab: number; onPick: (i: number) => void
   )
 }
 
+const HASH_TO_TAB: Record<string, number> = {
+  "#unfinished": 0,
+  "#nature": 1,
+  "#electrons": 2,
+  "#plane": 2, // legacy anchor from the two-essay layout
+}
+
 export function ElectronEssaysSection() {
   const [tab, setTab] = useState(0)
 
   useEffect(() => {
-    if (typeof window !== "undefined" && window.location.hash === "#plane") setTab(2)
+    const t = HASH_TO_TAB[window.location.hash]
+    if (t !== undefined) setTab(t)
   }, [])
 
   const pick = (i: number) => {
     setTab(i)
-    if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" })
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" })
+      window.history.replaceState(null, "", `#${PIECES[i].id}`)
+    }
   }
 
   return (
@@ -219,30 +229,22 @@ export function ElectronEssaysSection() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-wrap gap-3" role="tablist" aria-label="Choose an essay">
-          {TABS.map((t, i) => (
-            <button
-              key={t.essay.id}
-              type="button"
-              role="tab"
-              id={`essay-tab-${i}`}
-              aria-selected={tab === i}
-              aria-controls={`essay-panel-${i}`}
-              tabIndex={tab === i ? 0 : -1}
-              onClick={() => pick(i)}
-              className={`rounded-full border px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-wider transition-colors ${
-                tab === i
-                  ? "border-emerald-600 bg-emerald-600 text-white dark:border-emerald-400 dark:bg-emerald-400 dark:text-slate-950"
-                  : "border-emerald-500/60 text-emerald-800 hover:bg-emerald-50 dark:text-emerald-300 dark:hover:bg-emerald-950/40"
-              }`}
-            >
-              {t.label}
-            </button>
-          ))}
+        <div className="mt-8">
+          <SeriesNav active={tab} onSelect={pick} />
         </div>
 
         <div className="mt-8" role="tabpanel" id={`essay-panel-${tab}`} aria-labelledby={`essay-tab-${tab}`}>
-          <EssayArticle essay={TABS[tab].essay} />
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={ESSAYS[tab].id}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.22, ease: "easeOut" }}
+            >
+              <EssayArticle essay={ESSAYS[tab]} />
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
 

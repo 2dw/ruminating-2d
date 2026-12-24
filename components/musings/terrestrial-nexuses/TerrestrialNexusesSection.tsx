@@ -1,7 +1,9 @@
 import { Feather } from "lucide-react"
+import Link from "next/link"
 import { EssayArticle, type EssayCopy } from "@/components/musings/electron-essays/EssayArticle"
 import { SeedToSphereVisual } from "@/components/musings/electron-essays/SeedToSphereVisual"
 import { ForestToggle } from "@/components/musings/terrestrial-nexuses/ForestToggle"
+import { SeriesNav } from "@/components/musings/SeriesNav"
 
 /**
  * Child page content for /professional/musings/terrestrial-nexuses.
@@ -72,6 +74,10 @@ export function TerrestrialNexusesSection() {
           </div>
         </div>
 
+        <div className="mt-8">
+          <SeriesNav active={3} />
+        </div>
+
         <div className="mt-10 space-y-14">
           <EssayArticle essay={ESSAY_C} />
 
@@ -84,6 +90,18 @@ export function TerrestrialNexusesSection() {
           </div>
 
           <SeedToSphereVisual />
+        </div>
+
+        <div className="mt-12 flex flex-wrap items-center justify-center gap-5 border-t border-slate-200/70 pt-6 text-sm font-semibold dark:border-slate-800/70">
+          <Link
+            href="/professional/musings/electrons-connecting-mental-models#electrons"
+            className="text-emerald-700 hover:underline dark:text-emerald-400"
+          >
+            &larr; 1c · We Are All Trading the Same Electrons
+          </Link>
+          <Link href="/professional/musings#deep-dives" className="text-cyan-700 hover:underline dark:text-cyan-400">
+            All field notes
+          </Link>
         </div>
       </div>
     </div>

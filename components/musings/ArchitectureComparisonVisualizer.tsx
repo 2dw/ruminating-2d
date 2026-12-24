@@ -143,9 +143,10 @@ export function ArchitectureComparisonVisualizer() {
                 </filter>
               </defs>
 
+              <AnimatePresence mode="wait">
               {mode === "centralized" ? (
                 // CENTRALIZED TOPOLOGY
-                <g className="transition-all duration-500">
+                <motion.g key="centralized" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25, ease: "easeOut" }}>
                   {/* Central Power Monolith */}
                   <circle cx="200" cy="70" r="32" fill="url(#centralGlow)" filter="url(#softGlow)" />
                   <text x="200" y="66" textAnchor="middle" fill="#ffffff" fontSize="9" fontWeight="700" fontFamily="sans-serif">
@@ -188,10 +189,10 @@ export function ArchitectureComparisonVisualizer() {
                   <text x="200" y="145" textAnchor="middle" fill="#d97706" fontSize="9.5" fontWeight="600" fontFamily="monospace">
                     ↓ 1-WAY EXTRACTION & EMISSION ↓
                   </text>
-                </g>
+                </motion.g>
               ) : (
                 // DISTRIBUTED TOPOLOGY
-                <g className="transition-all duration-500">
+                <motion.g key="distributed" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25, ease: "easeOut" }}>
                   {/* Outer Interconnected Mesh Nodes */}
                   {[
                     { x: 80, y: 70, label: "Microgrid" },
@@ -213,7 +214,9 @@ export function ArchitectureComparisonVisualizer() {
                           y2={next.y}
                           stroke="#10b981"
                           strokeWidth="2"
-                          strokeOpacity="0.45"
+                          strokeDasharray="6 6"
+                          strokeOpacity="0.55"
+                          className="animate-[flow-dash_2s_linear_infinite]"
                         />
                         {i < 3 && (
                           <line
@@ -238,6 +241,15 @@ export function ArchitectureComparisonVisualizer() {
                   })}
 
                   {/* Dynamic Mesh Heart */}
+                  <circle
+                    cx="200"
+                    cy="125"
+                    r="16"
+                    fill="#10b981"
+                    fillOpacity="0.3"
+                    className="animate-[nexus-pulse_2.6s_ease-in-out_infinite]"
+                    style={{ transformOrigin: "200px 125px" }}
+                  />
                   <circle cx="200" cy="125" r="22" fill="#10b981" fillOpacity="0.12" stroke="#10b981" strokeWidth="1.5" strokeDasharray="4 2" />
                   <text x="200" y="122" textAnchor="middle" fill="#047857" fontSize="8.5" fontWeight="700" fontFamily="monospace">
                     TRANSACTIVE
@@ -245,8 +257,9 @@ export function ArchitectureComparisonVisualizer() {
                   <text x="200" y="133" textAnchor="middle" fill="#047857" fontSize="8" fontWeight="600" fontFamily="monospace">
                     AGENCY
                   </text>
-                </g>
+                </motion.g>
               )}
+              </AnimatePresence>
             </svg>
           </div>
 

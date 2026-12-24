@@ -174,8 +174,101 @@ export function NexusInteractiveDiagram() {
         })}
       </div>
 
+      {/* Energy: the primary connecting point between every domain */}
+      <div className="mb-6 rounded-2xl border border-slate-200/60 bg-slate-50/50 p-3 dark:border-slate-800/60 dark:bg-slate-950/40">
+        <svg viewBox="0 0 600 100" className="h-auto w-full" role="img" aria-label="Energy connects every nexus domain">
+          {NEXUS_DOMAINS.filter((d) => d.id !== "energy").map((d, i) => {
+            const pos = [
+              { x: 75, y: 22 },
+              { x: 525, y: 22 },
+              { x: 75, y: 74 },
+              { x: 525, y: 74 },
+            ][i]
+            const lit = selectedDomain === d.id || selectedDomain === "energy"
+            return (
+              <g key={`spoke-${d.id}`}>
+                <line
+                  x1="300"
+                  y1="50"
+                  x2={pos.x}
+                  y2={pos.y}
+                  strokeWidth={lit ? 3 : 1.8}
+                  strokeDasharray="6 6"
+                  className={`animate-[flow-dash_1.8s_linear_infinite] transition-all duration-300 ${
+                    lit ? "opacity-90" : "opacity-40"
+                  }`}
+                  stroke="#10b981"
+                />
+                <g
+                  role="button"
+                  tabIndex={0}
+                  aria-label={d.name}
+                  aria-pressed={selectedDomain === d.id}
+                  className="cursor-pointer outline-none"
+                  onClick={() => setSelectedDomain(d.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault()
+                      setSelectedDomain(d.id)
+                    }
+                  }}
+                >
+                  <circle
+                    cx={pos.x}
+                    cy={pos.y}
+                    r={selectedDomain === d.id ? 16 : 13}
+                    fill={d.accent}
+                    className="transition-all duration-300"
+                    opacity={selectedDomain === d.id ? 1 : 0.75}
+                  />
+                  <text
+                    x={pos.x}
+                    y={pos.y > 50 ? pos.y + 27 : pos.y - 20}
+                    textAnchor="middle"
+                    fontSize="9.5"
+                    fontWeight="600"
+                    fontFamily="sans-serif"
+                    fill="currentColor"
+                    className="text-slate-600 dark:text-slate-300"
+                  >
+                    {d.shortName}
+                  </text>
+                </g>
+              </g>
+            )
+          })}
+          {/* the hub */}
+          <circle
+            cx="300"
+            cy="50"
+            r="34"
+            fill="#10b981"
+            className="animate-[nexus-pulse_2.6s_ease-in-out_infinite]"
+            style={{ transformOrigin: "300px 50px" }}
+          />
+          <circle cx="300" cy="50" r="26" fill="#10b981" />
+          <text x="300" y="47" textAnchor="middle" fill="#ffffff" fontSize="10" fontWeight="700" fontFamily="sans-serif">
+            ENERGY
+          </text>
+          <text x="300" y="60" textAnchor="middle" fill="#ffffff" fontSize="7.5" fontWeight="600" fontFamily="monospace">
+            electrons
+          </text>
+          <text x="300" y="97" textAnchor="middle" fontSize="9" fontFamily="monospace" className="fill-slate-500 dark:fill-slate-400">
+            the primary connecting point
+          </text>
+        </svg>
+      </div>
+
       {/* Active Domain Spotlight & Interactive Feedback Connections */}
-      <div className="rounded-2xl border border-slate-200/80 bg-gradient-to-br from-slate-50/70 to-slate-100/40 p-5 sm:p-6 dark:border-slate-800/80 dark:from-slate-950/50 dark:to-slate-900/40">
+      <AnimatePresence mode="wait">
+      <motion.div
+        key={current.id}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -8 }}
+        transition={{ duration: 0.25, ease: "easeOut" }}
+        className="rounded-2xl border border-slate-200/80 bg-gradient-to-br from-slate-50/70 to-slate-100/40 p-5 sm:p-6 dark:border-slate-800/80 dark:from-slate-950/50 dark:to-slate-900/40"
+      >
         <div className="flex items-start gap-4 mb-5">
           <div
             className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-inner"
@@ -208,8 +301,11 @@ export function NexusInteractiveDiagram() {
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
             {current.connections.map((conn, idx) => (
-              <div
+              <motion.div
                 key={idx}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, delay: idx * 0.07, ease: "easeOut" }}
                 className="flex flex-col justify-between rounded-xl border border-slate-200/80 bg-white/90 p-4 shadow-sm dark:border-slate-800/80 dark:bg-slate-900/80 transition-all hover:border-emerald-400/50"
               >
                 <div>
@@ -229,11 +325,12 @@ export function NexusInteractiveDiagram() {
                     {conn.engineeringProof}
                   </p>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
-      </div>
+      </motion.div>
+      </AnimatePresence>
     </div>
   )
 }
