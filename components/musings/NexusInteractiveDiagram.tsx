@@ -33,7 +33,7 @@ const NEXUS_DOMAINS: NexusDomain[] = [
       {
         target: "Food & Agriculture",
         relationship: "Supplies solar irrigation and cold storage, smoothing seasonal demand via transactive load shifting.",
-        engineeringProof: "Agrivoltaics: Dual-use solar canopies protect shade crops from scorching while generating clean power for refrigeration.",
+        engineeringProof: "Dual-use solar canopies such as agrivoltaics protect shade crops from scorching while generating clean power for refrigeration.",
       },
       {
         target: "Community Equity",
@@ -53,7 +53,7 @@ const NEXUS_DOMAINS: NexusDomain[] = [
     connections: [
       {
         target: "Distributed Energy",
-        relationship: "Provides dynamic flexibility; municipal water reservoirs and pumps act as massive physical batteries for peak shaving.",
+        relationship: "Municipal water reservoirs and pumps provide dynamic flexibility and act as massive physical batteries for peak shaving.",
         engineeringProof: "Pumped-storage and scheduled pumping algorithms soak up excess midday solar without requiring lithium chemical batteries.",
       },
       {
@@ -91,7 +91,7 @@ const NEXUS_DOMAINS: NexusDomain[] = [
     icon: Wind,
     accent: "#38bdf8",
     ringColor: "rgba(56, 189, 248, 0.4)",
-    summary: "Mitigation is the promise to future generations; adaptation is survival in the climate volatility already locked into the biosphere.",
+    summary: "Mitigation is the promise to future generations. Adaptation is survival in the climate volatility already locked into the biosphere.",
     connections: [
       {
         target: "Distributed Energy",
@@ -142,7 +142,7 @@ export function NexusInteractiveDiagram() {
             Interactive Systems Nexus
           </span>
           <h3 className="text-xl sm:text-2xl font-serif font-bold text-slate-900 dark:text-white mt-1">
-            The Living Interconnection: Energy &bull; Water &bull; Food &bull; Climate &bull; Community
+            The Living Interconnection &bull; Energy &bull; Water &bull; Food &bull; Climate &bull; Community
           </h3>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-2xl">
             The world does not respect disciplinary silos. Select any domain below to see how relationships generate systemic resilience.
@@ -297,7 +297,7 @@ export function NexusInteractiveDiagram() {
         {/* Feedback Loops Grid */}
         <div className="space-y-3">
           <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Systems Feedback Loops & Engineering Realizations:
+            Systems Feedback Loops &amp; Engineering Realizations
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
             {current.connections.map((conn, idx) => (
@@ -319,7 +319,7 @@ export function NexusInteractiveDiagram() {
                 </div>
                 <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800">
                   <span className="font-mono text-[9.5px] uppercase font-bold text-emerald-600 dark:text-emerald-400 block mb-0.5">
-                    Proof in Practice:
+                    Proof in Practice
                   </span>
                   <p className="text-[11px] leading-snug text-slate-500 dark:text-slate-400 italic">
                     {conn.engineeringProof}

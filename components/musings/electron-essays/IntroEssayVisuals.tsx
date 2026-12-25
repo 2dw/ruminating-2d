@@ -81,7 +81,7 @@ function CountUp({ to, suffix = "" }: { to: number; suffix?: string }) {
 const STATS: { n?: number; suffix?: string; display?: string; label: string }[] = [
   { n: 655, suffix: "M", label: "people still live without electricity, more than 560 million of them in Sub-Saharan Africa" },
   { n: 75, suffix: "%", label: "odds that the 2026–2030 average temperature exceeds 1.5°C (WMO)" },
-  { display: "$2.2T", label: "of this year's $3.4T in energy investment is going to low-emission energy: renewables, grids, storage, nuclear, efficiency (IEA)" },
+  { display: "$2.2T", label: "of this year's $3.4T in energy investment is going to low-emission energy. That includes renewables, grids, storage, nuclear, and efficiency (IEA)" },
 ]
 
 function StatsFigure() {
@@ -106,7 +106,7 @@ function StatsFigure() {
         ))}
       </div>
       <p className="text-xs text-slate-400 dark:text-slate-500">
-        Sources: WMO Global Annual-to-Decadal Climate Update (May 2026); IEA World Energy Investment 2026; Tracking SDG 7 (2026).
+        Source material from the WMO Global Annual-to-Decadal Climate Update (May 2026), IEA World Energy Investment 2026, and Tracking SDG 7 (2026).
       </p>
     </div>
   )
@@ -493,7 +493,7 @@ function NexusDemo() {
         )}
       </p>
       <p className="mt-1 text-xs text-slate-400 dark:text-slate-500">
-        Framing: World Economic Forum, energy nexus.
+        Framing adapted from the World Economic Forum's energy nexus work.
       </p>
     </Figure>
   )
@@ -610,7 +610,7 @@ function EquityDemo() {
       </div>
       <p className="mt-3 text-center text-sm text-slate-500 dark:text-slate-400">
         {shared
-          ? "A sharing economy keeps value in circulation: everyone contributes, everyone draws, and nothing pools at the edge. Shared benefit is what keeps a system standing."
+          ? "A sharing economy keeps value in circulation. Everyone contributes and everyone draws, and nothing pools at the edge. Shared benefit is what keeps a system standing."
           : "Benefits pool in one place while the risks stay shared. Systems that concentrate benefits while distributing risks rarely remain stable."}{" "}
         <span className="text-xs">(Illustration)</span>
       </p>

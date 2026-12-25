@@ -23,7 +23,7 @@ export function ArchiveDrawer() {
               </span>
             </div>
             <h3 className="text-lg sm:text-xl font-serif font-bold text-slate-900 dark:text-white mt-1">
-              The Genesis Manuscripts: Original Musings & Early Essays
+              The Genesis Manuscripts &bull; Original Musings & Early Essays
             </h3>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-xl">
               Preserved verbatim. The raw, unfiltered initial philosophical inquiries that ignited a lifetime in distributed energy.
@@ -55,19 +55,19 @@ export function ArchiveDrawer() {
               <div className="rounded-2xl border border-amber-500/20 bg-amber-500/5 p-4 sm:p-5 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
                 <div className="flex items-center gap-2 mb-2 font-mono text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
                   <Clock className="h-3.5 w-3.5" />
-                  <span>Author&apos;s Archival Note: On Looking Back</span>
+                  <span>Author&apos;s Archival Note &bull; On Looking Back</span>
                 </div>
                 <p>
-                  Reading initial writings from the start of an intellectual journey is an exercise in vulnerability. The early arguments are impatient, occasionally intense, and filled with the fierce idealism of an aspiring engineer refusing to accept that human apathy is an immutable law. We preserve these essays here in full because they demonstrate a fundamental truth: <em>the core instinct never altered</em>. The initial call for grassroots responsibility against systemic inertia simply grew into the current and future engineering architectures (community microgrids, virtual power plants, and distributed energy networks) that make that agency real.
+                  Reading initial writings from the start of an intellectual journey is an exercise in vulnerability. The early arguments are impatient, occasionally intense, and filled with the fierce idealism of an aspiring engineer who refused to accept that human apathy is an immutable law. We preserve these essays here verbatim because they demonstrate a fundamental truth. <em>The core instinct never altered.</em> The initial call for grassroots responsibility against systemic inertia simply grew into the current and future engineering architectures, from community microgrids to virtual power plants and distributed energy networks, that make that agency real.
                 </p>
               </div>
 
               {/* Sub-Tabs */}
               <div className="flex flex-wrap gap-2 border-b border-slate-200/60 dark:border-slate-800/60 pb-3">
                 {[
-                  { id: "esse", mobile: "esse quam videri", desktop: "Original Essay: esse quam videri" },
-                  { id: "musing1", mobile: "Musing #1 (Bio)", desktop: "Musing #1: Early Engineering Bio" },
-                  { id: "musing2", mobile: "Musing #2 (Idealism)", desktop: "Musing #2: On Idealism & The Incumbent Game" },
+                  { id: "esse", mobile: "esse quam videri", desktop: "Original Essay · esse quam videri" },
+                  { id: "musing1", mobile: "Musing #1 (Bio)", desktop: "Musing #1 · Early Engineering Bio" },
+                  { id: "musing2", mobile: "Musing #2 (Idealism)", desktop: "Musing #2 · On Idealism & The Incumbent Game" },
                 ].map((tab) => (
                   <button
                     key={tab.id}

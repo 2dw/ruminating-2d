@@ -56,7 +56,7 @@ export function FeedbackDemo() {
         </text>
       </svg>
       <label className="mt-3 block text-sm text-slate-600 dark:text-slate-300">
-        Share of costs pushed outside the ledger: <b>{hidden}%</b>
+        <span>Share of costs pushed outside the ledger</span> <b>{hidden}%</b>
         <input
           type="range"
           min={0}
@@ -146,8 +146,9 @@ export function ReplanDemo() {
         </Pill>
       </div>
       <p className="mt-3 text-center text-sm text-slate-500 dark:text-slate-400">
-        Average error, forecast once: <b>{eFixed.toFixed(2)}</b>. Re-planning each step: <b>{eStep.toFixed(2)}</b>. Green
-        is what actually happened. <span className="text-xs">(Illustration with simulated data.)</span>
+        Average error with a single forecast is <b>{eFixed.toFixed(2)}</b>. With re-planning at every step it is{" "}
+        <b>{eStep.toFixed(2)}</b>. Green is what actually happened.
+        <span className="text-xs"> (Illustration with simulated data.)</span>
       </p>
     </div>
   )

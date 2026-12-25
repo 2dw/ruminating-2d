@@ -34,7 +34,7 @@ const SUBSTRATES: Substrate[] = [
     activeBorder: "border-emerald-400 dark:border-emerald-600",
     activeText: "text-emerald-700 dark:text-emerald-300",
     agents: "Fungal hyphae, host trees, soil bacteria",
-    proxies: "Carbon from the tree; phosphorus, nitrogen, and water from the fungus",
+    proxies: "Carbon from the tree and phosphorus, nitrogen, and water from the fungus",
     settlement: "Exchange at the root and fungus interface, a biological market metaphor that scientists continue to debate",
   },
   {

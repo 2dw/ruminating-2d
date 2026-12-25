@@ -30,7 +30,7 @@ const EVOLUTIONS: EvolutionCard[] = [
       "Engineering residential and commercial microgrids that island during utility feeder failure.",
       "Empowering communities to generate, store, and trade their own kilowatt-hours locally.",
     ],
-    takeaway: "The essay was never just about energy; it was about agency. The grid became the proof of concept.",
+    takeaway: "The essay was never just about energy. It was about agency, and the grid became the proof of concept.",
   },
   {
     id: "participants",
@@ -42,7 +42,7 @@ const EVOLUTIONS: EvolutionCard[] = [
     currentFutureProof: "Transforming every rooftop, battery storage unit, and electric vehicle into a bidirectional participant that stabilizes the larger commons.",
     proofDetails: [
       "Vehicle-to-Grid (V2G) transactive dispatch and smart EV charging integration.",
-      "Oakland EcoBlock: Multi-tenant block sharing a single neighborhood DC microgrid.",
+      "Oakland EcoBlock, a multi-tenant block sharing a single neighborhood DC microgrid.",
       "Democratizing control away from distant utility boardrooms to local building automation.",
     ],
     takeaway: "The future requires participants rather than consumers. Distributing agency is the ultimate goal.",
@@ -54,7 +54,7 @@ const EVOLUTIONS: EvolutionCard[] = [
     badge: "Strategic Resilience",
     initialSeedQuote: "Lead us away from the fossil fuels that spawn violence, inequality, and destruction... towards a more sustainable planet.",
     seedContext: "Early environmental focus centered almost exclusively on clean generation to halt carbon emissions.",
-    currentFutureProof: "A dual mandate: Deep decarbonization (mitigation) coupled with immediate community hardening (adaptation), supply chain sovereignty, and critical mineral strategy.",
+    currentFutureProof: "A dual mandate that pairs deep decarbonization (mitigation) with immediate community hardening (adaptation), supply chain sovereignty, and critical mineral strategy.",
     proofDetails: [
       "Red Cross Community Resilience Hubs providing continuous medical and cooling lifelines.",
       "Accounting for critical mineral supply chains, transformer shortages, and geopolitical bottlenecks.",
@@ -95,7 +95,7 @@ export function EvolutionArcMatrix() {
             </span>
           </div>
           <h3 className="text-xl sm:text-2xl font-serif font-bold text-slate-900 dark:text-white mt-1">
-            The Philosophy Never Changed: The Career Became the Proof of Concept
+            The Philosophy Never Changed. The Career Became the Proof of Concept.
           </h3>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-2xl">
             Tracing how initial philosophical inquiries into human responsibility and systems fragility matured into Stanford research, venture startups, and distributed grid engineering.
@@ -155,7 +155,7 @@ export function EvolutionArcMatrix() {
           </div>
           <div className="mt-4 pt-3 border-t border-amber-500/20">
             <span className="font-mono text-[10px] uppercase text-amber-700 dark:text-amber-400 font-bold">
-              Core Instinct:
+              Core Instinct
             </span>
             <p className="text-xs font-medium text-slate-700 dark:text-slate-300">
               Grassroots agency and distributed moral responsibility must supersede top-down coercion.
@@ -188,7 +188,7 @@ export function EvolutionArcMatrix() {
           </div>
           <div className="mt-4 pt-3 border-t border-emerald-500/20">
             <span className="font-mono text-[10px] uppercase text-emerald-700 dark:text-emerald-400 font-bold">
-              Architectural Takeaway:
+              Architectural Takeaway
             </span>
             <p className="text-xs font-medium text-emerald-900 dark:text-emerald-300">
               {current.takeaway}

@@ -14,7 +14,7 @@ export function ArchitectureComparisonVisualizer() {
       icon: Users,
       centralized: {
         headline: "Passive Consumers",
-        description: "Individuals and neighborhoods are downstream recipients with zero visibility or control. Power and decisions flow in one direction; vulnerability is borne locally while authority remains distant.",
+        description: "Individuals and neighborhoods are downstream recipients with no visibility or control. Power and decisions flow in one direction. Vulnerability is borne locally while authority remains distant.",
         status: "Agency Concentrated at Center",
         statusColor: "text-amber-500",
       },
@@ -91,7 +91,7 @@ export function ArchitectureComparisonVisualizer() {
             Centralized Hierarchy vs. Distributed Agency
           </h3>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-xl">
-            The difference is not merely ideological; it is the physical and structural layout of agency, resilience, and stewardship.
+            The difference is not merely ideological. It is the physical and structural layout of agency, resilience, and stewardship.
           </p>
         </div>
 
@@ -293,7 +293,7 @@ export function ArchitectureComparisonVisualizer() {
                 {mode === "centralized" ? active.centralized.description : active.distributed.description}
               </p>
               <div className="mt-3 pt-2 border-t border-black/10 dark:border-white/10 flex items-center justify-between text-[11px] font-mono">
-                <span>System Property:</span>
+                <span>System Property</span>
                 <span className={`font-semibold ${mode === "centralized" ? active.centralized.statusColor : active.distributed.statusColor}`}>
                   {mode === "centralized" ? active.centralized.status : active.distributed.status}
                 </span>

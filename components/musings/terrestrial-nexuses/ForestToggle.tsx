@@ -99,7 +99,7 @@ export function ForestToggle() {
       <p className="mt-3 text-center text-sm text-slate-500 dark:text-slate-400">
         {evidence
           ? "Each tree trades carbon for nutrients and water with the fungi around its own roots. What looks like sharing between trees may come from these separate exchanges."
-          : "The popular story: an old tree sends resources and warnings directly to its seedlings through the fungal network."}
+          : "The popular story is that an old tree sends resources and warnings directly to its seedlings through the fungal network."}
       </p>
     </div>
   )

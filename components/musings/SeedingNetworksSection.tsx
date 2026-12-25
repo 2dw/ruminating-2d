@@ -30,7 +30,7 @@ const DOCUMENTS: Document[] = [
     title: "The Intelligent Living Network",
     subtitle: "A Framework for Distributed Intelligence in Community-Scale Energy Systems",
     description:
-      "A systems architecture framework for transitioning centralized utility infrastructure toward distributed, community-owned energy networks: control hierarchies, transactive dispatch logic, and resilience proofs.",
+      "A systems architecture framework for moving centralized utility infrastructure toward distributed, community-owned energy networks. It covers control hierarchies, transactive dispatch logic, and resilience proofs.",
     tags: ["Grid Architecture", "DERMS", "Transactive Control", "Resilience"],
     pages: "7.73 MB",
     pdfUrl: assetUrl("thought pieces/The_Intelligent_Living_Network.pdf"),
@@ -287,10 +287,10 @@ const FIELD_NOTES: FieldNote[] = [
     id: "electrons-connecting-mental-models",
     href: "/professional/musings/electrons-connecting-mental-models",
     title: "Electrons Connecting Mental Models",
-    subtitle: "The Unfinished Future, plus Field Notes I & II: nature already proved it, and we are all trading the same electrons",
+    subtitle: "The Unfinished Future, plus Field Notes I and II on nature and the electrons we all trade",
     meta: "3 essays · ~35 min",
     description:
-      "A series intro and two long form essays on one pattern: mycelium, power grids, data networks and neurons solve the same routing problem on different substrates, and the failure mode is always the same, costs pushed outside the ledger until the feedback loop runs away.",
+      "A series intro and two long-form essays on a single pattern. Mycelium, power grids, data networks, and neurons solve the same routing problem on different substrates. The failure mode is always the same. Costs are pushed outside the ledger until the feedback loop runs away.",
     tags: ["Systems Thinking", "Thermodynamics", "Biology", "Markets", "Interactive"],
     badge: "Field Notes I & II",
     icon: Feather,
@@ -300,10 +300,10 @@ const FIELD_NOTES: FieldNote[] = [
     id: "terrestrial-nexuses",
     href: "/professional/musings/terrestrial-nexuses",
     title: "Terrestrial Nexuses",
-    subtitle: "Field Note III: what the forest knows about women, partnership, and living networks",
+    subtitle: "Field Note III on what the forest knows about women, partnership, and living networks",
     meta: "~7 min",
     description:
-      "A reflection on equity and leadership through forest ecology: what the science of fungal partnerships does and does not support, plus an interactive network that grows from a single idea into a closed global nexus.",
+      "A reflection on equity and leadership through forest ecology, on what the science of fungal partnerships does and does not support. It includes an interactive network that grows from a single idea into a closed global nexus.",
     tags: ["Education", "Networks", "Nexus", "Interactive"],
     badge: "Field Note III",
     icon: Leaf,
@@ -431,8 +431,8 @@ export function SeedingNetworksSection() {
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-2xl leading-relaxed">
                 Systems philosophy translated into executable architecture. These roadmaps and whitepapers
-                seed distributed, community-scale infrastructure: the applied proof of concept for every
-                philosophical conviction expressed in the essay above.
+                seed distributed, community-scale infrastructure. They are the applied proof of concept for
+                every philosophical conviction expressed in the essay above.
               </p>
             </div>
           </div>
@@ -451,7 +451,7 @@ export function SeedingNetworksSection() {
         {/* Focus Pillars */}
         <div className="my-5 flex flex-wrap items-center gap-2">
           <span className="text-[11px] font-mono uppercase font-semibold text-slate-400 dark:text-slate-500 mr-1">
-            Focus Areas:
+            Focus Areas
           </span>
           {[
             "Transactive Energy Markets",
@@ -479,7 +479,7 @@ export function SeedingNetworksSection() {
         <div className="mt-8 border-t border-slate-200/70 pt-6 dark:border-slate-800/70">
           <div className="mb-4 flex flex-wrap items-center gap-2">
             <span className="text-[11px] font-mono font-semibold uppercase text-slate-400 mr-1 dark:text-slate-500">
-              Long Form:
+              Long Form
             </span>
             <span className="rounded-full border border-cyan-300 bg-cyan-100 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-cyan-700 dark:border-cyan-800 dark:bg-cyan-950/60 dark:text-cyan-300">
               Field Notes
